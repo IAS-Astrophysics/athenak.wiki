@@ -1,6 +1,6 @@
 [Intro message needed here]
 
-Documentation:
+## Documentation:
 
 The following pages provide more information about various code features.
 
