@@ -8,6 +8,8 @@
 
 [Running the code](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Running-the-code)
 
+[Tutorial](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Tutorial)
+
 **User Guide**
 
 [Units](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Units)
