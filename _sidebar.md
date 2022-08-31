@@ -6,6 +6,8 @@
 
 [Build](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Build)
 
+[Running the code](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Running-the-code)
+
 **User Guide**
 
 [Units](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Units)
