@@ -1,2 +1,12 @@
-If you are reading this documentation on the GitLab wiki, the easiest way to download the code is 
-`git clone --recursive https://TOKEN_NAME:TOKEN@gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak.git`
+If you are reading this documentation on the GitLab wiki, the easiest way to download the code is to clone it from the Repository page.
+
+Else, you can download the code from the command line using any git client via:
+
+    $ git clone --recursive https://TOKEN_NAME:TOKEN@gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak.git`
+
+where TOKEN_NAME and TOKEN are [personal access tokens](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html) required with two-factor authentication on GitLab.
+
+The `--recursive` option clones the Kokkos repository along with AthenaK.  If you clone the code without Kokkos, you must get Kokkos manually in the root directory containing the code:
+
+    $ git submodule init
+    $ git submodule update
