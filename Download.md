@@ -1,1 +1,2 @@
+If you are reading this documentation on the GitLab wiki, the easiest way to download the code is 
 `git clone --recursive https://TOKEN_NAME:TOKEN@gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak.git`
