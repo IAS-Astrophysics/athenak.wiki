@@ -1,6 +1,6 @@
-AthenaK is designed to use as few external libraries as possible, enabling hermetic builds.  The minimum set of requirements to build AthenaK on an x86 processor are:
+AthenaK is designed to use as few external libraries as possible, enabling so-called "hermetic builds".  The minimum set of requirements to build AthenaK on an x86 processor are:
 
-* Kokkos Core library (cloned automatically with the source code)
+* Kokkos Core library (can be cloned automatically with the source code)
 * cmake (version 3.0 or later)
 * C++17 (or later) compliant compiler
 
