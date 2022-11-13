@@ -16,6 +16,8 @@
 
 [Input File](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/The-Input-File)
 
+[Radiation](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Radiation)
+
 [Units](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Units)
 
 [Diffusion Processes](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Diffusion-Processes)
