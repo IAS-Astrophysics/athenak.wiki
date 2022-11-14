@@ -96,7 +96,7 @@ The implementation of radiation transport is carried out in full general relativ
 # Radiation Units
 The radiation physics module handles units differently for two different workflows: (1) if the `<units>` block is specified in the input file and (2) when it is not.  
 
-First, consider the case that the `<units>` block is not included.  In this scenario, when `radiation/rad_source=true`, the radiation constant $`a_\mathrm{rad}`$ must be set via `radiation/arad` and opacities must be set via `radiation/kappa_a` and `radiation/kappa_s`, where all are assumed to be provided in code units.  
+First, consider the case that the `<units>` block is not included.  In this scenario, when `radiation/rad_source=true`, the radiation constant $`a_\mathrm{rad}`$ must be set via `radiation/arad` and opacities must be set via `radiation/kappa_s` and `radiation/kappa_a` (unless computed automatically via `radiation/power_opacity=true`; see above), where all are assumed to be provided in code units.  
 
 In the scenario, that the `<units>` block is included, $`a_\mathrm{rad}`$ is set automatically from the prescribed density unit `<units>/density_cgs`, black hole mass (in solar masses) `<units>/bhmass_msun`, and mean molecular mass (in amu) `<units>/mu`, e.g., 
 
@@ -107,8 +107,6 @@ bhmass_msun = 10.0
 mu = 0.5
 ```
 
-Accordingly, `<radiation>/kappa_a` and `<radiation>/kappa_s` are then assumed to have been specified in cgs units. 
-
-In all cases, `<radiation>/kappa_s` must always be set when `radiation/rad_source=true`.  `<radiation>/kappa_a` need only be specified when `radiation/rad_source=true` and `radiation/power_opacity=false` (default); in the case that `radiation/power_opacity=true`, `kappa_a` will be computed automatically (in a unit informed way when the `<units>` block is included) following Kramer's formulation as described above.  
+Accordingly, `<radiation>/kappa_s` and `<radiation>/kappa_a` (if specified) are then assumed to have been given in cgs units.
 
 
