@@ -38,4 +38,4 @@
 
 [Static Mesh Refinement](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Static-Mesh-Refinement)
 
-[Adaptive Mesh Refinement](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Static-Mesh-Refinement)
+[Adaptive Mesh Refinement](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Adaptive-Mesh-Refinement)
