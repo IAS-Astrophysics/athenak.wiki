@@ -42,23 +42,23 @@ White space after the parameter name, after the `=`, and before the `#` characte
     * `rk2` (*default*) : second-order accurate Runge-Kutta/Heun's method
     * `rk3` : third-order accurate Strong Stability Preserving (SSP) variant
 * `<mesh>` (**mandatory**) : grid configuration
-  * `nx1,nx2,nx3` (**mandatory**) : the number of cells in the x1, x2, x3 directions, respectively (`nx3=1` means 2D, `nx2=1` implies 1D)
-  * `x1min,x1max`, etc. (**mandatory**) : positions of the minimum and maximum surfaces (i.e., the box size)
-  * `ix1_bc,ox1_bc`, etc. (**mandatory**) : boundary conditions (see [[Boundary Conditions]])
+  * `nx1, nx2, nx3` (**mandatory**) : the number of cells in the x1, x2, x3 directions, respectively (`nx3=1` means 2D, `nx2=1` implies 1D)
+  * `x1min, x1max`, etc. (**mandatory**) : positions of the minimum and maximum surfaces (i.e., the box size)
+  * `ix1_bc,ox1_bc`, etc. (**mandatory**) : boundary conditions (see Boundary Conditions)
   * `refinement` (optional) : enabling adaptive mesh refinement (default = none, see Adaptive Mesh Refinement)
   * `numlevel` (optional) : the number of AMR refinement levels (default = 1, see Adaptive Mesh Refinement)
   * `derefine_count` (optional) : the number of timesteps required before derefinement (default = 1, see Adaptive Mesh Refinement)
 * `<meshblock>` (optional) : domain decomposition unit (see [[Using MPI and OpenMP]])
-  * `nx1,nx2,nx3` (mandatory) : the number of the cells per MeshBlock (decomposition unit) in x1, x2, x3, respectively
-* `<refinement[n]>` (optional) : (static) refinement regions (`[n]` is an integer, see [[Static Mesh Refinement]])
-  * `x1min,x1max,` etc. (mandatory) : positions of the refined regions
+  * `nx1, nx2, nx3` (mandatory) : the number of the cells per MeshBlock (decomposition unit) in x1, x2, x3, respectively
+* `<refinement[n]>` (optional) : (static) refinement regions (`[n]` is an integer, see Static Mesh Refinement)
+  * `x1min, x1max,` etc. (mandatory) : positions of the refined regions
   * `level` (mandatory) : refinement level (root level = 0)
 
 * `<hydro>` (**optional**) : parameters of hydrodynamics
   * `iso_sound_speed` (**mandatory** for isothermal EOS) : sounds speed in the isothermal EOS
   * `gamma` (**mandatory** for adiabatic EOS) : adiabatic index
   * `dfloor`, `pfloor` (optional) : density, pressure, and passive scalar concentration floors
-  * `gamma_max` (optional) : maximum Lorentz factor in SR and GR (default = 1000)
+  * `gamma_max` (optional) : maximum Lorentz factor in SR and GR
 
 * `<mhd>` (**optional**) : parameters of MHD
   * `iso_sound_speed` (**mandatory** for isothermal EOS) : sounds speed in the isothermal EOS
@@ -73,6 +73,7 @@ White space after the parameter name, after the `=`, and before the `#` characte
 * `<coord>` (depends) : parameters for GR coordinate system
   * `m` (depends) : mass of black hole
   * `a` (depends) : spin of black hole
+  * TODO(@pdmullen)
   
 * `<problem>` (optional) : problem-specific parameters
 
