@@ -8,16 +8,32 @@
 
 [Build](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Build)
 
+[Input File](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/The-Input-File)
+
 [Running the code](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Running-the-code)
+
+[Outputs](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Outputs)
+
+[Analysis](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Analysis)
 
 [Tutorial](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Tutorial)
 
 **User Guide**
 
-[Input File](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/The-Input-File)
+[Hydrodynamics](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Hydrodynamics)
+
+[MHD](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/MHD)
 
 [Radiation](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Radiation)
 
-[Units](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Units)
+[Special Relativity](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Special-Relativity)
+
+[General Relativity](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/General-Relativity)
 
 [Diffusion Processes](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Diffusion-Processes)
+
+[Ion-Neutral](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Ion-Neutral)
+
+[Units](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Units)
+
+[Algorithms](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Algorithms)
