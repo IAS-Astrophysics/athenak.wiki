@@ -9,7 +9,7 @@
 
 This flux conservative equation (see [Davis & Gammie 2019](https://arxiv.org/abs/1911.07950)) expresses the time derivative of a "conserved" intensity $`n^0 n_0 I`$ as the divergence of fluxes, both spatial (second term) and angular (third and fourth terms).  The final term expresses the source term associated with changes in intensity due to emission and absorprtion/scattering.  `AthenaK` only supports Minkowski and Cartesian Kerr-Schild metrics for which both have $`\sqrt{-g} = 1`$.
 
-Radiation transport can be enabled in `AthenaK` by simply including the `<radiation>` block in an input file with the appropriate, accompanying mandatory parameters (see [Input File](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/The-Input-File)).  Currently, radiation in `AthenaK` requires that `<coord>/general_rel=true`.  That is to say, radiation is currently incompatible with Newtonian or SR flows (however, flat space _is_ permitted via `<coord>/general_rel=true` and `<coord>/minkowski=true`, see **Minkowski Space**).  
+Radiation transport can be enabled in `AthenaK` by simply including the `<radiation>` block in an input file with the appropriate, accompanying mandatory parameters (see [Input File](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/The-Input-File) or **Quick Reference** below).  Currently, radiation in `AthenaK` requires that `<coord>/general_rel=true`.  That is to say, radiation is currently incompatible with Newtonian or SR flows (however, flat space _is_ permitted via `<coord>/general_rel=true` and `<coord>/minkowski=true`, see **Minkowski Space**).  
 
 # Quick Reference
 
