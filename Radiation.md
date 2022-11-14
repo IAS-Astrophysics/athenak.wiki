@@ -82,7 +82,7 @@ At the moment, the scattering opacity can only be constant and is specified in t
 \kappa_a = C \; \rho \; T^{-3.5}
 ```
 
-where $`\rho`$ is the fluid frame density and $`T`$ is the fluid frame temperature.  Without including the `<units>` block in the input file, the constant $`C`$ is set to 1, however, if the `<units>` block is included, it is set to $`8 \times 10^{22}`$ such that when $`\rho = \rho_{\mathrm{cgs}}`$ and $`T = T_{\mathrm{cgs}}`$, we recover the Kramer's absorption opacity for fully ionized hydrogen.  The setting of $`\sigma_a = \rho \kappa_a`$ and $`\sigma_s = \rho \kappa_s`$ subject to the above are carried out in `radiation/radiation_opacities.hpp`.  
+where $`\rho`$ is the fluid frame density and $`T`$ is the fluid frame temperature.  Without including the `<units>` block in the input file, the constant $`C`$ is set to 1, however, if the `<units>` block is included, it is set to $`8 \times 10^{22}`$ such that when $`\rho = \rho_{\mathrm{cgs}}`$ and $`T = T_{\mathrm{cgs}}`$, we recover the Kramer's absorption opacity for fully ionized hydrogen.  The setting of opacities subject to the above are carried out in `radiation/radiation_opacities.hpp`.  
 
 Various options exist in the codebase to manipulate how coupling is handled.  They are detailed below
 
@@ -91,6 +91,9 @@ Various options exist in the codebase to manipulate how coupling is handled.  Th
 - `radiation/affect_fluid`: (default: true)  if false, apply source term to intensity field, but do not feedback on fluid (i.e., disable source term update of $`T^0_\mu`$ from differences in pre- and post-coupling radiation moments; _this is non-conservative_).
 
 # Minkowski Space
-The implementation of radiation transport is carried out in full general relativity, therefore, it is also capable of working in Minkowski (flat) space.  When `<coord>/general_rel=true` and `<coord>/minkowski=true` are both specified in the input file, the tetrad frame components calculated in `radiation/radiation_tetrad.hpp` will simplify to $`diag(1, 1, 1, 1)`$.  
+The implementation of radiation transport is carried out in full general relativity, therefore, it is also capable of working in Minkowski (flat) space.  When `<coord>/general_rel=true` and `<coord>/minkowski=true` are both specified in the input file, the tetrad frame components calculated in `radiation/radiation_tetrad.hpp` will simplify to diag(1, 1, 1, 1).  By extension, all angular fluxes should be zero when `<coord>/minkowski=true`.  Rather than evolving zeroes, one can disable angular fluxes by specifying `radiation/angular_fluxes=false` (this is also a valuable debug tool for non-flat space).
 
 # Radiation Units
+The radiation physics module handles can handle units in one of two ways, determined by if the `<units>` block exists in the input file.  First, consider the case that the `<units>` block is not included.  In this scenario, when `radiation/rad_source=true`, the radiation constant $`a_\mathrm{rad}`$ must be set via `radiation/arad` and opacities must be set via `radiation/kappa_a` and `radiation/kappa_s`, where all are assumed to be provided in code units.
+
+
