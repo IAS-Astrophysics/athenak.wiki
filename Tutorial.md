@@ -1,4 +1,4 @@
-This tutorial provides a basic introduction to running `AthenaK`.  It is where all new users should start. It is based on the Athena++ Tutorial, which is recommended for further reference.
+This tutorial provides a basic introduction to running `AthenaK`.  It is where all new users should start. It is based on the `Athena++` Tutorial, which is recommended for further reference.
 
 ### Contents
 
