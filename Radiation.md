@@ -94,7 +94,7 @@ Various options exist in the codebase to manipulate how coupling is handled.  Th
 The implementation of radiation transport is carried out in full general relativity, therefore, it is also capable of working in Minkowski (flat) space.  When `<coord>/general_rel=true` and `<coord>/minkowski=true` are both specified in the input file, the tetrad frame components calculated in `radiation/radiation_tetrad.hpp` will simplify to diag(1, 1, 1, 1).  By extension, all angular fluxes should be zero when `<coord>/minkowski=true`.  Rather than evolving zeroes, one can disable angular fluxes by specifying `radiation/angular_fluxes=false` (this is also a valuable debug tool for non-flat space).
 
 # Radiation Units
-The radiation physics module handles handle units differently for two different workflows: (1) if the `<units>` block is specified in the input file and (2) when it is not.  
+The radiation physics module handles units differently for two different workflows: (1) if the `<units>` block is specified in the input file and (2) when it is not.  
 
 First, consider the case that the `<units>` block is not included.  In this scenario, when `radiation/rad_source=true`, the radiation constant $`a_\mathrm{rad}`$ must be set via `radiation/arad` and opacities must be set via `radiation/kappa_a` and `radiation/kappa_s`, where all are assumed to be provided in code units.  
 
