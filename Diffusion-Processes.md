@@ -24,6 +24,6 @@ The heat flux $`\boldsymbol{Q}`$ is defined by
 ```math
     \boldsymbol{Q}=-\mathcal{K}\nabla T,
 ```
-where the coefficient $`\mathcal{K}`$ is the conductivity. The current implementation uses a dimensionless system of units in that the factor $`(\bar{m}/k_{\rm B})`$ is not included in calculating the temperature. Instead, $`T=P/\rho`$ is adopted. Users must use dimensionless conductivity as the input parameter.
+where the coefficient $`\mathcal{K}`$ is the conductivity. The current implementation uses a dimensionless system of units (see [Units](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Units)) in that the factor $`(\bar{m}/k_{\rm B})`$ is not included in calculating the temperature. Instead, $`T=P/\rho`$ is adopted. Users must use dimensionless conductivity as the input parameter.
 
-Note that the coefficient $`\mathcal{K}`$ corresponds to conductivity, **not** a diffusivity. This is different from the coefficient used in Athena++.
+Note that the coefficient $`\mathcal{K}`$ corresponds to conductivity, **not** a diffusivity. This is different from the coefficient used in `Athena++`.
