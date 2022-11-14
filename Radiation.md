@@ -107,6 +107,6 @@ bhmass_msun = 10.0
 mu = 0.5
 ```
 
-Accordingly, `<radiation>/kappa_s` and `<radiation>/kappa_a` (if specified) are then assumed to have been given in cgs units.
+Accordingly, `<radiation>/kappa_s` and `<radiation>/kappa_a` (if `radiation/power_opacity=false`) are assumed to have been specified in cgs units.
 
 
