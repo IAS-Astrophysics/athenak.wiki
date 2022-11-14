@@ -74,7 +74,7 @@ Clearly, there are many coefficients wandering around, each requiring pesky sums
 # Coupling
 Coupling between the radiation field and (magneto)hydrodynamics is enabled by default in `AthenaK` if both the `<radiation>` block and either the `<hydro>` or `<mhd>` block exist in the input file (but not both, `radiation` is not yet compatible with [Ion-Neutral](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Ion-Neutral)).  
 
-`AthenaK` currently supports isotropic scattering and absorption. The radiation source term is evolved via an implicit Backward Euler step (see [Jiang et al. 2021](https://arxiv.org/abs/2102.02212) for more details).  The source term is carried out in the fluid frame, hence requiring transformations of the specific intensity $`I`$ and solid angles $`\Omega`$ (computed upon geodesic grid construction `prgeo->solid_angles`) from the tetrad frame to the fluid frame.  Given a fluid frame frequency-integrated absorption opacity $`\kappa_a`$ and scattering opacity $`\kappa_s`$, the source term will compute the updated intensity in the fluid frame.  After transforming the intensity back to the tetrad frame, the difference in the pre- and post-coupling coordinate frame radiation moments $`R^{0}_{\mu}`$ inform the update to the (magneto)hydrodynamic conserved variables $`T^0_\mu`$.  
+`AthenaK` currently supports isotropic scattering and absorption. The radiation source term is evolved via an implicit Backward Euler step (see [Jiang et al. 2021](https://arxiv.org/abs/2102.02212) for more details).  The source term is carried out in the fluid frame, hence requiring transformations of the specific intensity $`I`$ and solid angles $`\Omega`$ (computed upon geodesic grid construction `prgeo->solid_angles`) from the tetrad frame to the fluid frame.  Given a fluid frame frequency-integrated absorption opacity $`\kappa_a`$ and scattering opacity $`\kappa_s`$, the source term will compute the updated intensity in the fluid frame.  After transforming the intensity back to the tetrad frame, the difference in the pre- and post-coupling coordinate frame radiation moments inform the update to the (magneto)hydrodynamic conserved variables $`T^0_\mu`$.  
 
 At the moment, the scattering opacity can only be constant and is specified in the input file as `<radiation>/kappa_s`.  The absorption opacity can be constant if specified directly in the input file via `<radiation>/kappa_a`.  If the `<units>` block is included in the input file (see **Radiation Units** and [Units](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Units)), `<radiation>/kappa_s` and `<radiation>/kappa_a` are understood to be in CGS units; otherwise, they are understood to be in code units.  If one specifies `<radiation>/power_opacity=true`, the absorption opacity can take on a Kramer's type power law form
 
@@ -94,6 +94,21 @@ Various options exist in the codebase to manipulate how coupling is handled.  Th
 The implementation of radiation transport is carried out in full general relativity, therefore, it is also capable of working in Minkowski (flat) space.  When `<coord>/general_rel=true` and `<coord>/minkowski=true` are both specified in the input file, the tetrad frame components calculated in `radiation/radiation_tetrad.hpp` will simplify to diag(1, 1, 1, 1).  By extension, all angular fluxes should be zero when `<coord>/minkowski=true`.  Rather than evolving zeroes, one can disable angular fluxes by specifying `radiation/angular_fluxes=false` (this is also a valuable debug tool for non-flat space).
 
 # Radiation Units
-The radiation physics module handles can handle units in one of two ways, determined by if the `<units>` block exists in the input file.  First, consider the case that the `<units>` block is not included.  In this scenario, when `radiation/rad_source=true`, the radiation constant $`a_\mathrm{rad}`$ must be set via `radiation/arad` and opacities must be set via `radiation/kappa_a` and `radiation/kappa_s`, where all are assumed to be provided in code units.
+The radiation physics module handles handle units differently for two different workflows: (1) if the `<units>` block is specified in the input file and (2) when it is not.  
+
+First, consider the case that the `<units>` block is not included.  In this scenario, when `radiation/rad_source=true`, the radiation constant $`a_\mathrm{rad}`$ must be set via `radiation/arad` and opacities must be set via `radiation/kappa_a` and `radiation/kappa_s`, where all are assumed to be provided in code units.  
+
+In the scenario, that the `<units>` block is included, $`a_\mathrm{rad}`$ is set automatically from the prescribed density unit `<units>/density_cgs`, black hole mass (in solar masses) `<units>/bhmass_msun`, and mean molecular mass (in amu) `<units>/mu`, e.g., 
+
+```
+<units>
+density_cgs = 1.0e-2
+bhmass_msun = 10.0
+mu = 0.5
+```
+
+Accordingly, `<radiation>/kappa_a` and `<radiation>/kappa_s` are then assumed to have been specified in cgs units. 
+
+In all cases, `<radiation>/kappa_s` must always be set when `radiation/rad_source=true`.  `<radiation>/kappa_a` need only be specified when `radiation/rad_source=true` and `radiation/power_opacity=false` (default); in the case that `radiation/power_opacity=true`, `kappa_a` will be computed automatically (in a unit informed way when the `<units>` block is included) following Kramer's formulation as described above.  
 
 
