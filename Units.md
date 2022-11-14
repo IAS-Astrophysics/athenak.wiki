@@ -1,20 +1,20 @@
-In the code, the variables are dimensionless. The units system is designed to convert physical variables to an equivalent dimensionless quantity in code by a scaling factor, and vice versa. For any variable $`u`$, we denote its unit as $`u_0`$, its value in code unit as $`u_\mathrm{code}`$ and its value in the physical unit (cgs unit, for example) as $`u_\mathrm{phy}`$. Then we have
+Variable code units are dimensionless. The units infrastructure is designed to convert physical variables to an equivalent dimensionless quantity in code by a scaling factor, and vice versa. For any variable $`u`$, we denote its units as $`u_0`$, its value in code units as $`u_\mathrm{code}`$ and its value in physical units (cgs units, for example) as $`u_\mathrm{phy}`$. Then we have
+
 ```math
     u_\mathrm{code}=u_\mathrm{phy}/u_0 \Longleftrightarrow u_\mathrm{phy}=u_\mathrm{code}u_0
 ```
 
-
-For a unit system, the basic units include: 
+For a unit system, the basic units include:
 - length unit, $`l_0`$
 - time unit, $`t_0`$
 - mass unit, $`m_0`$
 
-Then other units are derived by these three units, e.g., velocity unit $`v_0=l_0/t_0`$, density unit $`\rho_0=m_0/l_0^3`$, energy unit $`e_0=m_0v_0^2`$, and pressure unit $`P_0=e_0/l_0^3`$. As an option, mean molecular weight, $`\mu`$, can also be included in the units system to determine temperature unit. The temperature unit is given by $`T_0=P_0\mu m_\mathrm{H}/(\rho_0k_\mathrm{B})=v_0^2\mu m_\mathrm{H}/k_\mathrm{B}`$, where $`k_\mathrm{B}`$ is the Boltzmann constant and $`m_\mathrm{H}`$ is the atomic mass unit. In this way, we have $`P_\mathrm{code}=\rho_\mathrm{code}T_\mathrm{code}`$ in code.
+Then, other units can be derived from these three units, e.g., velocity unit $`v_0=l_0/t_0`$, density unit $`\rho_0=m_0/l_0^3`$, energy unit $`e_0=m_0v_0^2`$, and pressure unit $`P_0=e_0/l_0^3`$. As an option, mean molecular weight, $`\mu`$, can also be included in the units system to determine temperature unit. The temperature unit is given by $`T_0=P_0\mu m_\mathrm{H}/(\rho_0k_\mathrm{B})=v_0^2\mu m_\mathrm{H}/k_\mathrm{B}`$, where $`k_\mathrm{B}`$ is the Boltzmann constant and $`m_\mathrm{H}`$ is the atomic mass unit. In this way, we have $`P_\mathrm{code}=\rho_\mathrm{code}T_\mathrm{code}`$ in code.
 
 The units system is initialized by the `<units>` block in the input file, including length, `length_cgs`, mass, `mass_cgs`, and time, `time_cgs`. As an option, mean molecular weight can also be initialized by `mu`. Default units are cgs units with $`\mu=1`$ if `<units>` block is added.
 
 
-As an example, for simulations of the interstellar medium, one of useful systems of units is
+As an example, for simulations of the interstellar medium, a useful unit system is
 
 ```
 <units>
