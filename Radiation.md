@@ -72,14 +72,22 @@ Clearly, there are many coefficients wandering around, each requiring pesky sums
 - `6`: edges of hexagon (or pentagons with an empty final entry)
 
 # Coupling
-`AthenaK` currently supports isotropic scattering and absorption. The radiation source term is evolved via an implicit Backward Euler step (see [Jiang et al. 2021](https://arxiv.org/abs/2102.02212) for more details).  The source term is carried out in the fluid frame, hence requiring transformations of the specific intensity $`I`$ and solid angles $`\Omega`$ (computed upon geodesic grid construction `prgeo->solid_angles`) from the tetrad frame to the fluid frame.  Given a fluid frame frequency-integrated absorption opacity $`\kappa_a`$ and scattering opacity $`\kappa_s`$, the source term will compute the updated intensity in the fluid frame.  After transforming the intensity back to the tetrad frame, the difference in the pre- and post-coupling coordinate frame radiation moments $R^{0}_{\mu}$ inform the update to the (magneto)hydrodynamic conserved variables $`T^0_\mu`$.  
+Coupling between the radiation field and (magneto)hydrodynamics is enabled by default in `AthenaK` if both the `<radiation>` block and either the `<hydro>` or `<mhd>` block exist in the input file (but not both, `radiation` is not yet compatible with [Ion-Neutral](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Ion-Neutral)).  
 
-At the moment, the scattering opacity can only be constant and is specified in the input file as `<radiation>/kappa_s`.  The absorption opacity can be constant if specified directly in the input file via `<radiation>/kappa_a`.  Alternatively, if one specifies `<radiation>/power_opacity=true`, the absorption opacity can take on a Kramer's type power law form
+`AthenaK` currently supports isotropic scattering and absorption. The radiation source term is evolved via an implicit Backward Euler step (see [Jiang et al. 2021](https://arxiv.org/abs/2102.02212) for more details).  The source term is carried out in the fluid frame, hence requiring transformations of the specific intensity $`I`$ and solid angles $`\Omega`$ (computed upon geodesic grid construction `prgeo->solid_angles`) from the tetrad frame to the fluid frame.  Given a fluid frame frequency-integrated absorption opacity $`\kappa_a`$ and scattering opacity $`\kappa_s`$, the source term will compute the updated intensity in the fluid frame.  After transforming the intensity back to the tetrad frame, the difference in the pre- and post-coupling coordinate frame radiation moments $`R^{0}_{\mu}`$ inform the update to the (magneto)hydrodynamic conserved variables $`T^0_\mu`$.  
+
+At the moment, the scattering opacity can only be constant and is specified in the input file as `<radiation>/kappa_s`.  The absorption opacity can be constant if specified directly in the input file via `<radiation>/kappa_a`.  If the `<units>` block is included in the input file (see **Radiation Units** and [Units](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Units)), `<radiation>/kappa_s` and `<radiation>/kappa_a` are understood to be in CGS units; otherwise, they are understood to be in code units.  If one specifies `<radiation>/power_opacity=true`, the absorption opacity can take on a Kramer's type power law form
 
 ```math
 \kappa_a = C \; \rho \; T^{-3.5}
 ```
 
-where $`\rho`$ is the fluid frame density and $`T`$ is the fluid frame temperature.  The constant $`C`$ is by default set to 1, however, if the `<units>` block is included in the input file (see **Radiation Units** and [Units](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Units) for more information), it is set to $`8 \times 10^{22}`$ such that when $`\rho = \rho_{\mathrm{cgs}}`$ and $`T = T_{\mathrm{cgs}}`$, we recover the Kramer's absorption opacity for fully ionized hydrogen.  Setting of $`\sigma_a = \rho \kappa_a`$ and $`\sigma_s = \rho \kappa_s`$ subject to the above are carried out in `radiation/radiation_opacities.hpp`.
+where $`\rho`$ is the fluid frame density and $`T`$ is the fluid frame temperature.  Without including the `<units>` block in the input file, the constant $`C`$ is set to 1, however, if the `<units>` block is included, it is set to $`8 \times 10^{22}`$ such that when $`\rho = \rho_{\mathrm{cgs}}`$ and $`T = T_{\mathrm{cgs}}`$, we recover the Kramer's absorption opacity for fully ionized hydrogen.  The setting of $`\sigma_a = \rho \kappa_a`$ and $`\sigma_s = \rho \kappa_s`$ subject to the above are carried out in `radiation/radiation_opacities.hpp`.  
+
+Various options exist in the codebase to manipulate how coupling is handled.  They are detailed below
+
+- `radiation/rad_source`:   (default: true)  enables radiation source term
+- `radiation/fixed_fluid`:  (default: false) if true, solve transport problem without evolving (magneto)hydrodynamics
+- `radiation/affect_fluid`: (default: true)  if false, apply source term to intensity field, but do not feedback on fluid (i.e., disable source term update of $`T^0_\mu`$ from differences in pre- and post-coupling radiation moments; _this is non-conservative_).
 
 # Radiation Units
