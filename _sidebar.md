@@ -10,7 +10,7 @@
 
 [Input File](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/The-Input-File)
 
-[Running the code](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Running-the-code)
+[Running the Code](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Running-the-Code)
 
 [Outputs](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Outputs)
 
