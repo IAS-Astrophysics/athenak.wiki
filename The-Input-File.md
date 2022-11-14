@@ -85,9 +85,11 @@ White space after the parameter name, after the `=`, and before the `#` characte
   * `shboxcoord` (optional) : shear direction in shearing box. Choices: 
     * `1` (*default*) : x-y shear
     * `2` : 2D x-z shear
+ 
 * `<coord>` (depends) : parameters for GR coordinate system
   * `m` (depends) : mass of black hole
   * `a` (depends) : spin of black hole
+  * 
 * `<problem>` (optional) : problem-specific parameters
 
 #### Changes from Athena++
