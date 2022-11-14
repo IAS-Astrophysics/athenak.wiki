@@ -45,9 +45,9 @@ White space after the parameter name, after the `=`, and before the `#` characte
   * `nx1,nx2,nx3` (**mandatory**) : the number of cells in the x1, x2, x3 directions, respectively (`nx3=1` means 2D, `nx2=1` implies 1D)
   * `x1min,x1max`, etc. (**mandatory**) : positions of the minimum and maximum surfaces (i.e., the box size)
   * `ix1_bc,ox1_bc`, etc. (**mandatory**) : boundary conditions (see [[Boundary Conditions]])
-  * `refinement` (optional) : enabling adaptive mesh refinement (default = none, see [[Adaptive Mesh Refinement]])
-  * `numlevel` (optional) : the number of AMR refinement levels (default = 1, see [[Adaptive Mesh Refinement]])
-  * `derefine_count` (optional) : the number of timesteps required before derefinement (default = 1, see [[Adaptive Mesh Refinement]])
+  * `refinement` (optional) : enabling adaptive mesh refinement (default = none, see Adaptive Mesh Refinement)
+  * `numlevel` (optional) : the number of AMR refinement levels (default = 1, see Adaptive Mesh Refinement)
+  * `derefine_count` (optional) : the number of timesteps required before derefinement (default = 1, see Adaptive Mesh Refinement)
 * `<meshblock>` (optional) : domain decomposition unit (see [[Using MPI and OpenMP]])
   * `nx1,nx2,nx3` (mandatory) : the number of the cells per MeshBlock (decomposition unit) in x1, x2, x3, respectively
 * `<refinement[n]>` (optional) : (static) refinement regions (`[n]` is an integer, see [[Static Mesh Refinement]])
