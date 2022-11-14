@@ -1,32 +1,36 @@
-Due to the large number of options required to manage building AthenaK and Kokkos on different architectures, the code no longer uses a configure script (as in Athena++), but instead adopts `cmake` (version 3.0 or later) to manage builds.  In-source builds are not allowed; you must create a new build directory in which cmake can be run, for example:
+Due to the large number of options required to manage building `AthenaK` and `Kokkos` on different architectures, the code no longer uses a configure script (as in Athena++), but instead adopts `cmake` (version 3.0 or later) to manage builds.  In-source builds are not allowed; you must create a new build directory in which `cmake` can be run, for example:
 
     $ mkdir build
     $ cd build
     $ cmake [options] ../
 
-Before running cmake it is important to ensure the correct compilers, device toolkits (if required), and MPI libraries (if required) are properly loaded (see [Requirements](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Requirements)).
+or alternatively, automatically build to a directory with the `cmake` `-B` flag:
 
-Kokkos provides many options for controlling cmake, see their [documentation](https://kokkos.github.io/kokkos-core-wiki/keywords.html).  The following are useful cmake options frequently used with AthenaK 
+    $ cmake -Bbuild [options]
+
+Before running `cmake` it is important to ensure the correct compilers, device toolkits (if required), and `MPI` libraries (if required) are properly loaded (see [Requirements](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Requirements)).
+
+`Kokkos` provides many options for controlling `cmake`, see their [documentation](https://kokkos.github.io/kokkos-core-wiki/keywords.html).  The following are useful `cmake` options frequently used with `AthenaK `
 
 ### Building for different architectures
 
-By default, cmake will build an x86 compatible executable.  Thus, if the executable will be run on an x86 compatable processer, no additional options are required:
+By default, `cmake` will build an x86 compatible executable.  Thus, if the executable will be run on an x86 compatable processer, no additional options are required:
 
     $ cmake ../
 
-However, often better performance can be achieved by specifying the specific target processor using the `-D Kokkos_ARCH_XXX=On` option, where XXX specifies the target architecture (see the [Architecture Keywords](https://kokkos.github.io/kokkos-core-wiki/keywords.html#keywords-arch) listed on the Kokkos cmake options page.  Some examples are given below:
+However, often better performance can be achieved by specifying the specific target processor using the `-D Kokkos_ARCH_XXX=On` option, where `XXX` specifies the target architecture (see the [Architecture Keywords](https://kokkos.github.io/kokkos-core-wiki/keywords.html#keywords-arch) listed on the `Kokkos` `cmake` options page.  Some examples are given below:
 
-Build for Intel Skylake processor using icpc compiler:
+Build for Intel Skylake processor using `icpc` compiler:
 
     $ cmake -DCMAKE_CXX_COMPILER=icpc -D Kokkos_ARCH_SKX=On ../
 
-Build for for NVidia V100 gpu
+Build for an NVIDIA V100 gpu:
 
     $  cmake3 -DKokkos_ENABLE_CUDA=On -DKokkos_ARCH_VOLTA70=On -DCMAKE_CXX_COMPILER=${path_to_code}/kokkos/bin/nvcc_wrapper ../
 
-Note that additional options are required to specify a CUDA backend and nvcc compiler
+Note that additional options are required to specify a `CUDA` backend and `nvcc` compiler
 
-Build for NVidia A100 gpu
+Build for NVIDIA A100 gpu:
 
     $  cmake3 -DKokkos_ENABLE_CUDA=On -DKokkos_ARCH_AMPERE80=On -DCMAKE_CXX_COMPILER=${path_to_code}/kokkos/bin/nvcc_wrapper ../
 
