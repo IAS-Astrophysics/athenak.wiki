@@ -24,3 +24,8 @@ time_cgs    = 3.15576e+13             # time is 1 Myr
 mu          = 1.27                    # mean molecular weight
 ```
 
+## Relativity
+TODO(@pdmullen)
+
+## Radiation
+TODO(@pdmullen)
