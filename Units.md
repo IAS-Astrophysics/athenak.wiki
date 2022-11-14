@@ -1,4 +1,4 @@
-Variable code units are dimensionless. The units infrastructure is designed to convert physical variables to an equivalent dimensionless quantity in code by a scaling factor, and vice versa. For any variable $`u`$, we denote its units as $`u_0`$, its value in code units as $`u_\mathrm{code}`$ and its value in physical units (cgs units, for example) as $`u_\mathrm{phy}`$. Then we have
+`AthenaK` code units are dimensionless. The units infrastructure is designed to convert physical variables to an equivalent dimensionless quantity in code by a scaling factor, and vice versa. For any variable $`u`$, we denote its units as $`u_0`$, its value in code units as $`u_\mathrm{code}`$ and its value in physical units (cgs units, for example) as $`u_\mathrm{phy}`$. Then we have
 
 ```math
     u_\mathrm{code}=u_\mathrm{phy}/u_0 \Longleftrightarrow u_\mathrm{phy}=u_\mathrm{code}u_0
