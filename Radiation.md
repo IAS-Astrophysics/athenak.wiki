@@ -7,9 +7,13 @@
     \frac{\partial \left( n^0 n_0 I \right) }{\partial t} + \frac{1}{\sqrt{-g}} \frac{\partial}{\partial x^i} \left(\sqrt{-g} n^i n_0 I \right) + \frac{1}{\sin \zeta} \frac{\partial}{\partial \zeta} \left( \sin \zeta \; n^\zeta n_0 I \right) + \frac{\partial}{\partial \psi} \left(n^\psi n_0 I \right) = n_0 \left(j - \alpha I \right)
 ```
 
-This flux conservative equation (see [Davis & Gammie 2019](https://arxiv.org/abs/1911.07950)) expresses the time derivative of a "conserved" intensity $`n^0 n_0 I`$ as the divergence of fluxes, both spatial (second term) and angular (third and fourth terms).  The final term expresses the source term associated with changes in intensity due to emission and absorprtion/scattering.  Albeit $`\sqrt{-g}`$ appears in the equation above, one will not immediately see these factors in the code base because `AthenaK` only supports the Minkowski and Cartesian Kerr-Schild metrics for which both yield $`\sqrt{-g} = 1`$.
+This flux conservative equation (see [Davis & Gammie 2019](https://arxiv.org/abs/1911.07950)) expresses the time derivative of a "conserved" intensity $`n^0 n_0 I`$ as the divergence of fluxes, both spatial (second term) and angular (third and fourth terms).  The final term expresses the source term associated with changes in intensity due to emission and absorprtion/scattering.  `AthenaK` only supports Minkowski and Cartesian Kerr-Schild metrics for which both have $`\sqrt{-g} = 1`$.
 
 Radiation transport can be enabled in `AthenaK` by simply including the `<radiation>` block in an input file with the appropriate, accompanying mandatory parameters (see [Input File](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/The-Input-File)).  Currently, radiation in `AthenaK` requires that `<coord>/general_rel=true`.  That is to say, radiation is currently incompatible with Newtonian or SR flows (however, flat space _is_ permitted via `<coord>/general_rel=true` and `<coord>/minkowski=true`, see **Minkowski Space**).  
+
+# Quick Reference
+
+
 
 # Intensities and Frames
 
