@@ -53,20 +53,22 @@ White space after the parameter name, after the `=`, and before the `#` characte
 * `<refinement[n]>` (optional) : (static) refinement regions (`[n]` is an integer, see [[Static Mesh Refinement]])
   * `x1min,x1max,` etc. (mandatory) : positions of the refined regions
   * `level` (mandatory) : refinement level (root level = 0)
-* `<loadbalancing>` (optional) : parameters for load balancing (see [[Load Balancing]])
-  * `balancer` (optional) : load balancing method (default/manual/automatic)
-  * `interval` (optional) : interval between load balancing (default = 10)
-  * `tolerance` (optional) : acceptable load imbalance (default = 0.5 = 50%)
 
-* `<hydro>` (**mandatory**) : parameters of hydrodynamics
+* `<hydro>` (**optional**) : parameters of hydrodynamics
   * `iso_sound_speed` (**mandatory** for isothermal EOS) : sounds speed in the isothermal EOS
   * `gamma` (**mandatory** for adiabatic EOS) : adiabatic index
-  * `active` (optional) : `true`= dynamically evolve the fluid, `background`= the fluid is defined but the hydrodynamic variables are constant in time, `false` (under construction) = no hydrodynamic variables are defined across the domain (default = `true`)
-  * `dfloor`, `pfloor`, `sfloor` (optional) : density, pressure, and passive scalar concentration floors
+  * `dfloor`, `pfloor` (optional) : density, pressure, and passive scalar concentration floors
   * `gamma_max` (optional) : maximum Lorentz factor in SR and GR (default = 1000)
-  * `rho_min, rho_pow, u_min, u_pow` (optional) : additional controls for density and internal energy floors used in GR
-  * `rho_pmag_min`, `u_pmag_min` (optional) : limits on plasma sigma and beta used in MHD in SR and GR
 
+* `<mhd>` (**optional**) : parameters of MHD
+  * `iso_sound_speed` (**mandatory** for isothermal EOS) : sounds speed in the isothermal EOS
+  * `gamma` (**mandatory** for adiabatic EOS) : adiabatic index
+  * `dfloor`, `pfloor` (optional) : density, pressure, and passive scalar concentration floors
+  * `gamma_max` (optional) : maximum Lorentz factor in SR and GR (default = 1000)
+
+* `<radiation>` (**optional**) : parameters of radiation
+  * `nlevel` (**mandatory** for isothermal EOS) : level of geodesic mesh determining total number of angles
+  * TODO(@pdmullen)...
 
 * `<coord>` (depends) : parameters for GR coordinate system
   * `m` (depends) : mass of black hole
