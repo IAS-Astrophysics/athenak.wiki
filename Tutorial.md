@@ -1,4 +1,4 @@
-This tutorial provides a basic introduction to running AthenaK.  It is where all new users should start. It is based on the Athena++ Tutorial, which is recommended for further reference.
+This tutorial provides a basic introduction to running `AthenaK`.  It is where all new users should start. It is based on the Athena++ Tutorial, which is recommended for further reference.
 
 ### Contents
 
@@ -6,5 +6,5 @@ This tutorial provides a basic introduction to running AthenaK.  It is where all
 2. SMR and AMR
 3. Special and General Relativity
 4. Radiation Hydrodynamics
-5. Running on a single GPU
+5. Running on a Single GPU
 6. Running on Multiple GPUs 
