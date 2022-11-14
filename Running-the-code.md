@@ -7,7 +7,7 @@ Examples of input files can be found in the `/inputs` subdirectory.  Input files
 When the code runs, all output files are created in the current working directory by default. The code will output simulation progress and some diagnosis messages to stdout.
 
 ### Command-Line Options
-A variety of command-line options have been implemented in AthenaK. The list of the options as well as the code configuration is given by the `-h` switch:
+A variety of command-line options have been implemented in `AthenaK`. The list of the options as well as the code configuration is given by the `-h` switch:
 
     $ athena -h
     Athena v0.1
@@ -25,4 +25,5 @@ A variety of command-line options have been implemented in AthenaK. The list of 
 Some parameter values specified in the input file can be overridden by specifying new values on the command-line using the following format: `<parameter_block>/<parameter>=<value>`. For example, if you want to extend the simulation time limit when restarting,
 
     $ athena -r example.00010.rst time/tlim=100
+
 Some parameters, such as the sizes of the Mesh and MeshBlock, cannot be changed in this way.
