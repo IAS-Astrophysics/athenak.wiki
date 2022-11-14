@@ -41,5 +41,45 @@ g_{\mu \nu} e^{\mu}_{\hat{\alpha}} e^{\nu}_{\hat{\beta}} = \eta_{\hat{\alpha} \h
 
 inform the transformation between the coordinate frame and the tetrad frame and are used to set the coefficients $`n^{\mu}`$ in the transport equation.  Tetrad frame components $`e^{\mu}_{\hat{\alpha}}`$, Ricci rotation coefficients $`\omega^{\hat{\gamma}}_{\hat{\alpha} \hat{\beta}}`$, and tetrad derivatives are used to compute $`n^\zeta`$ and $`n^\psi`$.  Many tetrads could be formulated that obey the constraint $`g_{\mu \nu} e^{\mu}_{\hat{\alpha}} e^{\nu}_{\hat{\beta}} = \eta_{\hat{\alpha} \hat{\beta}}`$, however, in `AthenaK`'s `radiation/radiation_tetrad.hpp`, we restrict ourselves to a Cartesian tetrad for a Cartesian Kerr-Schild metric/coordinate system whereby tetrad frame components are specified by $`e^{\mu}_{\hat{0}} = -\alpha g^{0 \mu}`$ (where $`\alpha`$ is the lapse) with remaining components computed via Gram-Schmidt on Cartesian vectors.
 
-Clearly, there are many coefficients wandering around, each requiring pesky sums/algebra.  In a perfect world, all coefficients $`n^{\mu}`$, $`n^{\zeta}`$, and $`n^{\psi}`$ could all be computed once at the beginning of the calculation, however, with limited memory on GPUs, we have had to make some sacrifices.  For example, instead of allocating memory to hold $`n^{\mu}`$ at both cell- and face-centers, we instead store tetrad frame components, hence requiring a contraction whenever fluxes (or similar) are calculated.  Below, we list the data structures employed in `AthenaK`:
+Clearly, there are many coefficients wandering around, each requiring pesky sums/algebra.  In a perfect world, all coefficients $`n^{\mu}`$, $`n^{\zeta}`$, and $`n^{\psi}`$ could all be computed once at the beginning of the calculation, however, with limited memory on GPUs, we have had to make some sacrifices.  For example, instead of allocating memory to hold $`n^{\mu}`$ at both cell- and face-centers, we instead store tetrad frame components, hence requiring a contraction whenever fluxes (or similar) are calculated.  Additionally, the coordinate frame and tetrad frame are not the only frames in town! We also make heavy use of the normal observer frame and fluid frame (see later **Coupling**).  Switching between frames requires unique transformations, sometimes benefitted by yet more data structures.  Below, we list the data structures employed in `AthenaK`'s radiation module:
 
+### Intensity/Fluxes
+- `DvceArray5D<Real> i0`: cell-centered intensity $`I`$, _shape/size_: (m, n, k, j, i)
+- `DvceArray5D<Real> i1`: cell-centered 2nd register for intensity $`I`$ (needed for RK logic), _shape/size_: (m, n, k, j, i)
+- `DvceArray5D<Real> coarse_i0`: cell-centered intensity $`I`$ on 2x coarser grid (for SMR/AMR), _shape/size_: (m, n, k, j, i)
+- `DvceFaceFld5D<Real> iflx`: face-centered spatial intensity $`I`$ fluxes, _shape/size_: (m, n, k, j, i) $`\times`$ 3
+- `DvceArray5D<Real> divfa`: cell-centered flux divergence of angular intensity $`I`$ fluxes, _shape/size_: (m, n, k, j, i)
+
+### Frames/Transformations
+- `DualArray2D<Real> nh_c`: normal vector $`\hat{n}^\mu`$ defined at angle centers, _shape/size_: (n, 4)
+- `DualArray3D<Real> nh_f`: normal vector $`\hat{n}^\mu`$ defined at angle faces (i.e., along hexa/pentagonal edges), _shape/size_: (n, 6, 4)
+- `DvceArray6D<Real> tet_c`: cell-centered tetrad components $`e^{\mu}_{\hat{\alpha}}`$,  _shape/size_: (m, 4, 4, k, j, i)
+- `DvceArray6D<Real> tetcov_c`: cell-centered covariant tetrad components $`e^{\hat{\alpha}}_{\mu}`$,  _shape/size_: (m, 4, 4, k, j, i)
+- `DvceArray5D<Real> tet_d1_x1f`: X1 face-centered tetrad components $`e^{1}_{\hat{\alpha}}`$, _shape/size_: (m, 4, k, j, i)
+- `DvceArray5D<Real> tet_d2_x1f`: X2 face-centered tetrad components $`e^{2}_{\hat{\alpha}}`$, _shape/size_: (m, 4, k, j, i)
+- `DvceArray5D<Real> tet_d3_x1f`: X3 face-centered tetrad components $`e^{3}_{\hat{\alpha}}`$, _shape/size_: (m, 4, k, j, i)
+- `DvceArray6D<Real> na`: projection of $`n^{\zeta}`$ and $n^{\psi}$ onto angle edge normals, _shape/size_: (m, n, k, j, i, 6)
+- `DvceArray6D<Real> norm_to_tet`: transformation between normal frame and tetrad frame,  _shape/size_: (m, 4, 4, k, j, i)
+
+***Shape/Size Indexing Note*: 
+- `m`: `MeshBlock`s in `MeshBlockPack`
+- `n`: $`n_\mathrm{angles}`$
+- `k`: `<meshblock>/nx3` zones
+- `j`: `<meshblock>/nx2` zones 
+- `i`: `<meshblock>/nx1` zones
+- `4`: spacetime directions t, x1, x2, x3
+- `3`: space directions x1, x2, x3
+- `6`: edges of hexagon (or pentagons with an empty final entry)
+
+# Coupling
+`AthenaK` currently supports isotropic scattering and absorption. The radiation source term is evolved via an implicit Backward Euler step (see [Jiang et al. 2021](https://arxiv.org/abs/2102.02212) for more details).  The source term is carried out in the fluid frame, hence requiring transformations of the specific intensity $`I`$ and solid angles $`\Omega`$ (computed upon geodesic grid construction `prgeo->solid_angles`) from the tetrad frame to the fluid frame.  Given a fluid frame frequency-integrated absorption opacity $`\kappa_a`$ and scattering opacity $`\kappa_s`$, the source term will compute the updated intensity in the fluid frame.  After transforming the intensity back to the tetrad frame, the difference in the pre- and post-coupling coordinate frame radiation moments $R^{0}_{\mu}$ inform the update to the (magneto)hydrodynamic conserved variables $`T^0_\mu`$.  
+
+At the moment, the scattering opacity can only be constant and is specified in the input file as `<radiation>/kappa_s`.  The absorption opacity can be constant if specified directly in the input file via `<radiation>/kappa_a`.  Alternatively, if one specifies `<radiation>/power_opacity=true`, the absorption opacity can take on a Kramer's type power law form
+
+```math
+\kappa_a = C \; \rho \; T^{-3.5}
+```
+
+where $`\rho`$ is the fluid frame density and $`T`$ is the fluid frame temperature.  The constant $`C`$ is by default set to 1, however, if the `<units>` block is included in the input file (see **Radiation Units** and [Units](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Units) for more information), it is set to $`8 \times 10^{22}`$ such that when $`\rho = \rho_{\mathrm{cgs}}`$ and $`T = T_{\mathrm{cgs}}`$, we recover the Kramer's absorption opacity for fully ionized hydrogen.  Setting of $`\sigma_a = \rho \kappa_a`$ and $`\sigma_s = \rho \kappa_s`$ subject to the above are carried out in `radiation/radiation_opacities.hpp`.
+
+# Radiation Units
