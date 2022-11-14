@@ -4,7 +4,7 @@ Due to the large number of options required to manage building `AthenaK` and `Ko
     $ cd build
     $ cmake [options] ../
 
-or alternatively, automatically build to a directory with the `cmake` `-B` flag:
+or alternatively, automatically build to a directory with the `-B` argument:
 
     $ cmake -Bbuild [options]
 
