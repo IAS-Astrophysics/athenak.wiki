@@ -77,7 +77,7 @@ To enable the radiation physics module in `AthenaK`, one must include the `<radi
 <radiation>
 nlevel = 1              # number of levels for geodesic mesh
 ```
-Here, `<radiation>/nlevel=1` corresponds to the refinement level of the geodesic grid used to discretize radiation angular space (see [Radiation](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Radiation)).  An `nlevel=1` geodesic mesh corresponds to a mere 12 angles.  
+Here, `<radiation>/nlevel=1` corresponds to the refinement level of the geodesic grid used to discretize radiation angular space (see [Radiation](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Radiation)).  An `nlevel=1` geodesic mesh corresponds to a mere 12 angles.  As elsewhere, many radiation parameters will be set by default (see [Radiation](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Radiation)), for example, for this input file, `<radiation>/reconstruct=plm` (Piecewise Linear Reconstruction) has been implicitly set.  
 
 Finally, as we hope to inspect simulation output, let's designate an output block:
 ```
@@ -89,7 +89,34 @@ dt          = 1.0        # output cadence
 ```
 of `.tab` format, with specified output precision equal to full precision, at an output cadence larger than `<time>/tlim` such that only the initial condition and final solution are dumped.  We will output the coordinate frame radiation moments `<output1>/variable=rad_coord`.  
 
+Next, let's dive into the Hohlraum Problem Generator file `src/pgen/tests/rad_hohlraum.cpp` (relative to the main `AthenaK` directory).  To be verbose, we explicitly launch a kernel to zero the intensity in every angle of every spatial zone for every `MeshBlock` in the `MeshBlockPack` (albeit unnecessary since `Kokkos::View`s are initialized to zero, see [Kokkos View Initialization](https://github.com/kokkos/kokkos/wiki/View#642-initialization)).  By excluding the `<meshblock>` block from our input file, we have implicitly designated only a single `MeshBlock` in the `MeshBlockPack`.
+```
+  // capture variables for kernel
+  MeshBlockPack *pmbp = pmy_mesh_->pmb_pack;
+  auto &indcs = pmy_mesh_->mb_indcs;
+  int &ng = indcs.ng;
+  int n1 = indcs.nx1 + 2*ng;
+  int n2 = (indcs.nx2 > 1) ? (indcs.nx2 + 2*ng) : 1;
+  int n3 = (indcs.nx3 > 1) ? (indcs.nx3 + 2*ng) : 1;
+  int nmb1 = (pmbp->nmb_thispack-1);
+  int nang1 = (pmbp->prad->prgeo->nangles-1);
 
+  auto &i0 = pmbp->prad->i0;
+  par_for("rad_hohlraum",DevExeSpace(),0,nmb1,0,nang1,0,(n3-1),0,(n2-1),0,(n1-1),
+  KOKKOS_LAMBDA(int m, int n, int k, int j, int i) {
+    i0(m,n,k,j,i) = 0.0;
+  });
+```
+In the above, we capture variables for our kernel including the total number of zones (including ghost cells) in each dimension `n1`, `n2`, and `n3`.  We capture the total number of `MeshBlock`s minus one (`par_for` loops are inclusive) `nmb1`.  And finally, we capture the total number of angles from the `Radiation` object's `GeodesicGrid` instance `nang1 = pmbp->prad->prgeo->nangles - 1`.  Finally, we capture the intensity array `pmbp->prad->i0` which will be set in our kernel launch.  We are not done.  Because we have specified `<mesh>/ix1_bc = inflow`, we must set the BoundaryValue `pmbp->prad->pbval_i->i_in` `DualArray2D<Real>`.  
+```
+  auto &i_in = pmbp->prad->pbval_i->i_in;
+  for (int n=0; n<=nang1; ++n) {
+    i_in.h_view(n,BoundaryFace::inner_x1) = (-1.0/(4.0*M_PI));
+  }
+  i_in.template modify<HostMemSpace>();
+  i_in.template sync<DevExeSpace>();
+```
+Recall that we wish to set up our inner boundary condition as an isotropic radiation source with coordinate frame radiation energy density $`R^{00}=1`$.   
 
 ## Thermal Relaxation
 
