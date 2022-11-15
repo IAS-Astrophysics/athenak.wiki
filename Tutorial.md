@@ -9,7 +9,7 @@ This tutorial provides a basic introduction to running `AthenaK`.  It is where a
 5. Running on a Single GPU
 6. Running on Multiple GPUs 
 
-# Radiation Hydrodynamics
+# Radiation (Magneto)hydrodynamics
 
 ## Thermal Relaxation
 
