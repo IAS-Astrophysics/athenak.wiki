@@ -22,17 +22,17 @@ However, often better performance can be achieved by specifying the specific tar
 
 Build for Intel Skylake processor using `icpc` compiler:
 
-    $ cmake -DCMAKE_CXX_COMPILER=icpc -D Kokkos_ARCH_SKX=On ../
+    $ cmake -D CMAKE_CXX_COMPILER=icpc -D Kokkos_ARCH_SKX=On ../
 
 Build for an NVIDIA V100 gpu:
 
-    $  cmake3 -DKokkos_ENABLE_CUDA=On -DKokkos_ARCH_VOLTA70=On -DCMAKE_CXX_COMPILER=${path_to_code}/kokkos/bin/nvcc_wrapper ../
+    $  cmake3 -D Kokkos_ENABLE_CUDA=On -D Kokkos_ARCH_VOLTA70=On -D CMAKE_CXX_COMPILER=${path_to_code}/kokkos/bin/nvcc_wrapper ../
 
 Note that additional options are required to specify a `CUDA` backend and `nvcc` compiler
 
 Build for NVIDIA A100 gpu:
 
-    $  cmake3 -DKokkos_ENABLE_CUDA=On -DKokkos_ARCH_AMPERE80=On -DCMAKE_CXX_COMPILER=${path_to_code}/kokkos/bin/nvcc_wrapper ../
+    $  cmake3 -D Kokkos_ENABLE_CUDA=On -D Kokkos_ARCH_AMPERE80=On -D CMAKE_CXX_COMPILER=${path_to_code}/kokkos/bin/nvcc_wrapper ../
 
 
 ### To build with custom problem generators
@@ -51,4 +51,4 @@ Use the `-D Athena_ENABLE_MPI=ON` option.
 
 Additional compiler options can be included using `-D CMAKE_CXX_FLAGS="options"`.  For example
 
-    $ cmake -DCMAKE_CXX_COMPILER=icpc -D Kokkos_ARCH_BDW=On -D CMAKE_CXX_FLAGS="-O3 -inline-forceinline -qopenmp-simd -qopt-prefetch=4 -diag-disable 3180 " -D CMAKE_C_FLAGS="-O3 -finline-functions" ../
+    $ cmake -D CMAKE_CXX_COMPILER=icpc -D Kokkos_ARCH_BDW=On -D CMAKE_CXX_FLAGS="-O3 -inline-forceinline -qopenmp-simd -qopt-prefetch=4 -diag-disable 3180 " -D CMAKE_C_FLAGS="-O3 -finline-functions" ../
