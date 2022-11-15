@@ -10,7 +10,7 @@ or alternatively, automatically build to a directory by specifying a target dire
 
 Before running `cmake` it is important to ensure the correct compilers, device toolkits (if required), and `MPI` libraries (if required) are properly loaded (see [Requirements](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Requirements)).
 
-`Kokkos` provides many options for controlling `cmake`, see their [documentation](https://kokkos.github.io/kokkos-core-wiki/keywords.html).  The following are useful `cmake` options frequently used with `AthenaK `
+`Kokkos` provides many options for controlling `cmake`, see their [documentation](https://kokkos.github.io/kokkos-core-wiki/keywords.html).  The following are useful `cmake` options frequently used with `AthenaK`:
 
 ### Building for different architectures
 
