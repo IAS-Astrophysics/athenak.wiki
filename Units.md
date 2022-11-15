@@ -24,8 +24,18 @@ time_cgs    = 3.15576e+13             # time is 1 Myr
 mu          = 1.27                    # mean molecular weight
 ```
 
-## Relativity
-TODO(@pdmullen)
+## General Relativity
+In General Relativistic (Magneto)hydrodyanmics, the system of equations are scale invariant.  In this way, there exists freedom in manipulating, in any one simulation, (1) the density scale to set the density, internal energy, and magnetic field strength in physical units and (2) the black hole mass to set the physical length scale $`\mathcal{L} = G M/c^2`$ (and hence timescale $`\mathcal{T} = \mathcal{L}/c`$) where $`G`$ is the gravitational constant and $`c`$ is the speed of light (see [Wong et al. 2022](https://arxiv.org/abs/2202.11721) for a nice discussion).  
 
-## Radiation
-TODO(@pdmullen)
+In General Relativistic Radiation (Magneto)hydrodyanmics (see [Radiation](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Radiation)), however, the system of equations are no longer scale invariant.  Thus, one must specify the relevant physical scales in the problem.  Rather than specifying a length, mass, and time unit, as described above, it is oft easier to specify a black hole mass and density unit.  Given the gravitational constant, the speed of light, and the black hole mass, one can derive the length and time scales in cgs units.  Combined with a density unit, the mass scale can then be derived.  Finally, given the mean molecular weight (same as above), one can infer the temperature unit.  Therefore, when working with General Relativistic Radiation (Magneto)hydrodyanmics, we enable the user to specify
+
+```
+<units>
+density_cgs = 1.0e-2  # density unit in g/cm3
+bhmass_msun = 10.0    # black hole mass in solar masses
+mu          = 0.5     # mean molecular weight (in amu)
+```
+
+**_Note_: In the above, note that the black hole mass must be specified in solar masses.  The conversion of the black hole mass to cgs units is handled by the `Units` API. 
+
+In the codebase, one will notice that no `Units` member enters in the case of General Relativistic (Magneto)hydrodynamics (which makes sense given scale invariance).  However, in the case of General Relativistic (Magneto)hydrodynamics, if the `<units>` block is specified, units are heavily used in the radiation source term (see the **Coupling** section of [Radiation](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Radiation)).   
