@@ -12,7 +12,7 @@ Radiation transport can be enabled in `AthenaK` by simply including the `<radiat
 
 # Quick Reference
 
-### Selecting Physics In The Input File:
+### Selecting Physics In the Input File:
 
 GR Radiation Transport (Vacuum): `<radiation>`\
 GR Radiation Hydrodyanmics: `<radiation>` + `<hydro>` \
