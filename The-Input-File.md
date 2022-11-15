@@ -67,13 +67,22 @@ White space after the parameter name, after the `=`, and before the `#` characte
   * `gamma_max` (optional) : maximum Lorentz factor in SR and GR (default = 1000)
 
 * `<radiation>` (**optional**) : parameters of radiation
-  * `nlevel` (**mandatory** for isothermal EOS) : level of geodesic mesh determining total number of angles
-  * TODO(@pdmullen)...
+  * nlevel`: (mandatory) refinement level for geodesic mesh
+  * rotate_geo`: (optional) rotate geodesic mesh to reduce grid alignment (default: true)
+  * angular_fluxes`: (optional) (default: true) flag to potentially disable angular fluxes
+  * reconstruct`: (optional) set radiation spatial reconstruction algorithm (options: `dc`, `ppm4`, `ppmx`, `wenoz`) (default: `plm`)
+  * rad_source`: (optional) enables radiation source term (default: true) 
+  * fixed_fluid`: (optional) if true, solve transport problem without evolving (magneto)hydrodynamics (default: false)
+  * affect_fluid`: (optional) if false, apply source term to intensity field, but do not feedback on fluid (i.e., disable source term update of $`T^0_\mu`$ from differences in pre- and post-coupling radiation moments; *this is non-conservative*) (default: true)
+  * arad`: (mandatory if `<units>` excluded and `<radiation>/rad_source=true`) radiation constant in code units
+  * kappa_s`: (mandatory if `<radiation>/rad_source=true`) scattering opacity in code units (or cgs units if `<units>` included)
+  * kappa_a`: (mandatory if `<radiation>/rad_source=true` and `<radiation>/power_opacity=false`) absorption opacity in code units (or cgs units if `<units>` included)
+  * power_opacity`: (optional) enable Kramer's type absorption opacity (default: false)
+  * beam_source`: (optional) flag to enable allocation of beam mask, for use with radiation beam source (default: false)
+  * dii_dt`: (mandatory if `<radiation>/beam_source`) dI/dt for angular bins flagged in beam mask
 
 * `<coord>` (depends) : parameters for GR coordinate system
-  * `m` (depends) : mass of black hole
   * `a` (depends) : spin of black hole
-  * TODO(@pdmullen)
   
 * `<problem>` (optional) : problem-specific parameters
 
