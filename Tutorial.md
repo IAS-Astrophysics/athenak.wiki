@@ -11,6 +11,8 @@ This tutorial provides a basic introduction to running `AthenaK`.  It is where a
 
 # Radiation (Magneto)hydrodynamics
 
+## 2D Hohlraum
+
 ## Thermal Relaxation
 
 ## Radiating Tori
