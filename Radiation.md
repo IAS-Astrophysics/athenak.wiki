@@ -13,11 +13,12 @@ Radiation transport can be enabled in `AthenaK` by simply including the `<radiat
 # Quick Reference
 
 ### Selecting Physics:
-GR Radiation Transport (Vacuum): `<radiation>` + `<coord>/general_rel=true` \
-GR Radiation Hydrodyanmics: `<radiation>` + `<hydro>` + `<coord>/general_rel=true` \
-GR Radiation Magnetohydrodynamics: `<radiation>` + `<mhd>` + `<coord>/general_rel=true`
 
-**_Note_: When `<coord>/general_rel=true`, the `Coordinates` class will also expect the black hole dimensionless spin `<coord>/a`.  `<coord>/minkowski=true` will override metrics and tetrads to give Minkowski space.
+GR Radiation Transport (Vacuum): `<radiation>`\
+GR Radiation Hydrodyanmics: `<radiation>` + `<hydro>` \
+GR Radiation Magnetohydrodynamics: `<radiation>` + `<mhd>` + 
+
+**_Note_: All GR radiation physics additionally require `<coord>/general_rel=true`.  When `<coord>/general_rel=true`, the `Coordinates` class will also expect the black hole dimensionless spin `<coord>/a`.  `<coord>/minkowski=true` will override metrics and tetrads to give Minkowski space.
 
 ### Radiation Parameters:
 - `<radiation>/nlevel`: (mandatory) refinement level for geodesic mesh (See **Intensities and Frames**)
