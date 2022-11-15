@@ -32,7 +32,7 @@ GR Radiation Magnetohydrodynamics: `<radiation>` + `<mhd>` + `<coord>/general_re
 - `<radiation>/kappa_a`: (mandatory if `<radiation>/rad_source=true` and `<radiation>/power_opacity=false`) absorption opacity in code units (or cgs units if `<units>` included) (see **Coupling** and **Radiation Units**)
 - `<radiation>/power_opacity`: (default: false) enable Kramer's type absorption opacity (see **Coupling** and **Radiation Units**)
 - `<radiation>/beam_source`: (default: false) flag to enable allocation of beam mask, for use with radiation beam source (see **Beam Source**)
-- `<radiation>/dii_dt`: (mandatory if <radiation>/beam_source) dI/dt for angular bins flagged in beam mask (see **Beam Source**)
+- `<radiation>/dii_dt`: (mandatory if `<radiation>/beam_source`) dI/dt for angular bins flagged in beam mask (see **Beam Source**)
 
 
 # Intensities and Frames
