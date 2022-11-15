@@ -72,7 +72,24 @@ minkowski = true      # Minkowski flag
 ```
 This problem is carried out in flat space, however, recall that the `AthenaK` radiation physics module requires general relativity.  Therefore, we specify `coord/general_rel=true`.  Instead of invoking the Cartesian Kerr-Schild metric for this problem, we enable flat space by specifying `<coord>/minkowski=true`.  
 
-To enable the radiation physics module in `AthenaK`
+To enable the radiation physics module in `AthenaK`, one must include the `<radiation>` block in the input file.  
+```
+<radiation>
+nlevel = 1              # number of levels for geodesic mesh
+```
+Here, `<radiation>/nlevel=1` corresponds to the refinement level of the geodesic grid used to discretize radiation angular space (see [Radiation](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Radiation)).  An `nlevel=1` geodesic mesh corresponds to a mere 12 angles.  
+
+Finally, as we hope to inspect simulation output, let's designate an output block:
+```
+<output1>
+file_type   = tab        # output format
+data_format = %24.16e    # output precision
+variable    = rad_coord  # choice of variables to output
+dt          = 1.0        # output cadence
+```
+of `.tab` format, with specified output precision equal to full precision, at an output cadence larger than `<time>/tlim` such that only the initial condition and final solution are dumped.  We will output the coordinate frame radiation moments `<output1>/variable=rad_coord`.  
+
+
 
 ## Thermal Relaxation
 
