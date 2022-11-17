@@ -146,6 +146,6 @@ Accordingly, `<radiation>/kappa_s` and `<radiation>/kappa_a` (if `radiation/powe
 
 A common test problem is to send off beams of radiation in a given space time. When `<radiation>/beam_source=true` is specified in the input file, an additional
 
-- `DvceArray5D<bool> beam_mask`: cell-centered intensity $`I`$ mask, _shape/size_: (m, n, k, j, i)
+- `DvceArray5D<bool> beam_mask`: cell-centered intensity mask, _shape/size_: (m, n, k, j, i)
 
 is allocated. In a problem generator, one can set specific angles in the boolean mask to `true` in order to illuminate that bin. For example, one might wish to set up a flashlight beam with a given spatial width and finite opening angle in either flat space or about a (spinning) black hole. The boolean mask is referenced in a source term update (not to be confused with the radiation coupling source term) which updates the intensity in the triggered angular bins by `<radiation>/dii_dt` over a numerical time step.
