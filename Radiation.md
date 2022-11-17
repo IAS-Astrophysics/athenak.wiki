@@ -71,11 +71,11 @@ Clearly, there are many coefficients wandering around, each requiring pesky sums
 
 ### Intensity/Fluxes
 
-- `DvceArray5D<Real> i0`: cell-centered intensity $`I`$, _shape/size_: (m, n, k, j, i)
-- `DvceArray5D<Real> i1`: cell-centered 2nd register for intensity $`I`$ (needed for RK logic), _shape/size_: (m, n, k, j, i)
-- `DvceArray5D<Real> coarse_i0`: cell-centered intensity $`I`$ on 2x coarser grid (for SMR/AMR), _shape/size_: (m, n, k, j, i)
-- `DvceFaceFld5D<Real> iflx`: face-centered spatial intensity $`I`$ fluxes, _shape/size_: (m, n, k, j, i) $`\times`$ 3
-- `DvceArray5D<Real> divfa`: cell-centered flux divergence of angular intensity $`I`$ fluxes, _shape/size_: (m, n, k, j, i)
+- `DvceArray5D<Real> i0`: cell-centered intensity $`n^0 n_0 I`$, _shape/size_: (m, n, k, j, i)
+- `DvceArray5D<Real> i1`: cell-centered 2nd register for intensity $`n^0 n_0 I`$ (needed for RK logic), _shape/size_: (m, n, k, j, i)
+- `DvceArray5D<Real> coarse_i0`: cell-centered intensity $`n^0 n_0 I`$ on 2x coarser grid (for SMR/AMR), _shape/size_: (m, n, k, j, i)
+- `DvceFaceFld5D<Real> iflx`: face-centered spatial intensity fluxes, _shape/size_: (m, n, k, j, i) $`\times`$ 3
+- `DvceArray5D<Real> divfa`: cell-centered flux divergence of angular intensity fluxes, _shape/size_: (m, n, k, j, i)
 
 ### Frames/Transformations
 
@@ -147,4 +147,4 @@ A common test problem is to send off beams of radiation in a given space time. W
 
 - `DvceArray5D<bool> beam_mask`: cell-centered intensity $`I`$ mask, _shape/size_: (m, n, k, j, i)
 
-is allocated. In a problem generator, one can set specific angles in the boolean mask to `true` in order to illuminate that bin. For example, one might want wish set up a flashlight beam with a given spatial width and finite opening angle in either flat space or about a (spinning) black hole. The boolean mask is referenced in a source term update (not to be confused with the radiation coupling source term) which updates the intensity in the triggered angular bins by `<radiation>/dii_dt` over a numerical time step.
+is allocated. In a problem generator, one can set specific angles in the boolean mask to `true` in order to illuminate that bin. For example, one might wish to set up a flashlight beam with a given spatial width and finite opening angle in either flat space or about a (spinning) black hole. The boolean mask is referenced in a source term update (not to be confused with the radiation coupling source term) which updates the intensity in the triggered angular bins by `<radiation>/dii_dt` over a numerical time step.
