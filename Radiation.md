@@ -130,7 +130,7 @@ The radiation physics module handles units differently for two different workflo
 
 First, consider the case that the `<units>` block is not included. In this scenario, when `radiation/rad_source=true`, the radiation constant $`a_\mathrm{rad}`$ must be set via `radiation/arad` and opacities must be set via `radiation/kappa_s` and `radiation/kappa_a` (unless computed automatically via `radiation/power_opacity=true`; see above), where all are assumed to be provided in code units.
 
-In the scenario, that the `<units>` block is included, $`a_\mathrm{rad}`$ is set automatically from the prescribed density unit `<units>/density_cgs`, black hole mass (in solar masses) `<units>/bhmass_msun`, and mean molecular mass (in amu) `<units>/mu`, e.g.,
+In the scenario that the `<units>` block is included, $`a_\mathrm{rad}`$ is set automatically from the prescribed density unit `<units>/density_cgs`, black hole mass (in solar masses) `<units>/bhmass_msun`, and mean molecular mass (in amu) `<units>/mu`, e.g.,
 
 ```
 <units>
