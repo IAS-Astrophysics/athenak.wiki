@@ -116,7 +116,7 @@ In the above, we capture variables for our kernel including the total number of 
   i_in.template modify<HostMemSpace>();
   i_in.template sync<DevExeSpace>();
 ```
-Recall that we wish to set up our inner boundary condition as an isotropic radiation source with coordinate frame radiation energy density $`R^{00}=1`$.  This means that each angle should be initialized with intensity $`I = 1/4\pi`$.  In the above, we go through each angle and set the inner_x1 boundary to this value.  **Notice the appearance of a minus sign**__: the intensity array `i0` and boundary `i_in` are truthfully the conserved intensity $`n^0 n_0 I`$;  in flat space, $`n^0 n_0 = -1`$.  
+Recall that we wish to set up our inner boundary condition as an isotropic radiation source with coordinate frame radiation energy density $`R^{00}=1`$.  This means that each angle should be initialized with intensity $`I = 1/4\pi`$.  In the above, we go through each angle and set the inner_x1 boundary to this value.  _**Notice the appearance of a minus sign**_: the intensity array `i0` and boundary `i_in` are truthfully the conserved intensity $`n^0 n_0 I`$;  in flat space, $`n^0 n_0 = -1`$.  
 
 ## Thermal Relaxation
 
