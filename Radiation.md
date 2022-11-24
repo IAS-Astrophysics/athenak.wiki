@@ -86,7 +86,6 @@ Clearly, there are many coefficients wandering around, each requiring pesky sums
 - `DvceArray5D<Real> tet_d1_x1f`: X1 face-centered tetrad components $`e^{1}_{\hat{\alpha}}`$, _shape/size_: (m, 4, k, j, i)
 - `DvceArray5D<Real> tet_d2_x1f`: X2 face-centered tetrad components $`e^{2}_{\hat{\alpha}}`$, _shape/size_: (m, 4, k, j, i)
 - `DvceArray5D<Real> tet_d3_x1f`: X3 face-centered tetrad components $`e^{3}_{\hat{\alpha}}`$, _shape/size_: (m, 4, k, j, i)
-- `DvceArray5D<Real> n0`: cell-centered $`n^0`$, _shape/size_: (m, n, k, j, i)
 - `DvceArray6D<Real> na`: projection of $`n^{\zeta}`$ and $`n^{\psi}`$ onto angle edge normals, _shape/size_: (m, n, k, j, i, 6)
 - `DvceArray6D<Real> norm_to_tet`: transformation between normal frame and tetrad frame, _shape/size_: (m, 4, 4, k, j, i)
 
