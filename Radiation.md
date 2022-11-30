@@ -62,7 +62,7 @@ where $`\zeta`$ and $`\psi`$ are an angle's polar and azimuthal coordinate, resp
 Intensities (and hence geodesic grids) are defined in an orthonormal tetrad frame. Tetrad frame components $`e^{\mu}_{\hat{\alpha}}`$ obeying
 
 ```math
-g_{\mu \nu} e^{\mu}_{\hat{\alpha}} e^{\nu}_{\hat{\beta}} = \eta_{\hat{\alpha} \hat{\beta}}
+g_{\mu \nu} e^{\mu}_{(\hat{\alpha})} e^{\nu}_{(\hat{\beta})} = \eta_{\hat{\alpha} \hat{\beta}}
 ```
 
 inform the transformation between the coordinate frame and the tetrad frame and are used to set the coefficients $`n^{\mu}`$ in the transport equation. Tetrad frame components $`e^{\mu}_{\hat{\alpha}}`$, Ricci rotation coefficients $`\omega^{\hat{\gamma}}_{\hat{\alpha} \hat{\beta}}`$, and tetrad derivatives are used to compute $`n^\zeta`$ and $`n^\psi`$. Many tetrads could be formulated that obey the constraint $`g_{\mu \nu} e^{\mu}_{\hat{\alpha}} e^{\nu}_{\hat{\beta}} = \eta_{\hat{\alpha} \hat{\beta}}`$, however, in `AthenaK`'s `radiation/radiation_tetrad.hpp`, we restrict ourselves to a Cartesian tetrad for a Cartesian Kerr-Schild metric/coordinate system whereby tetrad frame components are specified by $`e^{\mu}_{\hat{0}} = -\alpha g^{0 \mu}`$ (where $`\alpha`$ is the lapse) with remaining components computed via Gram-Schmidt on Cartesian vectors.  The derivation of the tetrad employed by `AthenaK` can be viewed in [this Mathematica script](uploads/74dbd86185f491f914c2b572f3ae597c/cks_tetrad.nb).
