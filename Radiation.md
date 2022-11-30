@@ -3,7 +3,7 @@
 `AthenaK` contains a physics module capable of integrating the time-dependent, frequency-integrated, general relativistic radiation transport equation in stationary spacetimes:
 
 ```math
-    \frac{\partial \left( n^0 n_0 I \right) }{\partial t} + \frac{1}{\sqrt{-g}} \frac{\partial}{\partial x^i} \left(\sqrt{-g} n^i n_0 I \right) + \frac{1}{\sin \zeta} \frac{\partial}{\partial \zeta} \left( \sin \zeta \; n^\zeta n_0 I \right) + \frac{\partial}{\partial \psi} \left(n^\psi n_0 I \right) = n_0 \left(j - \alpha I \right)
+    \frac{\partial \left( n^0 n_0 I \right) }{\partial t} + \frac{1}{\sqrt{-g}} \frac{\partial}{\partial x^i} \left(\sqrt{-g} n^i n_0 I \right) + \frac{1}{\sin \zeta} \frac{\partial}{\partial \zeta} \left( \sin \zeta \; n^\zeta n_0 I \right) + \frac{\partial}{\partial \psi} \left(n^\psi n_0 I \right) = n_0 \left(j - \bar{\alpha} I \right)
 ```
 
 This flux conservative equation (see [Davis & Gammie 2019](https://arxiv.org/abs/1911.07950)) expresses the time derivative of a "conserved" intensity $`n^0 n_0 \: I`$ as the divergence of fluxes, both spatial (second term) and angular (third and fourth terms). The final term expresses the source term associated with changes in intensity due to emission and absorprtion/scattering. `AthenaK` only supports Minkowski and Cartesian Kerr-Schild metrics for which both have $`\sqrt{-g} = 1`$.
