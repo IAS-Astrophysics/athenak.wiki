@@ -79,8 +79,8 @@ Clearly, there are many coefficients wandering around, each requiring pesky sums
 
 ### Frames/Transformations
 
-- `DualArray2D<Real> nh_c`: normal vector $`\hat{n}^\mu`$ defined at angle centers, _shape/size_: (n, 4)
-- `DualArray3D<Real> nh_f`: normal vector $`\hat{n}^\mu`$ defined at angle faces (i.e., along hexa/pentagonal edges), _shape/size_: (n, 6, 4)
+- `DualArray2D<Real> nh_c`: normal vector $`n^{(\hat{\alpha})}`$ defined at angle centers, _shape/size_: (n, 4)
+- `DualArray3D<Real> nh_f`: normal vector $`n^{(\hat{\alpha})}`$ defined at angle faces (i.e., along hexa/pentagonal edges), _shape/size_: (n, 6, 4)
 - `DvceArray6D<Real> tet_c`: cell-centered tetrad components $`e^{\mu}_{(\hat{\alpha})}`$, _shape/size_: (m, 4, 4, k, j, i)
 - `DvceArray6D<Real> tetcov_c`: cell-centered covariant tetrad components $`e_{(\hat{\alpha}) \mu}`$, _shape/size_: (m, 4, 4, k, j, i)
 - `DvceArray5D<Real> tet_d1_x1f`: X1 face-centered tetrad components $`e^{1}_{(\hat{\alpha})}`$, _shape/size_: (m, 4, k, j, i)
