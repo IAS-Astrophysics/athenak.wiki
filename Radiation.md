@@ -51,10 +51,10 @@ The refinement level `<radiation>/nlevel` must be specified in the input file fo
 Radiation angular space could be described in a spherical polar coordinate system:
 
 ```math
-\n^{\hat{0}} = 1 \\
-\n^{\hat{1}} = \sin \zeta \cos \psi \\
-\n^{\hat{2}} = \sin \zeta \sin \psi \\
-\n^{\hat{3}} = \cos \zeta
+n^{\hat{0}} = 1 \\
+n^{\hat{1}} = \sin \zeta \cos \psi \\
+n^{\hat{2}} = \sin \zeta \sin \psi \\
+n^{\hat{3}} = \cos \zeta
 ```
 
 where $`\zeta`$ and $`\psi`$ are an angle's polar and azimuthal coordinate, respectively. If a user wishes, the spherical polar coordinate system describing radiation angular space can be rotated to reduce alignment with the spatial grid via `<radiation>/rotate_geo=true`. In all cases, the resultant $`\hat{n}^{\hat{\mu}}`$ computed at cell centers are stored in the `Radiation` class member `DualArray2D<Real> nh_c`.
