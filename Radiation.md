@@ -59,7 +59,7 @@ n^{\hat{3}} = \cos \zeta
 
 where $`\zeta`$ and $`\psi`$ are an angle's polar and azimuthal coordinate, respectively. If a user wishes, the spherical polar coordinate system describing radiation angular space can be rotated to reduce alignment with the spatial grid via `<radiation>/rotate_geo=true`. In all cases, the resultant $`\hat{n}^{\hat{\mu}}`$ computed at cell centers are stored in the `Radiation` class member `DualArray2D<Real> nh_c`.
 
-Intensities (and hence geodesic grids) are defined in an orthonormal tetrad frame. Tetrad frame components $`e^{\mu}_{\hat{\alpha}}`$ obeying
+Intensities (and hence geodesic grids) are defined in an orthonormal tetrad frame. Tetrad frame components $`e^{\mu}_{(\hat{\alpha})}`$ obeying
 
 ```math
 g_{\mu \nu} e^{\mu}_{(\hat{\alpha})} e^{\nu}_{(\hat{\beta})} = \eta_{\hat{\alpha} \hat{\beta}}
