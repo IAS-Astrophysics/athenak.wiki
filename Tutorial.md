@@ -138,10 +138,10 @@ Now there should be three output directories containing dumps from calculations 
 ```
 gnuplot> set xlabel "x"
 gnuplot> set ylabel "R^{00}"
-gnuplot>  plot "hohlraum_nlevel1/tab/hohlraum_1d.rad_coord.00001.tab" using 3:4 with lines, \
-               "hohlraum_nlevel3/tab/hohlraum_1d.rad_coord.00001.tab" using 3:4 with lines, \
-               "hohlraum_nlevel5/tab/hohlraum_1d.rad_coord.00001.tab" using 3:4 with lines, \
-               [0:0.75] 0.5*(1-x/0.75) with lines
+gnuplot> plot "hohlraum_nlevel1/tab/hohlraum_1d.rad_coord.00001.tab" using 3:4 with lines, \
+              "hohlraum_nlevel3/tab/hohlraum_1d.rad_coord.00001.tab" using 3:4 with lines, \
+              "hohlraum_nlevel5/tab/hohlraum_1d.rad_coord.00001.tab" using 3:4 with lines, \
+              [0:0.75] 0.5*(1-x/0.75) with lines
 ```
 produces the following: 
 ![hohlraum_1d](uploads/79f6cfb389258f6c8392eb4e21bdb0ae/hohlraum_1d.jpg)
