@@ -133,10 +133,20 @@ Input file parameters can be overridden on the command line.  Let's rerun the ca
 ./athena -i ../../inputs/tests/hohlraum_1d.athinput -d hohlraum_nlevel5 radiation/nlevel=5
 ```
 
-Now there should be three output directories containing dumps from calculations invoking three different angular resolutions for the radiation field.  Let's plot the result and compare to the analytic solution! Here we use `gnuplot`:
+Now there should be three output directories containing dumps from calculations invoking three different angular resolutions for the radiation field.  Let's plot the result and compare to the analytic solution! Here we use `gnuplot`.  Runnning
 
+```
+gnuplot> set xlabel "x"
+gnuplot> set ylabel "R^{00}"
+gnuplot>  plot "hohlraum_nlevel1/tab/hohlraum_1d.rad_coord.00001.tab" using 3:4 with lines, \
+               "hohlraum_nlevel3/tab/hohlraum_1d.rad_coord.00001.tab" using 3:4 with lines, \
+               "hohlraum_nlevel5/tab/hohlraum_1d.rad_coord.00001.tab" using 3:4 with lines, \
+               [0:0.75] 0.5*(1-x/0.75) with lines
+```
+produces the following: 
+![hohlraum_1d](uploads/79f6cfb389258f6c8392eb4e21bdb0ae/hohlraum_1d.jpg)
 
-
+Clearly the `nlevel=1` geodesic grid under-resolves the problem but as the angular resolution increases, we converge on the analytic (orange) solution.  
 
 
 
