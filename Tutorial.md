@@ -124,7 +124,7 @@ Next, let's run the test problem.  From within `build/src/`, run
 ./athena -i ../../inputs/tests/hohlraum_1d.athinput -d hohlraum_nlevel1
 ```
 
-This will execute the program, running our 1D Hohlraum test with an `nlevel=1` geodesic grid and place the outputs in an output directory specified with the `-d` flag, `hohlraum_nlevel1`.  
+This will execute the program, running our 1D Hohlraum test with an `nlevel=1` geodesic grid and place the outputs in an output directory specified with the `-d` flag, `hohlraum_nlevel1/`.  
 
 Input file parameters can be overridden on the command line.  Let's rerun the calculation with a level 3 and level 5 geodesic grid.  
 
