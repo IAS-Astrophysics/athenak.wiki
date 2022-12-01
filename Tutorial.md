@@ -5,29 +5,29 @@ This tutorial provides a basic introduction to running `AthenaK`.  It is where a
 1. Hydrodynamics and MHD
 2. SMR and AMR
 3. Special and General Relativity
-4. Radiation (Magneto)hydrodynamics
+4. Radiation Transport
 5. Running on a Single GPU
 6. Running on Multiple GPUs 
 
-# General Relativistic Radiation (Magneto)hydrodynamics
-In the following, we present a quick tutorial for running general relativistic radiation magnetohydrodynamics in `AthenaK`.  We walk through three test problems, each incrementing difficulty, starting with the 1D Hohlraum test (vacuum transport), moving on to the thermal relaxation test (radiation hydrodynamics), and finishing with radiating black hole accretion flows (general relativistic radiation magnetohydrodynamics).
-
-## 1D Hohlraum
-[Ryan & Dolence (2019)](https://arxiv.org/abs/1907.09625) presented the Hohlraum streaming test whereby the time evolution of a radiation field is tracked after initializing a boundary of a 1D domain with an isotropic radiation field (with radiation energy density $`R^{00}_\mathrm{boundary} = 1`$). From simple geometric arguments, one can find an analytic solution for the coordinate frame radiation energy density $`R^{00}`$ at time $`t`$ and position $`x`$:
+# 1. Hydrodynamics and MHD
+# 2. SMR and AMR
+# 3. Special and General Relativity
+# 4. Radiation Transport
+In the following, we present a quick tutorial for running general relativistic radiation transport in `AthenaK`. [Ryan & Dolence (2019)](https://arxiv.org/abs/1907.09625) presented the Hohlraum streaming test whereby the time evolution of a radiation field is tracked after initializing a boundary of a 1D domain with an isotropic radiation field (with radiation energy density $`R^{00}_\mathrm{boundary} = 1`$). From simple geometric arguments, one can find an analytic solution for the coordinate frame radiation energy density $`R^{00}`$ at time $`t`$ and position $`x`$:
 
 ```math
 R^{00}_\mathrm{analytic} = \frac{1}{2} \left( 1 - \frac{x}{t} \right )
 ```
 
-This will be the first problem we tackle in this tutorial.  Let's begin by building `AthenaK` on an x86 compatible processor (see [Build](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Build)).  From within the `AthenaK` main directory, running
+Let's begin by building `AthenaK` on an x86 compatible processor (see [Build](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Build)).  From within the `AthenaK` main directory, running
 ```
 cmake -B build 
 ```
-creates a build directory for `AthenaK` called `build`.  Let's dive into `build/src`,
+creates a build directory for `AthenaK` called `build`.  Let's dive into `build/src/`,
 ```
 cd build/src/
 ```
-and make the executable:
+and make the executable (using all available threads):
 ```
 make -j
 ```
@@ -118,6 +118,27 @@ In the above, we capture variables for our kernel including the total number of 
 ```
 Recall that we wish to set up our inner boundary condition as an isotropic radiation source with coordinate frame radiation energy density $`R^{00}=1`$.  This means that each angle should be initialized with intensity $`I = 1/4\pi`$.  In the above, we go through each angle and set the inner_x1 boundary to this value.  _**Notice the appearance of a minus sign**_: the intensity array `i0` and boundary `i_in` are truthfully the conserved intensity $`n^0 n_0 I`$;  in flat space, $`n^0 n_0 = -1`$.  
 
-## Thermal Relaxation
+Next, let's run the test problem.  From within `build/src/`, run
 
-## Radiating Tori
+```
+./athena -i ../../inputs/tests/hohlraum_1d.athinput -d hohlraum_nlevel1
+```
+
+This will execute the program, running our 1D Hohlraum test with an `nlevel=1` geodesic grid and place the outputs in an output directory specified with the `-d` flag, `hohlraum_nlevel1`.  
+
+Input file parameters can be overridden on the command line.  Let's rerun the calculation with a level 3 and level 5 geodesic grid.  
+
+```
+./athena -i ../../inputs/tests/hohlraum_1d.athinput -d hohlraum_nlevel3 radiation/nlevel=3
+./athena -i ../../inputs/tests/hohlraum_1d.athinput -d hohlraum_nlevel5 radiation/nlevel=5
+```
+
+Now there should be three output directories containing dumps from calculations invoking three different angular resolutions for the radiation field.  Let's plot the result and compare to the analytic solution! Here we use `gnuplot`:
+
+
+
+
+
+
+# 5. Running on a Single GPU
+# 6. Running on Multiple GPUs 
