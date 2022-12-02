@@ -38,4 +38,4 @@ mu          = 0.5     # mean molecular weight (in amu)
 
 **_Note_: In the above, note that the black hole mass **must be specified in solar masses**.  The conversion of the black hole mass to cgs units is handled by the `Units` API. 
 
-In the codebase, one will notice that no `Units` member enters in the case of General Relativistic (Magneto)hydrodynamics (which makes sense given the scale invariance).  However, in the case of General Relativistic (Magneto)hydrodynamics, if the `<units>` block is specified, units are heavily used in the radiation source term (see the **Coupling** section of [Radiation](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Radiation)).   
+In the codebase, one will notice that no `Units` member enters in the case of General Relativistic (Magneto)hydrodynamics (which makes sense given the scale invariance).  However, in the case of General Relativistic Radiation (Magneto)hydrodynamics, if the `<units>` block is specified, units are heavily used in the radiation source term (see the **Coupling** section of [Radiation](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Radiation)).   
