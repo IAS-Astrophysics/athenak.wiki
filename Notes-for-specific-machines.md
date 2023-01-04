@@ -45,6 +45,10 @@ srun --cpus-per-task=$SLURM_CPUS_PER_TASK --cpu-bind=cores --gpu-bind=single:2 \
   $athenak/$build/src/athena <athenak options>"
 ```
 
+This can be submitted with `sbatch <script>`.
+
 ##### Notes
 
 There are 4 GPUs per node, so generally `<tasks> = <nodes> * 4`. The code does not necessarily use all 16 CPUs per task, but this forces the tasks to be bound appropriately to NUMA nodes. The `--gpu-bind=single:2` statement may appear odd (we want 1 task per GPU, not 2), but this is a workaround for a bug in the current Slurm version installed.
+
+Scratch space appropriate for large I/O is under `/mnt/ceph/users/`.
