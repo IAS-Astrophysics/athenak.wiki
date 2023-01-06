@@ -1,8 +1,50 @@
 Every machine has its own idiosyncrasies, especially when running code on GPUs. Below are settings that are known to work on various scientific clusters.
 
-Here the top-level `AthenaK` directory will be denoted `$athenak`, and the relative build directory will be denoted `$build`.
+
+
+### ALCF: Polaris (A100 GPU nodes)
+##### Configuration and compilation
+It is possible to build AthenaK on a login node or a compute node (from an interactive job or a non-interactive script).
+
+```
+# module load PrgEnv-nvhpc  # default module, version 21.9 as of Jan 2023. 
+
+# workaround for known issue with nvhpc/21.9 Lmod modulefile (ticket open with HPE Cray):
+unset CC
+unset F77
+unset CXX
+unset FC
+unset F90
+
+cd ~/athenak
+rm -rfd build
+mkdir build; cd build
+cmake -D Athena_ENABLE_MPI=ON -DKokkos_ENABLE_CUDA=On -DPROBLEM=gr_torus -DKokkos_ARCH_AMPERE80=On -DCMAKE_CXX_COMPILER=/home/felker/athenak/kokkos/bin/nvcc_wrapper ..
+make -j32
+```
+
+Note, the `PrgEnv-nvhpc` will use `nvhpc/21.9` and a bundled CUDA Toolkit version 11.4, by default. `PrgEnv-nvidia` is an essentially equivalent but deprecated module. A user can override the CUDA Toolkit version by executing "module load cudatoolkit-standalone/..."
+
+##### Interactive job
+All multi-GPU jobs assume that you have a local copy of the script https://github.com/argonne-lcf/GettingStarted/blob/master/Examples/Polaris/affinity_gpu/set_affinity_gpu_polaris.sh in your home directory. This is required to enforce that only 1 distinct GPU device per node is visible to each MPI rank, since the PBS scheduler does not offer such a built-in option (unlike Slurm or IBM LSF). Kokkos 4.x may support MPICH rank discovery and round-robin device assignment with `--kokkos-map-device-id-by=mpi_rank`.
+
+This example is for two nodes and uses the debug queue:
+```
+qsub -A RadBlackHoleAcc -q debug -I -l select=2:ncpus=64:ngpus=4,walltime=1:00:00,filesystems=eagle:swift
+
+cd ~/athenak/build/src/
+export MPICH_GPU_SUPPORT_ENABLED=1
+
+mpiexec -np 1 --ppn 4 -d 16 --cpu-bind depth -env OMP_NUM_THREADS=16 ~/set_affinity_gpu_polaris.sh ./athena -i ../../inputs/grmhd/gr_torus_mhd_sane.athinput
+mpiexec -np 2 --ppn 4 -d 16 --cpu-bind depth -env OMP_NUM_THREADS=16 ~/set_affinity_gpu_polaris.sh ./athena -i ../../inputs/grmhd/gr_torus_mhd_sane.athinput
+mpiexec -np 4 --ppn 4 -d 16 --cpu-bind depth -env OMP_NUM_THREADS=16 ~/set_affinity_gpu_polaris.sh ./athena -i ../../inputs/grmhd/gr_torus_mhd_sane.athinput
+mpiexec -np 8 --ppn 4 -d 16 --cpu-bind depth -env OMP_NUM_THREADS=16 ~/set_affinity_gpu_polaris.sh ./athena -i ../../inputs/grmhd/gr_torus_mhd_sane.athinput
+```
+
+##### PBS job script
 
 ### Flatiron Institute: Rusty (A100 GPU nodes)
+Here the top-level `AthenaK` directory will be denoted `$athenak`, and the relative build directory will be denoted `$build`.
 
 ##### Configuration and compilation
 
