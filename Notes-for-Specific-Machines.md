@@ -23,7 +23,7 @@ cmake -D Athena_ENABLE_MPI=ON -DKokkos_ENABLE_CUDA=On -DPROBLEM=gr_torus -DKokko
 make -j32
 ```
 
-Note, the `PrgEnv-nvhpc` will use `nvhpc/21.9` and a bundled CUDA Toolkit version 11.4, by default. `PrgEnv-nvidia` is an essentially equivalent but deprecated module. A user can override the CUDA Toolkit version by executing "module load cudatoolkit-standalone/..."
+Note, the `PrgEnv-nvhpc` will use `nvhpc/21.9` and a bundled CUDA Toolkit version 11.4, by default. `PrgEnv-nvidia` is an essentially equivalent but deprecated module. A user can override the CUDA Toolkit version by executing `module load cudatoolkit-standalone/VV.V.V`
 
 ##### Interactive job
 All multi-GPU jobs assume that you have a local copy of the script https://github.com/argonne-lcf/GettingStarted/blob/master/Examples/Polaris/affinity_gpu/set_affinity_gpu_polaris.sh in your home directory. This is required to enforce that only 1 distinct GPU device per node is visible to each MPI rank, since the PBS scheduler does not offer such a built-in option (unlike Slurm or IBM LSF). Kokkos 4.x may support MPICH rank discovery and round-robin device assignment with `--kokkos-map-device-id-by=mpi_rank`.
@@ -42,6 +42,36 @@ mpiexec -np 8 --ppn 4 -d 16 --cpu-bind depth -env OMP_NUM_THREADS=16 ~/set_affin
 ```
 
 ##### PBS job script
+See https://docs.alcf.anl.gov/polaris/queueing-and-running-jobs/example-job-scripts/ for details.
+
+This example selects 16 nodes; all jobs with >10 nodes must be routed to `prod` queue. Use `debug-scaling` for testing 1 to 10 nodes and `debug` for 1 to 2 nodes. It is highly suggested to specify only the filesystems that are truly required for a particular job's input/output to avoid the job being stuck in the queue if Grand and/or Eagle are down for maintenance. 
+
+```
+#!/bin/bash -l
+#PBS -l select=16:system=polaris
+#PBS -l place=scatter
+#PBS -l walltime=0:30:00
+#PBS -l filesystems=home:grand:eagle
+#PBS -q prod
+#PBS -A RadBlackHoleAcc
+
+cd ${PBS_O_WORKDIR}
+
+# MPI and OpenMP settings
+NNODES=`wc -l < $PBS_NODEFILE`
+NRANKS_PER_NODE=$(nvidia-smi -L | wc -l)
+#NDEPTH=8  # KGF: recommended by docs; double check this
+NDEPTH=16
+NTHREADS=1
+
+NTOTRANKS=$(( NNODES * NRANKS_PER_NODE ))
+echo "NUM_OF_NODES= ${NNODES} TOTAL_NUM_RANKS= ${NTOTRANKS} RANKS_PER_NODE= ${NRANKS_PER_NODE} THREADS_PER_RANK= ${NTHREADS}"
+
+export MPICH_GPU_SUPPORT_ENABLED=1
+mpiexec -np ${NTOTRANKS} --ppn ${NRANKS_PER_NODE} -d ${NDEPTH} --cpu-bind depth --env OMP_NUM_THREADS=${NTHREADS} -env OMP_PLACES=threads ~/set_affinity_gpu_polaris.sh ./athena -i ../../inputs/grmhd/gr_torus_mhd_sane.athinput
+```
+
+This can be submitted with `qsub <script>` from `$HOME/athenak/build/src` on a login node (since we change to that directory via `cd ${PBS_O_WORKDIR}` once the job is launched). 
 
 ### Flatiron Institute: Rusty (A100 GPU nodes)
 Here the top-level `AthenaK` directory will be denoted `$athenak`, and the relative build directory will be denoted `$build`.
