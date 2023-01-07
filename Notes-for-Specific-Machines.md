@@ -54,10 +54,6 @@ This example selects 16 nodes; all jobs with >10 nodes must be routed to `prod` 
 #PBS -l filesystems=home:grand:eagle
 #PBS -q prod
 #PBS -A RadBlackHoleAcc
-##PBS -joe
-##PBS -o example.out
-##PBS -M <email address>
-#PBS -m be
 
 cd ${PBS_O_WORKDIR}
 
@@ -76,6 +72,16 @@ mpiexec -np ${NTOTRANKS} --ppn ${NRANKS_PER_NODE} -d ${NDEPTH} --cpu-bind depth 
 ```
 
 This can be submitted with `qsub <script>` from `$HOME/athenak/build/src` on a login node (since we change to that directory via `cd ${PBS_O_WORKDIR}` once the job is launched). 
+
+Some more options that may be useful:
+```
+#PBS -joe
+#PBS -o example.out
+#PBS -M <email address>
+#PBS -m be
+```
+By default, the stderr of the job gets put into `<script name>.e<job ID>` and the stdout is written to `<script name>.o<job ID>`. The first option here merges the two streams to `<script name>.o<job ID>`. The second option overrides the default naming scheme to instead call this file `example.out`. The final two options should enable email notifications.
+
 
 ### Flatiron Institute: Rusty (A100 GPU nodes)
 Here the top-level `AthenaK` directory will be denoted `$athenak`, and the relative build directory will be denoted `$build`.
