@@ -48,12 +48,16 @@ This example selects 16 nodes; all jobs with >10 nodes must be routed to `prod` 
 
 ```
 #!/bin/bash -l
-#PBS -l select=16:system=polaris
+#PBS -l select=16:ncpus=64:ngpus=4:system=polaris
 #PBS -l place=scatter
 #PBS -l walltime=0:30:00
 #PBS -l filesystems=home:grand:eagle
 #PBS -q prod
 #PBS -A RadBlackHoleAcc
+##PBS -joe
+##PBS -o example.out
+##PBS -M <email address>
+#PBS -m be
 
 cd ${PBS_O_WORKDIR}
 
