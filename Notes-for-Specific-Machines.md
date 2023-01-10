@@ -31,6 +31,12 @@ make -j32
 
 Note, the `PrgEnv-nvhpc` will use `nvhpc/21.9` and a bundled CUDA Toolkit version 11.4, by default. `PrgEnv-nvidia` is an essentially equivalent but deprecated module. A user can override the CUDA Toolkit version by executing `module load cudatoolkit-standalone/VV.V.V`
 
+You can also build with `nvcc` wrapping GCC via:
+```
+module load PrgEnv-gnu
+module load cudatoolkit-standalone
+```
+
 ##### Interactive job
 All multi-GPU jobs assume that you have a local copy of the script https://github.com/argonne-lcf/GettingStarted/blob/master/Examples/Polaris/affinity_gpu/set_affinity_gpu_polaris.sh in your home directory. This is required to enforce that only 1 distinct GPU device per node is visible to each MPI rank, since the PBS scheduler does not offer such a built-in option (unlike Slurm or IBM LSF). Kokkos 4.x may support MPICH rank discovery and round-robin device assignment with `--kokkos-map-device-id-by=mpi_rank`.
 
