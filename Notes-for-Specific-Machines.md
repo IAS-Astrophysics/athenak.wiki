@@ -3,6 +3,12 @@ Every machine has its own idiosyncrasies, especially when running code on GPUs. 
 
 
 ### ALCF: Polaris (A100 GPU nodes)
+It is recommended to set 
+```
+alias cmake=/soft/buildtools/cmake/cmake-3.23.2/cmake-3.23.2-linux-x86_64/bin/cmake
+```
+instead of running `module load cmake` whenever you need to remake a build directory. 
+
 ##### Configuration and compilation
 It is possible to build AthenaK on a login node or a compute node (from an interactive job or a non-interactive script).
 
