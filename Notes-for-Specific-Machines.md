@@ -72,7 +72,6 @@ cd ${PBS_O_WORKDIR}
 # MPI and OpenMP settings
 NNODES=`wc -l < $PBS_NODEFILE`
 NRANKS_PER_NODE=$(nvidia-smi -L | wc -l)
-#NDEPTH=8  # KGF: recommended by docs; double check this
 NDEPTH=16
 NTHREADS=1
 
@@ -92,7 +91,7 @@ Some more options that may be useful:
 #PBS -M <email address>
 #PBS -m be
 ```
-By default, the stderr of the job gets put into `<script name>.e<job ID>` and the stdout is written to `<script name>.o<job ID>`. The first option here merges the two streams to `<script name>.o<job ID>`. The second option overrides the default naming scheme to instead call this file `example.out`. The final two options should enable email notifications.
+By default, the stderr of the job gets put into `<script name>.e<job ID>` and the stdout is written to `<script name>.o<job ID>`. The first option here merges the two streams to `<script name>.o<job ID>`. The second option overrides the default naming scheme to instead call this file `example.out`. The final two options should enable email notifications and the beginning and end of jobs, but this is currently not working.
 
 
 ### Flatiron Institute: Rusty (A100 GPU nodes)
