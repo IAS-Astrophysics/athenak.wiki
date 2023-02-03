@@ -36,6 +36,7 @@ You can also build with `nvcc` wrapping GCC via:
 module load PrgEnv-gnu
 module load cudatoolkit-standalone
 ```
+A reminder: you must run these commands before compilation and before running `mpirun` in PBS job scripts. 
 
 ##### Interactive job
 All multi-GPU jobs assume that you have a local copy of the script https://github.com/argonne-lcf/GettingStarted/blob/master/Examples/Polaris/affinity_gpu/set_affinity_gpu_polaris.sh in your home directory. This is required to enforce that only 1 distinct GPU device per node is visible to each MPI rank, since the PBS scheduler does not offer such a built-in option (unlike Slurm or IBM LSF). Kokkos 4.x may support MPICH rank discovery and round-robin device assignment with `--kokkos-map-device-id-by=mpi_rank`.
@@ -91,7 +92,7 @@ Some more options that may be useful:
 #PBS -M <email address>
 #PBS -m be
 ```
-By default, the stderr of the job gets put into `<script name>.e<job ID>` and the stdout is written to `<script name>.o<job ID>`. The first option here merges the two streams to `<script name>.o<job ID>`. The second option overrides the default naming scheme to instead call this file `example.out`. The final two options should enable email notifications and the beginning and end of jobs, but this is currently not working.
+By default, the stderr of the job gets put into `<script name>.e<job ID>` and the stdout is written to `<script name>.o<job ID>`. The first option here merges the two streams to `<script name>.o<job ID>`. The second option overrides the default naming scheme to instead call this file `example.out`. The final two options should enable email notifications and the beginning and end of jobs.
 
 
 ### Flatiron Institute: Rusty (A100 GPU nodes)
