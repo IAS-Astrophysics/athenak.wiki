@@ -1,0 +1,148 @@
+Every machine has its own idiosyncrasies, especially when running code on GPUs. Below are settings that are known to work on various scientific clusters.
+
+
+
+### ALCF: Polaris (A100 GPU nodes)
+It is recommended to set 
+```
+alias cmake=/soft/buildtools/cmake/cmake-3.23.2/cmake-3.23.2-linux-x86_64/bin/cmake
+```
+instead of running `module load cmake` whenever you need to remake a build directory. 
+
+##### Configuration and compilation
+It is possible to build AthenaK on a login node or a compute node (from an interactive job or a non-interactive script).
+
+```
+# module load PrgEnv-nvhpc  # default module, version 21.9 as of Jan 2023. 
+
+# workaround for known issue with nvhpc/21.9 Lmod modulefile (ticket open with HPE Cray):
+unset CC
+unset F77
+unset CXX
+unset FC
+unset F90
+
+cd ~/athenak
+rm -rfd build
+mkdir build; cd build
+cmake -D Athena_ENABLE_MPI=ON -DKokkos_ENABLE_CUDA=On -DPROBLEM=gr_torus -DKokkos_ARCH_AMPERE80=On -DCMAKE_CXX_COMPILER=/home/felker/athenak/kokkos/bin/nvcc_wrapper ..
+make -j32
+```
+
+Note, the `PrgEnv-nvhpc` will use `nvhpc/21.9` and a bundled CUDA Toolkit version 11.4, by default. `PrgEnv-nvidia` is an essentially equivalent but deprecated module. A user can override the CUDA Toolkit version by executing `module load cudatoolkit-standalone/VV.V.V`
+
+You can also build with `nvcc` wrapping GCC via:
+```
+module load PrgEnv-gnu
+module load cudatoolkit-standalone
+```
+A reminder: you must run these commands before compilation and before running `mpirun` in PBS job scripts. 
+
+##### Interactive job
+All multi-GPU jobs assume that you have a local copy of the script https://github.com/argonne-lcf/GettingStarted/blob/master/Examples/Polaris/affinity_gpu/set_affinity_gpu_polaris.sh in your home directory. This is required to enforce that only 1 distinct GPU device per node is visible to each MPI rank, since the PBS scheduler does not offer such a built-in option (unlike Slurm or IBM LSF). Kokkos 4.x may support MPICH rank discovery and round-robin device assignment with `--kokkos-map-device-id-by=mpi_rank`.
+
+This example is for two nodes and uses the debug queue:
+```
+qsub -A RadBlackHoleAcc -q debug -I -l select=2:ncpus=64:ngpus=4,walltime=1:00:00,filesystems=eagle:swift
+
+cd ~/athenak/build/src/
+export MPICH_GPU_SUPPORT_ENABLED=1
+
+mpiexec -np 1 --ppn 4 -d 16 --cpu-bind numa -env OMP_NUM_THREADS=16 ~/set_affinity_gpu_polaris.sh ./athena -i ../../inputs/grmhd/gr_torus_mhd_sane.athinput
+mpiexec -np 2 --ppn 4 -d 16 --cpu-bind numa -env OMP_NUM_THREADS=16 ~/set_affinity_gpu_polaris.sh ./athena -i ../../inputs/grmhd/gr_torus_mhd_sane.athinput
+mpiexec -np 4 --ppn 4 -d 16 --cpu-bind numa -env OMP_NUM_THREADS=16 ~/set_affinity_gpu_polaris.sh ./athena -i ../../inputs/grmhd/gr_torus_mhd_sane.athinput
+mpiexec -np 8 --ppn 4 -d 16 --cpu-bind numa -env OMP_NUM_THREADS=16 ~/set_affinity_gpu_polaris.sh ./athena -i ../../inputs/grmhd/gr_torus_mhd_sane.athinput
+```
+
+##### PBS job script
+See https://docs.alcf.anl.gov/polaris/queueing-and-running-jobs/example-job-scripts/ for details.
+
+This example selects 16 nodes; all jobs with >10 nodes must be routed to `prod` queue. Use `debug-scaling` for testing 1 to 10 nodes and `debug` for 1 to 2 nodes. It is highly suggested to specify only the filesystems that are truly required for a particular job's input/output to avoid the job being stuck in the queue if Grand and/or Eagle are down for maintenance. 
+
+```
+#!/bin/bash -l
+#PBS -l select=16:ncpus=64:ngpus=4:system=polaris
+#PBS -l place=scatter
+#PBS -l walltime=0:30:00
+#PBS -l filesystems=home:grand:eagle
+#PBS -q prod
+#PBS -A RadBlackHoleAcc
+
+cd ${PBS_O_WORKDIR}
+
+# MPI and OpenMP settings
+NNODES=`wc -l < $PBS_NODEFILE`
+NRANKS_PER_NODE=$(nvidia-smi -L | wc -l)
+NDEPTH=16
+NTHREADS=1
+
+NTOTRANKS=$(( NNODES * NRANKS_PER_NODE ))
+echo "NUM_OF_NODES= ${NNODES} TOTAL_NUM_RANKS= ${NTOTRANKS} RANKS_PER_NODE= ${NRANKS_PER_NODE} THREADS_PER_RANK= ${NTHREADS}"
+
+export MPICH_GPU_SUPPORT_ENABLED=1
+mpiexec -np ${NTOTRANKS} --ppn ${NRANKS_PER_NODE} -d ${NDEPTH} --cpu-bind numa --env OMP_NUM_THREADS=${NTHREADS} -env OMP_PLACES=threads ~/set_affinity_gpu_polaris.sh ./athena -i ../../inputs/grmhd/gr_torus_mhd_sane.athinput
+```
+
+This can be submitted with `qsub <script>` from `$HOME/athenak/build/src` on a login node (since we change to that directory via `cd ${PBS_O_WORKDIR}` once the job is launched). 
+
+Some more options that may be useful:
+```
+#PBS -joe
+#PBS -o example.out
+#PBS -M <email address>
+#PBS -m be
+```
+By default, the stderr of the job gets put into `<script name>.e<job ID>` and the stdout is written to `<script name>.o<job ID>`. The first option here merges the two streams to `<script name>.o<job ID>`. The second option overrides the default naming scheme to instead call this file `example.out`. The final two options should enable email notifications and the beginning and end of jobs.
+
+
+### Flatiron Institute: Rusty (A100 GPU nodes)
+Here the top-level `AthenaK` directory will be denoted `$athenak`, and the relative build directory will be denoted `$build`.
+
+##### Configuration and compilation
+
+```
+module purge
+module load modules/2.1-alpha1 slurm cuda/11.8.0 openmpi/cuda-4.0.7
+export LD_PRELOAD=/cm/shared/sw/pkg/flatiron/cephtweaks/1.0/lib/libcephtweaks.so
+export CEPHTWEAKS_LAZYIO=1
+
+cmake \
+  -D CMAKE_CXX_COMPILER=$athenak/kokkos/bin/nvcc_wrapper \
+  -D Kokkos_ENABLE_CUDA=On \
+  -D Kokkos_ARCH_AMPERE80=On \
+  -D Athena_ENABLE_MPI=On \
+  [-D PROBLEM=<problem>] \
+  -B $build
+
+cd $build
+make -j 4
+```
+
+##### Slurm script
+
+```
+#SBATCH --partition gpu
+#SBATCH --constraint a100,ib
+#SBATCH --nodes <nodes>
+#SBATCH --ntasks <tasks>
+#SBATCH --ntasks-per-node 4
+#SBATCH --cpus-per-task 16
+#SBATCH --gpus-per-task 1
+
+module purge
+module load modules/2.1-alpha1 slurm cuda/11.8.0 openmpi/cuda-4.0.7
+export LD_PRELOAD=/cm/shared/sw/pkg/flatiron/cephtweaks/1.0/lib/libcephtweaks.so
+export CEPHTWEAKS_LAZYIO=1
+
+srun --cpus-per-task=$SLURM_CPUS_PER_TASK --cpu-bind=cores --gpu-bind=single:2 \
+  bash -c "unset CUDA_VISIBLE_DEVICES; \
+  $athenak/$build/src/athena <athenak options>"
+```
+
+This can be submitted with `sbatch <script>`.
+
+##### Notes
+
+There are 4 GPUs per node, so generally `<tasks> = <nodes> * 4`. The code does not necessarily use all 16 CPUs per task, but this forces the tasks to be bound appropriately to NUMA nodes. The `--gpu-bind=single:2` statement may appear odd (we want 1 task per GPU, not 2), but this is a workaround for a bug in the current Slurm version installed.
+
+Scratch space appropriate for large I/O is under `/mnt/ceph/users/`.
