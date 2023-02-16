@@ -102,7 +102,7 @@ Here the top-level `AthenaK` directory will be denoted `$athenak`, and the relat
 
 ```
 module purge
-module load modules/2.1-alpha1 slurm cuda/11.8.0 openmpi/cuda-4.0.7
+module load modules/2.1-20230203 slurm cuda/11.8.0 openmpi/cuda-4.0.7
 export LD_PRELOAD=/cm/shared/sw/pkg/flatiron/cephtweaks/1.0/lib/libcephtweaks.so
 export CEPHTWEAKS_LAZYIO=1
 
@@ -130,7 +130,7 @@ make -j 4
 #SBATCH --gpus-per-task 1
 
 module purge
-module load modules/2.1-alpha1 slurm cuda/11.8.0 openmpi/cuda-4.0.7
+module load modules/2.1-20230203 slurm cuda/11.8.0 openmpi/cuda-4.0.7
 export LD_PRELOAD=/cm/shared/sw/pkg/flatiron/cephtweaks/1.0/lib/libcephtweaks.so
 export CEPHTWEAKS_LAZYIO=1
 
