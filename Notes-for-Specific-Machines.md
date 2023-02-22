@@ -1,8 +1,13 @@
-Every machine has its own idiosyncrasies, especially when running code on GPUs. Below are settings that are known to work on various scientific clusters.
+Every machine has its own idiosyncrasies, especially when running code on GPUs. Below are settings that are known to work on the following scientific clusters:
 
+- [ALCF: Polaris (A100 GPU nodes)](#alcf-polaris-a100-gpu-nodes)
+- [TACC: Stampede2 (Skylake nodes)](#tacc-stampede2-skylake-nodes)
+- [Flatiron Institute: Rusty (A100 GPU nodes)](#flatiron-institute-rusty-a100-gpu-nodes)
 
+---
 
 ### ALCF: Polaris (A100 GPU nodes)
+
 It is recommended to set 
 ```
 alias cmake=/soft/buildtools/cmake/cmake-3.23.2/cmake-3.23.2-linux-x86_64/bin/cmake
@@ -10,6 +15,7 @@ alias cmake=/soft/buildtools/cmake/cmake-3.23.2/cmake-3.23.2-linux-x86_64/bin/cm
 instead of running `module load cmake` whenever you need to remake a build directory. 
 
 ##### Configuration and compilation
+
 It is possible to build AthenaK on a login node or a compute node (from an interactive job or a non-interactive script).
 
 ```
@@ -39,6 +45,7 @@ module load cudatoolkit-standalone
 A reminder: you must run these commands before compilation and before running `mpirun` in PBS job scripts. 
 
 ##### Interactive job
+
 All multi-GPU jobs assume that you have a local copy of the script https://github.com/argonne-lcf/GettingStarted/blob/master/Examples/Polaris/affinity_gpu/set_affinity_gpu_polaris.sh in your home directory. This is required to enforce that only 1 distinct GPU device per node is visible to each MPI rank, since the PBS scheduler does not offer such a built-in option (unlike Slurm or IBM LSF). Kokkos 4.x may support MPICH rank discovery and round-robin device assignment with `--kokkos-map-device-id-by=mpi_rank`.
 
 This example is for two nodes and uses the debug queue:
@@ -55,6 +62,7 @@ mpiexec -np 8 --ppn 4 -d 16 --cpu-bind numa -env OMP_NUM_THREADS=16 ~/set_affini
 ```
 
 ##### PBS job script
+
 See https://docs.alcf.anl.gov/polaris/queueing-and-running-jobs/example-job-scripts/ for details.
 
 This example selects 16 nodes; all jobs with >10 nodes must be routed to `prod` queue. Use `debug-scaling` for testing 1 to 10 nodes and `debug` for 1 to 2 nodes. It is highly suggested to specify only the filesystems that are truly required for a particular job's input/output to avoid the job being stuck in the queue if Grand and/or Eagle are down for maintenance. 
@@ -94,8 +102,59 @@ Some more options that may be useful:
 ```
 By default, the stderr of the job gets put into `<script name>.e<job ID>` and the stdout is written to `<script name>.o<job ID>`. The first option here merges the two streams to `<script name>.o<job ID>`. The second option overrides the default naming scheme to instead call this file `example.out`. The final two options should enable email notifications and the beginning and end of jobs.
 
+---
+
+### TACC: Stampede2 (Skylake nodes)
+
+Here the top-level `AthenaK` directory will be denoted `$athenak`, and the relative build directory will be denoted `$build`.
+
+##### Configuration and compilation
+
+```
+module purge
+module load intel/19.1.1 impi/19.0.9 cmake/3.20.2
+
+cmake \
+  -D CMAKE_CXX_COMPILER=mpicxx \
+  -D Kokkos_ARCH_SKX=On \
+  -D Athena_ENABLE_MPI=On \
+  [-D PROBLEM=<problem>] \
+  -B $build
+
+cd $build
+make -j 4
+```
+
+##### Slurm script
+
+```
+#SBATCH --account <account>
+#SBATCH --partition skx-normal
+#SBATCH --nodes <nodes>
+#SBATCH --ntasks <tasks>
+#SBATCH --ntasks-per-node <tasks_per_node>
+#SBATCH --time <time>
+
+module purge
+module load intel/19.1.1 impi/19.0.9 cmake/3.20.2
+
+ibrun $athenak/$build/src/athena <athenak options>"
+```
+
+This can be submitted with `sbatch <script>`.
+
+##### Notes
+
+There are 48 CPU cores per node, so generally `<tasks_per_node> = 48` and `<tasks> = <nodes> * 48`.
+
+The `skx-dev` and `skx-large` queues are also available. Icelake nodes (`icx-normal` queue) can probably be used with the same procedure.
+
+Source code, executables, input files, and scripts can be placed in `$HOME` or `$WORK`. Scratch space appropriate for large I/O is under `$SCRATCH`, though this is regularly purged. Archival should use space on Ranch.
+
+---
 
 ### Flatiron Institute: Rusty (A100 GPU nodes)
+
 Here the top-level `AthenaK` directory will be denoted `$athenak`, and the relative build directory will be denoted `$build`.
 
 ##### Configuration and compilation
@@ -128,6 +187,7 @@ make -j 4
 #SBATCH --ntasks-per-node 4
 #SBATCH --cpus-per-task 16
 #SBATCH --gpus-per-task 1
+#SBATCH --time <time>
 
 module purge
 module load modules/2.1-20230203 slurm cuda/11.8.0 openmpi/cuda-4.0.7
