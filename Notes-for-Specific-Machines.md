@@ -1,7 +1,8 @@
 Every machine has its own idiosyncrasies, especially when running code on GPUs. Below are settings that are known to work on the following scientific clusters:
 
 - [ALCF: Polaris (A100 GPU nodes)](#alcf-polaris-a100-gpu-nodes)
-- [TACC: Stampede2 (Skylake nodes)](#tacc-stampede2-skylake-nodes)
+- [TACC: Stampede2 (Skylake and Ice Lake nodes)](#tacc-stampede2-skylake-and-ice-lake-nodes)
+- [TACC: Stampede2 (Knights Landing nodes)](#tacc-stampede2-knights-landing-nodes)
 - [Flatiron Institute: Rusty (A100 GPU nodes)](#flatiron-institute-rusty-a100-gpu-nodes)
 
 ---
@@ -104,7 +105,7 @@ By default, the stderr of the job gets put into `<script name>.e<job ID>` and th
 
 ---
 
-### TACC: Stampede2 (Skylake nodes)
+### TACC: Stampede2 (Skylake and Ice Lake nodes)
 
 Here the top-level `AthenaK` directory will be denoted `$athenak`, and the relative build directory will be denoted `$build`.
 
@@ -129,7 +130,7 @@ make -j 4
 
 ```
 #SBATCH --account <account>
-#SBATCH --partition skx-normal
+#SBATCH --partition <partition>
 #SBATCH --nodes <nodes>
 #SBATCH --ntasks <tasks>
 #SBATCH --ntasks-per-node <tasks_per_node>
@@ -145,9 +146,58 @@ This can be submitted with `sbatch <script>`.
 
 ##### Notes
 
-There are 48 CPU cores per node, so generally `<tasks_per_node> = 48` and `<tasks> = <nodes> * 48`.
+The Skylake nodes on `<partition> = skx-normal` have 48 CPU cores per node, so generally `<tasks_per_node> = 48` and `<tasks> = <nodes> * 48`. For Ice Lake, `<partition> = icx-normal`, and there are 80 cores per node.
 
-The `skx-dev` and `skx-large` queues are also available. Icelake nodes (`icx-normal` queue) can probably be used with the same procedure.
+The `skx-dev` and `skx-large` queues are also available.
+
+Source code, executables, input files, and scripts can be placed in `$HOME` or `$WORK`. Scratch space appropriate for large I/O is under `$SCRATCH`, though this is regularly purged. Archival should use space on Ranch.
+
+---
+
+### TACC: Stampede2 (Knights Landing nodes)
+
+Here the top-level `AthenaK` directory will be denoted `$athenak`, and the relative build directory will be denoted `$build`.
+
+##### Configuration and compilation
+
+```
+module purge
+module load intel/19.1.1 impi/19.0.9 cmake/3.20.2
+
+cmake \
+  -D CMAKE_CXX_COMPILER=mpicxx \
+  -D Kokkos_ARCH_KNL=On \
+  -D Athena_ENABLE_MPI=On \
+  [-D PROBLEM=<problem>] \
+  -B $build
+
+cd $build
+make -j 4
+```
+
+##### Slurm script
+
+```
+#SBATCH --account <account>
+#SBATCH --partition normal
+#SBATCH --nodes <nodes>
+#SBATCH --ntasks <tasks>
+#SBATCH --ntasks-per-node <tasks_per_node>
+#SBATCH --time <time>
+
+module purge
+module load intel/19.1.1 impi/19.0.9 cmake/3.20.2
+
+ibrun $athenak/$build/src/athena <athenak options>"
+```
+
+This can be submitted with `sbatch <script>`.
+
+##### Notes
+
+The Knights Landing nodes have 68 CPU cores per node, so generally `<tasks_per_node> = 68` and `<tasks> = <nodes> * 68`.
+
+The `development`, `large`, `long`, and `flat-quadrant` queues are also available.
 
 Source code, executables, input files, and scripts can be placed in `$HOME` or `$WORK`. Scratch space appropriate for large I/O is under `$SCRATCH`, though this is regularly purged. Archival should use space on Ranch.
 
