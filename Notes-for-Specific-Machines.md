@@ -5,6 +5,7 @@ Every machine has its own idiosyncrasies, especially when running code on GPUs. 
 - [TACC: Stampede2 (Knights Landing nodes)](#tacc-stampede2-knights-landing-nodes)
 - [Flatiron Institute: Rusty (A100 GPU nodes)](#flatiron-institute-rusty-a100-gpu-nodes)
 - [Princeton: Della (A100 GPU nodes)](#princeton-della-a100-gpu-nodes)
+- [Princeton: Stellar (Cascade Lake nodes)](#princeton-stellar-cascade-lake-nodes)
 - [IAS: Apollo (A100 GPU nodes)](#ias-apollo-a100-gpu-nodes)
 
 ---
@@ -308,6 +309,52 @@ This can be submitted with `sbatch <script>`.
 ##### Notes
 
 There are 4 GPUs per node, so generally `<tasks> = <nodes> * 4`. The memory per CPU should be large enough to place the tasks on different NUMA nodes; it can probably be slightly larger than 128G.
+
+Scratch space appropriate for large I/O is under `/scratch/gpfs/`.
+
+---
+
+### Princeton: Stellar (Cascade Lake nodes)
+
+Here the top-level `AthenaK` directory will be denoted `$athenak`, and the relative build directory will be denoted `$build`.
+
+##### Configuration and compilation
+
+```
+module purge
+module load intel/2022.2.0 intel-mpi/intel/2021.7.0
+
+cmake \
+  -D CMAKE_CXX_COMPILER=mpicxx \
+  -D Kokkos_ARCH_SKX=On \
+  -D Athena_ENABLE_MPI=On \
+  [-D PROBLEM=<problem>] \
+  -B $build
+
+cd $build
+make -j 4
+```
+
+##### Slurm script
+
+```
+#SBATCH --nodes <nodes>
+#SBATCH --ntasks <tasks>
+#SBATCH --ntasks-per-node <tasks_per_node>
+#SBATCH --cpus-per-task 1
+#SBATCH --time <time>
+
+module purge
+module load intel/2022.2.0 intel-mpi/intel/2021.7.0
+
+srun $athenak/$build/src/athena <athenak options>"
+```
+
+This can be submitted with `sbatch <script>`.
+
+##### Notes
+
+The Cascade Lake nodes have 96 CPU cores per node, so generally `<tasks_per_node> = 96` and `<tasks> = <nodes> * 96`.
 
 Scratch space appropriate for large I/O is under `/scratch/gpfs/`.
 
