@@ -4,6 +4,7 @@ Every machine has its own idiosyncrasies, especially when running code on GPUs. 
 - [TACC: Stampede2 (Skylake and Ice Lake nodes)](#tacc-stampede2-skylake-and-ice-lake-nodes)
 - [TACC: Stampede2 (Knights Landing nodes)](#tacc-stampede2-knights-landing-nodes)
 - [Flatiron Institute: Rusty (A100 GPU nodes)](#flatiron-institute-rusty-a100-gpu-nodes)
+- [Princeton: Della (A100 GPU nodes)](#princeton-della-a100-gpu-nodes)
 - [IAS: Apollo (A100 GPU nodes)](#ias-apollo-a100-gpu-nodes)
 
 ---
@@ -257,6 +258,58 @@ This can be submitted with `sbatch <script>`.
 There are 4 GPUs per node, so generally `<tasks> = <nodes> * 4`. The code does not necessarily use all 16 CPUs per task, but this forces the tasks to be bound appropriately to NUMA nodes. The `--gpu-bind=single:2` statement may appear odd (we want 1 task per GPU, not 2), but this is a workaround for a bug in the current Slurm version installed.
 
 Scratch space appropriate for large I/O is under `/mnt/ceph/users/`.
+
+---
+
+### Princeton: Della (A100 GPU nodes)
+
+Here the top-level `AthenaK` directory will be denoted `$athenak`, and the relative build directory will be denoted `$build`.
+
+##### Configuration and compilation
+
+```
+module purge
+module load nvhpc/21.5 openmpi/cuda-11.3/nvhpc-21.5/4.1.1 cudatoolkit/11.4
+
+cmake \
+  -D CMAKE_CXX_COMPILER=$athenak/kokkos/bin/nvcc_wrapper \
+  -D Kokkos_ENABLE_CUDA=On \
+  -D Kokkos_ARCH_AMPERE80=On \
+  -D Athena_ENABLE_MPI=On \
+  [-D PROBLEM=<problem>] \
+  -B $build
+
+cd $build
+make -j 4
+```
+
+##### Slurm script
+
+```
+#SBATCH --nodes <nodes>
+#SBATCH --ntasks <tasks>
+#SBATCH --ntasks-per-node 4
+#SBATCH --cpus-per-task 1
+#SBATCH --mem-per-cpu 128G
+#SBATCH --gres gpu:4
+#SBATCH --time <time>
+
+module purge
+module load nvhpc/21.5 openmpi/cuda-11.3/nvhpc-21.5/4.1.1 cudatoolkit/11.4
+
+srun -n $SLURM_NTASKS \
+  $athenak/$build/src/athena \
+  --kokkos-map-device-id-by=mpi_rank \
+  <athenak options>
+```
+
+This can be submitted with `sbatch <script>`.
+
+##### Notes
+
+There are 4 GPUs per node, so generally `<tasks> = <nodes> * 4`. The memory per CPU should be large enough to place the tasks on different NUMA nodes; it can probably be slightly larger than 128G.
+
+Scratch space appropriate for large I/O is under `/scratch/gpfs/`.
 
 ---
 
