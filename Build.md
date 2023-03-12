@@ -24,6 +24,10 @@ Build for Intel Skylake processor using `icpc` compiler:
 
     $ cmake -D CMAKE_CXX_COMPILER=icpc -D Kokkos_ARCH_SKX=On ../
 
+Build for Mac M1 processor using `clang-15` compiler:
+
+    $ cmake -D CMAKE_CXX_COMPILER=clang++-mp-15 -D CMAKE_C_COMPILER=clang-mp-15 -D Kokkos_ARCH_ARMV81=On
+
 Build for an NVIDIA V100 gpu:
 
     $  cmake3 -D Kokkos_ENABLE_CUDA=On -D Kokkos_ARCH_VOLTA70=On -D CMAKE_CXX_COMPILER=${path_to_code}/kokkos/bin/nvcc_wrapper ../
