@@ -59,10 +59,10 @@ qsub -A RadBlackHoleAcc -q debug -I -l select=2:ncpus=64:ngpus=4,walltime=1:00:0
 cd ~/athenak/build/src/
 export MPICH_GPU_SUPPORT_ENABLED=1
 
-mpiexec -np 1 --ppn 4 -d 16 --cpu-bind numa -env OMP_NUM_THREADS=16 ~/set_affinity_gpu_polaris.sh ./athena -i ../../inputs/grmhd/gr_torus_mhd_sane.athinput
-mpiexec -np 2 --ppn 4 -d 16 --cpu-bind numa -env OMP_NUM_THREADS=16 ~/set_affinity_gpu_polaris.sh ./athena -i ../../inputs/grmhd/gr_torus_mhd_sane.athinput
-mpiexec -np 4 --ppn 4 -d 16 --cpu-bind numa -env OMP_NUM_THREADS=16 ~/set_affinity_gpu_polaris.sh ./athena -i ../../inputs/grmhd/gr_torus_mhd_sane.athinput
-mpiexec -np 8 --ppn 4 -d 16 --cpu-bind numa -env OMP_NUM_THREADS=16 ~/set_affinity_gpu_polaris.sh ./athena -i ../../inputs/grmhd/gr_torus_mhd_sane.athinput
+mpiexec -np 1 --ppn 4 -d 16 --cpu-bind numa -env OMP_NUM_THREADS=16 ~/set_affinity_gpu_polaris.sh ./athena -i ../../inputs/grmhd/gr_fm_torus_sane_8_4.athinput
+mpiexec -np 2 --ppn 4 -d 16 --cpu-bind numa -env OMP_NUM_THREADS=16 ~/set_affinity_gpu_polaris.sh ./athena -i ../../inputs/grmhd/gr_fm_torus_sane_8_4.athinput
+mpiexec -np 4 --ppn 4 -d 16 --cpu-bind numa -env OMP_NUM_THREADS=16 ~/set_affinity_gpu_polaris.sh ./athena -i ../../inputs/grmhd/gr_fm_torus_sane_8_4.athinput
+mpiexec -np 8 --ppn 4 -d 16 --cpu-bind numa -env OMP_NUM_THREADS=16 ~/set_affinity_gpu_polaris.sh ./athena -i ../../inputs/grmhd/gr_fm_torus_sane_8_4.athinput
 ```
 
 ##### PBS job script
@@ -92,7 +92,7 @@ NTOTRANKS=$(( NNODES * NRANKS_PER_NODE ))
 echo "NUM_OF_NODES= ${NNODES} TOTAL_NUM_RANKS= ${NTOTRANKS} RANKS_PER_NODE= ${NRANKS_PER_NODE} THREADS_PER_RANK= ${NTHREADS}"
 
 export MPICH_GPU_SUPPORT_ENABLED=1
-mpiexec -np ${NTOTRANKS} --ppn ${NRANKS_PER_NODE} -d ${NDEPTH} --cpu-bind numa --env OMP_NUM_THREADS=${NTHREADS} -env OMP_PLACES=threads ~/set_affinity_gpu_polaris.sh ./athena -i ../../inputs/grmhd/gr_torus_mhd_sane.athinput
+mpiexec -np ${NTOTRANKS} --ppn ${NRANKS_PER_NODE} -d ${NDEPTH} --cpu-bind numa --env OMP_NUM_THREADS=${NTHREADS} -env OMP_PLACES=threads ~/set_affinity_gpu_polaris.sh ./athena -i ../../inputs/grmhd/gr_fm_torus_sane_8_4.athinput
 ```
 
 This can be submitted with `qsub <script>` from `$HOME/athenak/build/src` on a login node (since we change to that directory via `cd ${PBS_O_WORKDIR}` once the job is launched). 
