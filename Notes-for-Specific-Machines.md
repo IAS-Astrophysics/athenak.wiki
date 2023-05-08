@@ -11,6 +11,9 @@ Every machine has its own idiosyncrasies, especially when running code on GPUs. 
 ---
 
 ### ALCF: Polaris (A100 GPU nodes)
+[Polaris](https://www.alcf.anl.gov/polaris) is a 44 PFLOP HPE Cray supercomputer with compute nodes containing  4x NVIDIA A100s and a single-socket AMD EPYC Zen3 (Milan) CPU. Note, as of May 2023, the machine has a Slingshot 10 interconnect with Cray MPICH and 100 Gbps injection bandwidth per node. The 
+
+Note, as of May 2023, Polaris's GPUs use a CUDA 11.4 hardware driver, but the machine has a scheduled upgrade to Slingshot 11 and (possibly) CUDA 12.x toolkit-based stack in the next few months. 
 
 It is recommended to set 
 ```
@@ -376,7 +379,7 @@ module load openmpi/cuda-11.3/nvhpc-21.5/4.1.1
 module load cudatoolkit/11.4
 ```
 
-##### Example slurm script:
+##### Example Slurm script:
 
 ```
 #!/bin/bash
