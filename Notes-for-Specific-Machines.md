@@ -1,6 +1,7 @@
 Every machine has its own idiosyncrasies, especially when running code on GPUs. Below are settings that are known to work on the following scientific clusters:
 
 - [ALCF: Polaris (A100 GPU nodes)](#alcf-polaris-a100-gpu-nodes)
+- [NERSC: Perlmutter (A100 GPU nodes)](#nersc-perlmutter-a100-gpu-nodes)
 - [TACC: Stampede2 (Skylake and Ice Lake nodes)](#tacc-stampede2-skylake-and-ice-lake-nodes)
 - [TACC: Stampede2 (Knights Landing nodes)](#tacc-stampede2-knights-landing-nodes)
 - [Flatiron Institute: Rusty (A100 GPU nodes)](#flatiron-institute-rusty-a100-gpu-nodes)
@@ -110,6 +111,9 @@ Some more options that may be useful:
 By default, the stderr of the job gets put into `<script name>.e<job ID>` and the stdout is written to `<script name>.o<job ID>`. The first option here merges the two streams to `<script name>.o<job ID>`. The second option overrides the default naming scheme to instead call this file `example.out`. The final two options should enable email notifications and the beginning and end of jobs.
 
 ---
+### NERSC: Perlmutter (A100 GPU nodes)
+TBD
+
 
 ### TACC: Stampede2 (Skylake and Ice Lake nodes)
 
