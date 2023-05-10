@@ -116,9 +116,19 @@ By default, the stderr of the job gets put into `<script name>.e<job ID>` and th
 NERSC Perlmutter's GPU partition is very similar to ALCF Polaris in terms of hardware: an HPE Cray machine, most compute nodes consisting of 4x A100s (40 GB variant) with a single socket AMD EPYC Zen3 (Milan) CPU 7763 (64-core, twice as many as Polaris nodes). However, there are several key differences, especially in the software environment:
 - Slingshot 11 interconnect vs. SS10 on Polaris (for now)
 - Slurm job scheduler vs. Altair PBS on Polaris
+- `PrgEnv-gnu` is default vs. `PrgEnv-nvhpc` on Polaris (along with other default changes)
 - Shasta system management stack vs. HPCM on Polaris
 
-As of May 2023, the Perlmutter A100s run a CUDA 12.0 hardware driver (525.105.17). AthenaK was tested with CUDA Toolkit 11.7.  
+These have several implications for compiling and running on Perlmutter.
+
+Note, as of May 2023 the Perlmutter A100s run a CUDA 12.0 hardware driver (525.105.17). AthenaK was tested with CUDA Toolkit 11.7.  
+
+##### Configuration and compilation
+
+
+##### Interactive job
+
+##### Slurm job script
 
 
 ### TACC: Stampede2 (Skylake and Ice Lake nodes)
