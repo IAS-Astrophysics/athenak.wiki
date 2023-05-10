@@ -12,9 +12,9 @@ Every machine has its own idiosyncrasies, especially when running code on GPUs. 
 ---
 
 ### ALCF: Polaris (A100 GPU nodes)
-[Polaris](https://www.alcf.anl.gov/polaris) is a 44 PFLOP HPE Cray supercomputer with compute nodes containing  4x NVIDIA A100s and a single-socket AMD EPYC Zen3 (Milan) CPU. Note, as of May 2023, the machine has a Slingshot 10 interconnect with Cray MPICH and 100 Gbps injection bandwidth per node. The 
+[Polaris](https://www.alcf.anl.gov/polaris) is a 44 PFLOP HPE Cray supercomputer with compute nodes containing  4x NVIDIA A100s and a single-socket AMD EPYC Zen3 (Milan) CPU 7543P. Note, as of May 2023, the machine has a Slingshot 10 interconnect with Cray MPICH and 100 Gbps injection bandwidth per node. 
 
-Note, as of May 2023, Polaris's GPUs use a CUDA 11.4 hardware driver, but the machine has a scheduled upgrade to Slingshot 11 and (possibly) CUDA 12.x toolkit-based stack in the next few months. 
+Note, as of May 2023, Polaris's GPUs use a CUDA 11.4 hardware driver, but an upgrade is scheduled to Slingshot 11 (with 200 Gbps injection bandwidth) and (possibly) CUDA 12.x toolkit-based stack in the next few months. 
 
 It is recommended to set 
 ```
@@ -39,7 +39,7 @@ unset F90
 cd ~/athenak
 rm -rfd build
 mkdir build; cd build
-cmake -D Athena_ENABLE_MPI=ON -DKokkos_ENABLE_CUDA=On -DPROBLEM=gr_torus -DKokkos_ARCH_AMPERE80=On -DCMAKE_CXX_COMPILER=/home/felker/athenak/kokkos/bin/nvcc_wrapper ..
+cmake -D Athena_ENABLE_MPI=ON -DKokkos_ENABLE_CUDA=On -DPROBLEM=gr_torus -DKokkos_ARCH_AMPERE80=On -DCMAKE_CXX_COMPILER=$HOME/athenak/kokkos/bin/nvcc_wrapper ..
 make -j32
 ```
 
@@ -112,7 +112,13 @@ By default, the stderr of the job gets put into `<script name>.e<job ID>` and th
 
 ---
 ### NERSC: Perlmutter (A100 GPU nodes)
-TBD
+
+NERSC Perlmutter's GPU partition is very similar to ALCF Polaris in terms of hardware: an HPE Cray machine, most compute nodes consisting of 4x A100s (40 GB variant) with a single socket AMD EPYC Zen3 (Milan) CPU 7763 (64-core, twice as many as Polaris nodes). However, there are several key differences, especially in the software environment:
+- Slingshot 11 interconnect vs. SS10 on Polaris (for now)
+- Slurm job scheduler vs. Altair PBS on Polaris
+- Shasta system management stack vs. HPCM on Polaris
+
+As of May 2023, the Perlmutter A100s run a CUDA 12.0 hardware driver (525.105.17). AthenaK was tested with CUDA Toolkit 11.7.  
 
 
 ### TACC: Stampede2 (Skylake and Ice Lake nodes)
