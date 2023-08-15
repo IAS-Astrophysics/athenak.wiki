@@ -1,4 +1,4 @@
-Every machine has its own idiosyncrasies, especially when running code on GPUs. Below are settings that are known to work on the following scientific clusters:
+Every machine has its own idiosyncrasies when it comes to its software stack, especially GPU clusters. Below are settings that are known to work (as of the latest update to this page) on the following open-science clusters:
 
 - [ALCF: Polaris (A100 GPU nodes)](#alcf-polaris-a100-gpu-nodes)
 - [NERSC: Perlmutter (A100 GPU nodes)](#nersc-perlmutter-a100-gpu-nodes)
@@ -385,18 +385,25 @@ Scratch space appropriate for large I/O is under `/scratch/gpfs/`.
 
 ### IAS: Apollo (A100 GPU nodes)
 
-##### cmake command:
+Here the top-level `AthenaK` directory will be denoted `$athenak`, and the relative build directory will be denoted `$build`.
 
-```
-cmake3 -D PROBLEM=<pgen_name> -DKokkos_ENABLE_CUDA=On -DKokkos_ARCH_AMPERE80=On -DCMAKE_CXX_COMPILER=<path_to_nvcc_wrapper> -DAthena_ENABLE_MPI=On ../
-```
-
-##### Modules loaded:
+##### Configuration and compilation:
 
 ```
 module load nvhpc/21.5
 module load openmpi/cuda-11.3/nvhpc-21.5/4.1.1
 module load cudatoolkit/11.4
+
+cmake \
+  -D Kokkos_ENABLE_CUDA=On \
+  -D Kokkos_ARCH_AMPERE80=On \
+  -D CMAKE_CXX_COMPILER=<$athenak/kokkos/bin/nvcc_wrapper> \
+  -D Athena_ENABLE_MPI=On \
+  [-D PROBLEM=<problem>] \
+  -B $build
+
+cd $build
+make -j 4
 ```
 
 ##### Example Slurm script:
@@ -420,6 +427,6 @@ module load nvhpc/21.5
 module load openmpi/cuda-11.3/nvhpc-21.5/4.1.1
 module load cudatoolkit/11.4
 
-cd <job directory>
-srun -n 4 <path_to_athena_executable> --kokkos-num-devices=4 -i <input_file>
+cd <job_directory>
+srun -n 4 $athenak/$build/src/athena  --kokkos-map-device-id-by=mpi_rank <athenak options>
 ```
