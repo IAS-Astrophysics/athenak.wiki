@@ -1,4 +1,4 @@
-Every machine has its own idiosyncrasies when it comes to its software stack, especially GPU clusters. Below are settings that are known to work (as of the latest update to this page) on the following open-science clusters:
+The software stack on every machine has its own idiosyncrasies, especially on GPU clusters. Below are settings that are known to work (as of the latest update to this page) on the following open-science clusters:
 
 - [ALCF: Polaris (A100 GPU nodes)](#alcf-polaris-a100-gpu-nodes)
 - [NERSC: Perlmutter (A100 GPU nodes)](#nersc-perlmutter-a100-gpu-nodes)
@@ -12,9 +12,11 @@ Every machine has its own idiosyncrasies when it comes to its software stack, es
 ---
 
 ### ALCF: Polaris (A100 GPU nodes)
+
+Here the top-level `AthenaK` directory will be denoted `$athenak`, and the relative build directory will be denoted `$build`.
+
 [Polaris](https://www.alcf.anl.gov/polaris) is a 44 PFLOP HPE Cray supercomputer with compute nodes containing  4x NVIDIA A100s and a single-socket AMD EPYC Zen3 (Milan) CPU 7543P. Note, as of May 2023, the machine has a Slingshot 10 interconnect with Cray MPICH and 100 Gbps injection bandwidth per node. 
 
-Note, as of May 2023, Polaris's GPUs use a CUDA 11.4 hardware driver, but an upgrade is scheduled to Slingshot 11 (with 200 Gbps injection bandwidth) and (possibly) CUDA 12.x toolkit-based stack in the next few months. 
 
 It is recommended to set 
 ```
