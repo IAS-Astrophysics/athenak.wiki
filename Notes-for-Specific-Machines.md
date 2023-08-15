@@ -19,8 +19,19 @@ Here the top-level `AthenaK` directory will be denoted `$athenak`, and the relat
 ##### Building and compiling
 
 ```
-module load PrgEnv-gnu
-module load cudatoolkit-standalone
+module restore
+module load PrgEnv-cray \
+            craype-accel-amd-gfx90a \
+            cmake \
+            cray-python \
+            amd-mixed/5.3.0
+            cray-mpich/8.1.23 \
+            cce/15.0.1
+export MPICH_GPU_SUPPORT_ENABLED=1
+
+cmake -Bbuild -DKokkos_ARCH_ZEN3=ON -DKokkos_ARCH_VEGA90A=ON -DKokkos_ENABLE_HIP=ON \
+      -DCMAKE_CXX_COMPILER=CC -DCMAKE_EXE_LINKER_FLAGS="-L${ROCM_PATH}/lib -lamdhip64" \
+      -DCMAKE_CXX_FLAGS=-I${ROCM_PATH}/include
 ```
 
 ##### Running
