@@ -11,10 +11,12 @@ The software stack on every machine has its own idiosyncrasies, especially on GP
 - [Princeton: Stellar (Cascade Lake nodes)](#princeton-stellar-cascade-lake-nodes)
 - [IAS: Apollo (A100 GPU nodes)](#ias-apollo-a100-gpu-nodes)
 
+In each of the following instructions, the top-level `AthenaK` directory will be denoted `$athenak`, and the relative build directory will be denoted `$build`.
+
 ---
 ### OLCF: Frontier (MI250X GPU nodes)
 
-Here the top-level `AthenaK` directory will be denoted `$athenak`, and the relative build directory will be denoted `$build`.  Further information can be found online in the [Frontier User Guide](https://docs.olcf.ornl.gov/systems/frontier_user_guide.html#)
+For reference, consult the [Frontier User Guide](https://docs.olcf.ornl.gov/systems/frontier_user_guide.html#).
 
 ##### Building and compiling
 
@@ -24,7 +26,7 @@ module load PrgEnv-cray \
             craype-accel-amd-gfx90a \
             cmake \
             cray-python \
-            amd-mixed/5.3.0
+            amd-mixed/5.3.0 \
             cray-mpich/8.1.23 \
             cce/15.0.1
 export MPICH_GPU_SUPPORT_ENABLED=1
