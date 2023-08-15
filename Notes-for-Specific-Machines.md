@@ -14,7 +14,7 @@ The software stack on every machine has its own idiosyncrasies, especially on GP
 ---
 ### OLCF: Frontier (MI250X GPU nodes)
 
-Here the top-level `AthenaK` directory will be denoted `$athenak`, and the relative build directory will be denoted `$build`.
+Here the top-level `AthenaK` directory will be denoted `$athenak`, and the relative build directory will be denoted `$build`.  Further information can be found online in the [Frontier User Guide](https://docs.olcf.ornl.gov/systems/frontier_user_guide.html#)
 
 ##### Building and compiling
 
@@ -29,9 +29,13 @@ module load PrgEnv-cray \
             cce/15.0.1
 export MPICH_GPU_SUPPORT_ENABLED=1
 
+cd ${athenak}
 cmake -Bbuild -DKokkos_ARCH_ZEN3=ON -DKokkos_ARCH_VEGA90A=ON -DKokkos_ENABLE_HIP=ON \
       -DCMAKE_CXX_COMPILER=CC -DCMAKE_EXE_LINKER_FLAGS="-L${ROCM_PATH}/lib -lamdhip64" \
       -DCMAKE_CXX_FLAGS=-I${ROCM_PATH}/include
+cd ${build}
+make -j
+
 ```
 
 ##### Running
