@@ -111,6 +111,82 @@ Some more options that may be useful:
 ```
 By default, the stderr of the job gets put into `<script name>.e<job ID>` and the stdout is written to `<script name>.o<job ID>`. The first option here merges the two streams to `<script name>.o<job ID>`. The second option overrides the default naming scheme to instead call this file `example.out`. The final two options should enable email notifications and the beginning and end of jobs.
 
+##### Full example with batch submission
+
+The below script can be used to run up to 10 jobs (limited only by `--suffix-length`), with each using the same executable and same number of nodes. Each job will combine stdout and stderr and write them to its own file. This script will also create hostfiles, which will contain a record of exactly which nodes were assigned to each job. Additionally, it will automatically check for existing restarts and continue any such jobs, starting from the beginning only in cases where no restart files can be found.
+
+```
+#! /bin/bash
+
+#PBS -N <overall_job_name>
+#PBS -A <project>
+#PBS -q prod
+#PBS -l select=<total_num_nodes>:ncpus=64:ngpus=4:system=polaris
+#PBS -l place=scatter
+#PBS -l filesystems=home:grand
+#PBS -l walltime=<hours>:<minutes>:<seconds>
+#PBS -j oe
+#PBS -o <overall_output_file>
+#PBS -M <email>
+#PBS -m ae
+
+# Parameters
+nodes_per_job=<nodes_per_job>
+executable=<executable>
+names=(<first_job_name> <second_job_name> <...>)
+input_dir=<directory_with_athinput_files>
+data_dir=<directory_containing_output_directories_for_each_job>
+output_dir=<directory_to_write_terminal_output_for_each_job>
+arguments="<command_line_arguments>"
+affinity_script=<path_to_script>/set_affinity_gpu_polaris.sh
+host_name=<directory_to_use_for_temp_hostfiles>/hostfile_
+
+# Set environment
+cd $PBS_O_WORKDIR
+export MPICH_GPU_SUPPORT_ENABLED=1
+module load PrgEnv-nvhpc
+
+# Calculate parallel values
+max_nodes=`wc -l < $PBS_NODEFILE`
+num_nodes=$((num_jobs * nodes_per_job))
+if [ $num_nodes -gt $max_nodes ]; then
+  echo "Insufficient nodes requested."
+  exit
+fi
+ranks_per_node=$(nvidia-smi -L | wc -l)
+ranks_per_job=$((nodes_per_job * ranks_per_node))
+depth=16
+split --lines=$nodes_per_job --numeric-suffixes --suffix-length=1 $PBS_NODEFILE $host_name
+
+# Check for restart files
+num_jobs=${#names[@]}
+restart_lines=()
+for ((n = 0; n < $num_jobs; n++)); do
+  name=${names[$n]}
+  test_file=$(find $data_dir/$name/rst -maxdepth 1 -name "$name.*.rst" -print -quit)
+  if [ -n "$test_file" ]; then
+    restart_files=$(ls -t $data_dir/$name/rst/$name.*.rst)
+    restart_file=(${restart_files[0]})
+    restart_line="-r $restart_file"
+    printf "\nrestarting $name from $restart_file\n\n"
+  else
+    restart_line="-i $input_dir/$name.athinput"
+    printf "\nstarting $name from beginning\n\n"
+  fi
+  restart_lines+=("$restart_line")
+done
+
+# Run code
+for ((n = 0; n < $num_jobs; n++)); do
+  name=${names[$n]}
+  mpi_options="-n $ranks_per_job --ppn $ranks_per_node -d $depth --cpu-bind numa --hostfile $host_name$n"
+  athenak_options="-d $data_dir/$name ${restart_lines[$n]} $arguments"
+  output_file=$output_dir/$name.out
+  mpiexec $mpi_options $affinity_script $executable $athenak_options &> $output_file &
+done
+wait
+```
+
 ---
 ### NERSC: Perlmutter (A100 GPU nodes)
 
