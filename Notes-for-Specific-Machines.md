@@ -40,6 +40,8 @@ make -j
 
 ##### Running
 
+Frontier uses the SLURM batch scheduler.
+
 ---
 ### ALCF: Polaris (A100 GPU nodes)
 
@@ -70,9 +72,9 @@ make -j 32
 
 ##### Running
 
-Important: all multi-GPU jobs assume that you have a local copy of the script https://github.com/argonne-lcf/GettingStarted/blob/master/Examples/Polaris/affinity_gpu/set_affinity_gpu_polaris.sh in your home directory. This is required to enforce that only 1 distinct GPU device per node is visible to each MPI rank, since the PBS scheduler does not offer such a built-in option.
+Polaris uses the PBS batch scheduler.  An example PBS job script for Polaris can be found [here](https://docs.alcf.anl.gov/polaris/queueing-and-running-jobs/example-job-scripts/).
 
-An example PBS job script for Polaris can be found [here](https://docs.alcf.anl.gov/polaris/queueing-and-running-jobs/example-job-scripts/).
+Important: all multi-GPU jobs assume that you have a local copy of the script https://github.com/argonne-lcf/GettingStarted/blob/master/Examples/Polaris/affinity_gpu/set_affinity_gpu_polaris.sh in your home directory. This is required to enforce that only 1 distinct GPU device per node is visible to each MPI rank, since the PBS scheduler does not offer such a built-in option.
 
 The following example selects 16 nodes; all jobs with >10 nodes must be routed to `prod` queue. It is strongly suggested to specify only the filesystems that are truly required for a particular job's input/output to avoid the job being stuck in the queue if Grand and/or Eagle are down for maintenance. 
 
@@ -112,15 +114,6 @@ By default, the stderr of the job gets put into `<script name>.e<job ID>` and th
 ---
 ### NERSC: Perlmutter (A100 GPU nodes)
 
-NERSC Perlmutter's GPU partition is very similar to ALCF Polaris in terms of hardware: an HPE Cray machine, most compute nodes consisting of 4x A100s (40 GB variant) with a single socket AMD EPYC Zen3 (Milan) CPU 7763 (64-core, twice as many as Polaris nodes). However, there are several key differences, especially in the software environment:
-- Slingshot 11 interconnect vs. SS10 on Polaris (for now)
-- Slurm job scheduler vs. Altair PBS on Polaris
-- `PrgEnv-gnu` is default vs. `PrgEnv-nvhpc` on Polaris (along with other default changes)
-- Shasta system management stack vs. HPCM on Polaris
-
-These have several implications for compiling and running on Perlmutter.
-
-Note, as of May 2023 the Perlmutter A100s run a CUDA 12.0 hardware driver (525.105.17). AthenaK was tested with CUDA Toolkit 11.7.  
 
 ##### Configuration and compilation
 
