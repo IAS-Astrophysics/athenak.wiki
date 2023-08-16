@@ -1,6 +1,5 @@
 The software stack on every machine has its own idiosyncrasies, especially on GPU clusters. Below are settings that are known to work (as of the latest update to this page) on the following open-science clusters:
 
-
 - [OLCF: Frontier (MI250X GPU nodes)](#olcf-frontier-mi250x-gpu-nodes)
 - [ALCF: Polaris (A100 GPU nodes)](#alcf-polaris-a100-gpu-nodes)
 - [NERSC: Perlmutter (A100 GPU nodes)](#nersc-perlmutter-a100-gpu-nodes)
@@ -37,7 +36,6 @@ cmake -Bbuild -DKokkos_ARCH_ZEN3=ON -DKokkos_ARCH_VEGA90A=ON -DKokkos_ENABLE_HIP
       -DCMAKE_CXX_FLAGS=-I${ROCM_PATH}/include
 cd ${build}
 make -j
-
 ```
 
 ##### Running
@@ -45,18 +43,15 @@ make -j
 ---
 ### ALCF: Polaris (A100 GPU nodes)
 
-Here the top-level `AthenaK` directory will be denoted `$athenak`, and the relative build directory will be denoted `$build`.
+For reference, consult the Polaris link in the [ALCF User Guide](https://docs.alcf.anl.gov/)
 
-[Polaris](https://www.alcf.anl.gov/polaris) is a 44 PFLOP HPE Cray supercomputer with compute nodes containing  4x NVIDIA A100s and a single-socket AMD EPYC Zen3 (Milan) CPU 7543P. Note, as of May 2023, the machine has a Slingshot 10 interconnect with Cray MPICH and 100 Gbps injection bandwidth per node. 
-
-
-It is recommended to set 
+To use `cmake` on Polaris, use 
 ```
-alias cmake=/soft/buildtools/cmake/cmake-3.23.2/cmake-3.23.2-linux-x86_64/bin/cmake
-```
-instead of running `module load cmake` whenever you need to remake a build directory. 
+module use /soft/modulefiles
+module load cmake
+``` 
 
-##### Configuration and compilation
+##### Building and compiling
 
 It is possible to build AthenaK on a login node or a compute node (from an interactive job or a non-interactive script).
 
