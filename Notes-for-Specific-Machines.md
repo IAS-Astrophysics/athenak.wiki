@@ -111,7 +111,7 @@ Some more options that may be useful:
 ```
 By default, the stderr of the job gets put into `<script name>.e<job ID>` and the stdout is written to `<script name>.o<job ID>`. The first option here merges the two streams to `<script name>.o<job ID>`. The second option overrides the default naming scheme to instead call this file `example.out`. The final two options should enable email notifications and the beginning and end of jobs.
 
-##### Full example with batch submission
+##### Full example with bundled jobs
 
 The below script can be used to run up to 10 jobs (limited only by `--suffix-length`), with each using the same executable and same number of nodes. Each job will combine stdout and stderr and write them to its own file. This script will also create hostfiles, which will contain a record of exactly which nodes were assigned to each job. Additionally, it will automatically check for existing restarts and continue any such jobs, starting from the beginning only in cases where no restart files can be found.
 
@@ -182,7 +182,7 @@ for ((n = 0; n < $num_jobs; n++)); do
   mpi_options="-n $ranks_per_job --ppn $ranks_per_node -d $depth --cpu-bind numa --hostfile $host_name$n"
   athenak_options="-d $data_dir/$name ${restart_lines[$n]} $arguments"
   output_file=$output_dir/$name.out
-  mpiexec $mpi_options $affinity_script $executable $athenak_options &> $output_file &
+  time mpiexec $mpi_options $affinity_script $executable $athenak_options &> $output_file &
 done
 wait
 ```
