@@ -58,7 +58,7 @@ module purge
 module load PrgEnv-gnu
 module load cudatoolkit-standalone/11.7.1
 
-cd ${athena}
+cd ${athenak}
 cmake -DAthena_ENABLE_MPI=ON -DKokkos_ENABLE_CUDA=On \
       -DKokkos_ARCH_AMPERE80=On -DCMAKE_CXX_COMPILER=${athenak}/kokkos/bin/nvcc_wrapper
       [-DPROBLEM=gr_torus]
