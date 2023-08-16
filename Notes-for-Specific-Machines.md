@@ -52,57 +52,29 @@ module load cmake
 ``` 
 
 ##### Building and compiling
-
-It is possible to build AthenaK on a login node or a compute node (from an interactive job or a non-interactive script).
-
+The simplest way to build and compile on Polaris is to use the `nvcc` wrapper for GCC via:
 ```
-# module load PrgEnv-nvhpc  # default module, version 21.9 as of Jan 2023. 
-
-# workaround for known issue with nvhpc/21.9 Lmod modulefile (ticket open with HPE Cray):
-unset CC
-unset F77
-unset CXX
-unset FC
-unset F90
-
-cd ~/athenak
-rm -rfd build
-mkdir build; cd build
-cmake -D Athena_ENABLE_MPI=ON -DKokkos_ENABLE_CUDA=On -DPROBLEM=gr_torus -DKokkos_ARCH_AMPERE80=On -DCMAKE_CXX_COMPILER=$HOME/athenak/kokkos/bin/nvcc_wrapper ..
-make -j32
-```
-
-Note, the `PrgEnv-nvhpc` will use `nvhpc/21.9` and a bundled CUDA Toolkit version 11.4, by default. `PrgEnv-nvidia` is an essentially equivalent but deprecated module. A user can override the CUDA Toolkit version by executing `module load cudatoolkit-standalone/VV.V.V`
-
-You can also build with `nvcc` wrapping GCC via:
-```
+module purge
 module load PrgEnv-gnu
-module load cudatoolkit-standalone
-```
-A reminder: you must run these commands before compilation and before running `mpirun` in PBS job scripts. 
+module load cudatoolkit-standalone/11.7.1
 
-##### Interactive job
+cd ${athena}
+cmake -DAthena_ENABLE_MPI=ON -DKokkos_ENABLE_CUDA=On \
+      -DKokkos_ARCH_AMPERE80=On -DCMAKE_CXX_COMPILER=${athenak}/kokkos/bin/nvcc_wrapper
+      [-DPROBLEM=gr_torus]
+      -Bbuild
 
-All multi-GPU jobs assume that you have a local copy of the script https://github.com/argonne-lcf/GettingStarted/blob/master/Examples/Polaris/affinity_gpu/set_affinity_gpu_polaris.sh in your home directory. This is required to enforce that only 1 distinct GPU device per node is visible to each MPI rank, since the PBS scheduler does not offer such a built-in option (unlike Slurm or IBM LSF). Kokkos 4.x may support MPICH rank discovery and round-robin device assignment with `--kokkos-map-device-id-by=mpi_rank`.
-
-This example is for two nodes and uses the debug queue:
-```
-qsub -A RadBlackHoleAcc -q debug -I -l select=2:ncpus=64:ngpus=4,walltime=1:00:00,filesystems=eagle:swift
-
-cd ~/athenak/build/src/
-export MPICH_GPU_SUPPORT_ENABLED=1
-
-mpiexec -np 1 --ppn 4 -d 16 --cpu-bind numa -env OMP_NUM_THREADS=16 ~/set_affinity_gpu_polaris.sh ./athena -i ../../inputs/grmhd/gr_fm_torus_sane_8_4.athinput
-mpiexec -np 2 --ppn 4 -d 16 --cpu-bind numa -env OMP_NUM_THREADS=16 ~/set_affinity_gpu_polaris.sh ./athena -i ../../inputs/grmhd/gr_fm_torus_sane_8_4.athinput
-mpiexec -np 4 --ppn 4 -d 16 --cpu-bind numa -env OMP_NUM_THREADS=16 ~/set_affinity_gpu_polaris.sh ./athena -i ../../inputs/grmhd/gr_fm_torus_sane_8_4.athinput
-mpiexec -np 8 --ppn 4 -d 16 --cpu-bind numa -env OMP_NUM_THREADS=16 ~/set_affinity_gpu_polaris.sh ./athena -i ../../inputs/grmhd/gr_fm_torus_sane_8_4.athinput
+cd ${build}
+make -j 32
 ```
 
-##### PBS job script
+##### Running
 
-See https://docs.alcf.anl.gov/polaris/queueing-and-running-jobs/example-job-scripts/ for details.
+Important: all multi-GPU jobs assume that you have a local copy of the script https://github.com/argonne-lcf/GettingStarted/blob/master/Examples/Polaris/affinity_gpu/set_affinity_gpu_polaris.sh in your home directory. This is required to enforce that only 1 distinct GPU device per node is visible to each MPI rank, since the PBS scheduler does not offer such a built-in option.
 
-This example selects 16 nodes; all jobs with >10 nodes must be routed to `prod` queue. Use `debug-scaling` for testing 1 to 10 nodes and `debug` for 1 to 2 nodes. It is highly suggested to specify only the filesystems that are truly required for a particular job's input/output to avoid the job being stuck in the queue if Grand and/or Eagle are down for maintenance. 
+An example PBS job script for Polaris can be found [here](https://docs.alcf.anl.gov/polaris/queueing-and-running-jobs/example-job-scripts/).
+
+The following example selects 16 nodes; all jobs with >10 nodes must be routed to `prod` queue. It is strongly suggested to specify only the filesystems that are truly required for a particular job's input/output to avoid the job being stuck in the queue if Grand and/or Eagle are down for maintenance. 
 
 ```
 #!/bin/bash -l
@@ -127,8 +99,6 @@ echo "NUM_OF_NODES= ${NNODES} TOTAL_NUM_RANKS= ${NTOTRANKS} RANKS_PER_NODE= ${NR
 export MPICH_GPU_SUPPORT_ENABLED=1
 mpiexec -np ${NTOTRANKS} --ppn ${NRANKS_PER_NODE} -d ${NDEPTH} --cpu-bind numa --env OMP_NUM_THREADS=${NTHREADS} -env OMP_PLACES=threads ~/set_affinity_gpu_polaris.sh ./athena -i ../../inputs/grmhd/gr_fm_torus_sane_8_4.athinput
 ```
-
-This can be submitted with `qsub <script>` from `$HOME/athenak/build/src` on a login node (since we change to that directory via `cd ${PBS_O_WORKDIR}` once the job is launched). 
 
 Some more options that may be useful:
 ```
