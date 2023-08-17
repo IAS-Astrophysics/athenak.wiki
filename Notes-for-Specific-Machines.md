@@ -40,7 +40,7 @@ make -j
 
 ##### Running
 
-Frontier uses the SLURM batch scheduler.
+Frontier uses the SLURM batch scheduler.  Jobs should be run in the XXX directory.
 
 ---
 ### ALCF: Polaris (A100 GPU nodes)
@@ -62,8 +62,8 @@ module load cudatoolkit-standalone/11.7.1
 
 cd ${athenak}
 cmake -DAthena_ENABLE_MPI=ON -DKokkos_ENABLE_CUDA=On \
-      -DKokkos_ARCH_AMPERE80=On -DCMAKE_CXX_COMPILER=${athenak}/kokkos/bin/nvcc_wrapper
-      [-DPROBLEM=gr_torus]
+      -DKokkos_ARCH_AMPERE80=On -DCMAKE_CXX_COMPILER=${athenak}/kokkos/bin/nvcc_wrapper \
+      [-DPROBLEM=gr_torus] \
       -Bbuild
 
 cd ${build}
@@ -190,13 +190,44 @@ wait
 ---
 ### NERSC: Perlmutter (A100 GPU nodes)
 
+##### Building and compiling
 
-##### Configuration and compilation
+```
+export CRAY_ACCEL_TARGET=nvidia80
+export MPICH_GPU_SUPPORT_ENABLED=1
 
+cd ${athena}
+cmake -DAthena_ENABLE_MPI=ON -DKokkos_ENABLE_CUDA=On -DKokkos_ARCH_AMPERE80=On \
+      -DCMAKE_CXX_COMPILER=CC -D -DCMAKE_CXX_FLAGS="-O3" \
+      -DPROBLEM=problem \
+      -Bbuild
 
-##### Interactive job
+cd ${build}
+make -j
+``` 
 
-##### Slurm job script
+##### Running
+
+Perlmutter uses the Slurm scheduler.  Jobs should be run in the $PSCRATCH directory.
+
+```
+#!/bin/bash
+#SBATCH -A m4307
+#SBATCH -C gpu
+#SBATCH -q regular
+#SBATCH -t 12:00:00
+#SBATCH -N 2
+#SBATCH --ntasks-per-node=4
+#SBATCH -c 32
+#SBATCH --gpus-per-task=1
+ 
+#SBATCH --gpu-bind=none
+ 
+export SLURM_CPU_BIND="cores"
+
+cd $PSCRATCH/working_dir
+srun ./athena -i turb.athinput
+```
 
 
 ### TACC: Stampede2 (Skylake and Ice Lake nodes)
