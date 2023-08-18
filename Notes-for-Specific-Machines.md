@@ -40,7 +40,29 @@ make -j
 
 ##### Running
 
-Frontier uses the SLURM batch scheduler.  Jobs should be run in the XXX directory.
+Frontier uses the Slurm batch scheduler.  Jobs should be run in the $PROJWORK directory.  A simple example Slurm script is given below.
+
+```
+#!/bin/bash
+#SBATCH -A AST179
+#SBATCH -J mad_64_8
+#SBATCH -o %x-%j.out
+#SBATCH -e %x-%j.err
+#SBATCH -t 2:00:00
+#SBATCH -p batch
+#SBATCH -N 64
+
+module restore
+module load PrgEnv-cray craype-accel-amd-gfx90a cmake cray-python \
+            amd-mixed/5.3.0 cray-mpich/8.1.23 cce/15.0.1
+export MPICH_GPU_SUPPORT_ENABLED=1
+
+# Can get an increase in write performance when disabling collective buffering for MPI IO
+export MPICH_MPIIO_HINTS="*:romio_cb_write=disable"
+
+cd /lustre/orion/ast179/proj-shared/mad_64_8
+srun -N 64 -n 512 -c 1 --gpus-per-node=8 --gpu-bind=closest athena -i mad_64_8.athinput
+```
 
 ---
 ### ALCF: Polaris (A100 GPU nodes)
@@ -208,7 +230,7 @@ make -j
 
 ##### Running
 
-Perlmutter uses the Slurm scheduler.  Jobs should be run in the $PSCRATCH directory.
+Perlmutter uses the Slurm scheduler.  Jobs should be run in the $PSCRATCH directory.  An example run script is given below.
 
 ```
 #!/bin/bash
