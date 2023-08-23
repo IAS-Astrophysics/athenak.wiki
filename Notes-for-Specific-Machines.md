@@ -169,8 +169,9 @@ export MPICH_GPU_SUPPORT_ENABLED=1
 module load PrgEnv-nvhpc
 
 # Calculate parallel values
-max_nodes=`wc -l < $PBS_NODEFILE`
+num_jobs=${#names[@]}
 num_nodes=$((num_jobs * nodes_per_job))
+max_nodes=`wc -l < $PBS_NODEFILE`
 if [ $num_nodes -gt $max_nodes ]; then
   echo "Insufficient nodes requested."
   exit
@@ -181,7 +182,6 @@ depth=16
 split --lines=$nodes_per_job --numeric-suffixes --suffix-length=1 $PBS_NODEFILE $host_name
 
 # Check for restart files
-num_jobs=${#names[@]}
 restart_lines=()
 for ((n = 0; n < $num_jobs; n++)); do
   name=${names[$n]}
