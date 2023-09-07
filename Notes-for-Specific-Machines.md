@@ -234,7 +234,7 @@ Perlmutter uses the Slurm scheduler.  Jobs should be run in the $PSCRATCH direct
 
 ```
 #!/bin/bash
-#SBATCH -A m4307
+#SBATCH -A <account_number>
 #SBATCH -C gpu
 #SBATCH -q regular
 #SBATCH -t 12:00:00
