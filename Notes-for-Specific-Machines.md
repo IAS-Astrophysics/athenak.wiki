@@ -220,7 +220,7 @@ export MPICH_GPU_SUPPORT_ENABLED=1
 
 cd ${athena}
 cmake -DAthena_ENABLE_MPI=ON -DKokkos_ENABLE_CUDA=On -DKokkos_ARCH_AMPERE80=On \
-      -DCMAKE_CXX_COMPILER=CC -D -DCMAKE_CXX_FLAGS="-O3" \
+      -DCMAKE_CXX_COMPILER=CC -DCMAKE_CXX_FLAGS="-O3" \
       -DPROBLEM=problem \
       -Bbuild
 
