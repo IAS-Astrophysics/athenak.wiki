@@ -8,15 +8,15 @@
 
 [Build](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Build)
 
-[Input File](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/The-Input-File)
+**Running AthenaK**
 
-[Running the Code](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Running-the-Code)
+[Input File](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/The-Input-File)
 
 [Outputs](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Outputs)
 
-[Analysis](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Analysis)
+[Running the Code](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Running-the-Code)
 
-[Tutorial](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Tutorial)
+[Analysis](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Analysis)
 
 **User Guide**
 
@@ -39,5 +39,7 @@
 [Static Mesh Refinement](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Static-Mesh-Refinement)
 
 [Adaptive Mesh Refinement](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Adaptive-Mesh-Refinement)
+
+[Tutorial](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Tutorial)
 
 [Notes for Specific Machines](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Notes-for-Specific-Machines)
