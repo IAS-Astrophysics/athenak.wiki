@@ -24,15 +24,15 @@
 
 [MHD](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/MHD)
 
-[Radiation](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Radiation)
+[Diffusion Processes](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Diffusion-Processes)
+
+[Ion-Neutral](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Ion-Neutral)
 
 [Special Relativity](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Special-Relativity)
 
 [General Relativity](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/General-Relativity)
 
-[Diffusion Processes](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Diffusion-Processes)
-
-[Ion-Neutral](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Ion-Neutral)
+[Radiation](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Radiation)
 
 [Units](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Units)
 
