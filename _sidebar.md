@@ -20,6 +20,10 @@
 
 **User Guide**
 
+[Static Mesh Refinement](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Static-Mesh-Refinement)
+
+[Adaptive Mesh Refinement](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Adaptive-Mesh-Refinement)
+
 [Hydrodynamics](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Hydrodynamics)
 
 [MHD](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/MHD)
@@ -34,11 +38,9 @@
 
 [Radiation](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Radiation)
 
+[Numerical Relativity](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Numerical-Relativity)
+
 [Units](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Units)
-
-[Static Mesh Refinement](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Static-Mesh-Refinement)
-
-[Adaptive Mesh Refinement](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Adaptive-Mesh-Refinement)
 
 [Tutorial](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Tutorial)
 
