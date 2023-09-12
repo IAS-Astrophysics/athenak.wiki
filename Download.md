@@ -1,6 +1,6 @@
-If you are reading this documentation on the GitLab wiki, the easiest way to download the code is to clone it from the Repository page.
+If you are reading this documentation, the easiest way to download the code is to clone it from the Repository page.
 
-Else, you can download the code from the command line using any git client via:
+Else, you can download the code from the command line using any git client. Let the target directory for  via:
 
     $ git clone --recursive https://TOKEN_NAME:TOKEN@gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak.git`
 
