@@ -8,13 +8,13 @@
 
 [Build](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Build)
 
-**Running AthenaK**
+**Running**
 
 [Input File](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/The-Input-File)
 
 [Outputs](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Outputs)
 
-[Running the Code](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Running-the-Code)
+[Running AthenaK](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Running-the-Code)
 
 [Analysis](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Analysis)
 
@@ -24,21 +24,23 @@
 
 [Adaptive Mesh Refinement](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Adaptive-Mesh-Refinement)
 
-[Hydrodynamics](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Hydrodynamics)
+Physics Modules
 
-[MHD](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/MHD)
+* [Hydrodynamics](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Hydrodynamics)
+
+* [MHD](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/MHD)
+
+* [Ion-Neutral](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Ion-Neutral)
+
+* [Radiation](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Radiation)
+
+* [Numerical Relativity](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Numerical-Relativity)
 
 [Diffusion Processes](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Diffusion-Processes)
-
-[Ion-Neutral](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Ion-Neutral)
 
 [Special Relativity](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Special-Relativity)
 
 [General Relativity](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/General-Relativity)
-
-[Radiation](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Radiation)
-
-[Numerical Relativity](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Numerical-Relativity)
 
 [Units](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Units)
 
