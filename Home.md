@@ -2,13 +2,14 @@
 
 AthenaK is a complete re-write of the 
 [Athena++](https://github.com/PrincetonUniversity/athena)
-astrophysical MHD code using the Kokkos library for performance portability.
-(In turn, Athena++ is itself an extension of the original C-version of
-[Athena](https://github.com/PrincetonUniversity/Athena-Cversion).)
+adaptive mesh refinement (AMR) astrophysical MHD code using the 
+[Kokkos](https://github.com/kokkos/kokkos)
+library for performance portability.  AthenaK runs on any hardware supported by the Kokkos library, including CPUs, GPUs from most vendors, and ARM processors.
 
-AthenaK runs on any hardware supported by the Kokkos library, including CPUs, GPUs from most vendors, and ARM processors.
+Note that Athena++ is itself an extension of the original C-version of
+[Athena](https://github.com/PrincetonUniversity/Athena-Cversion).
 
-The code was written to enable calculations on modern exascale HPC systems that typically rely on heterogeneous architectures such as GPUs.  As such, it only implements a limited number of features that are useful for such calculations.  Perhaps the most important limitation is that only Cartesian coordinates are currently implemented.
+AthenaK was written to enable calculations on modern exascale HPC systems that rely on heterogeneous architectures such as GPUs.  As such, it only implements a limited number of features that are useful for large-scale calculations.  Perhaps the most important limitation compare to Athena++ is that only Cartesian coordinates are currently implemented.
 
 ## Documentation:
 
