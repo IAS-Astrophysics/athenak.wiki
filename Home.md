@@ -9,7 +9,7 @@ library for performance portability.  AthenaK runs on any hardware supported by 
 Note that Athena++ is itself an extension of the original C-version of
 [Athena](https://github.com/PrincetonUniversity/Athena-Cversion).
 
-AthenaK was written to enable calculations on modern exascale HPC systems that rely on heterogeneous architectures such as GPUs.  As such, it only implements a limited number of features that are useful for large-scale calculations.  Perhaps the most important limitation compare to Athena++ is that only Cartesian coordinates are implemented.
+AthenaK was written to enable calculations on modern exascale HPC systems that rely on heterogeneous architectures such as GPUs.  As such, it only implements a limited number of features that are useful for large-scale calculations.  Perhaps the most important limitation compared to Athena++ is that only Cartesian coordinates are implemented.
 
 ## Documentation:
 
