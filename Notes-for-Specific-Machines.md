@@ -31,8 +31,9 @@ module load PrgEnv-cray \
 export MPICH_GPU_SUPPORT_ENABLED=1
 
 cd ${athenak}
-cmake -Bbuild -DKokkos_ARCH_ZEN3=ON -DKokkos_ARCH_VEGA90A=ON -DKokkos_ENABLE_HIP=ON \
-      -DCMAKE_CXX_COMPILER=CC -DCMAKE_EXE_LINKER_FLAGS="-L${ROCM_PATH}/lib -lamdhip64" \
+cmake -Bbuild -DAthena_ENABLE_MPI=ON -DKokkos_ARCH_ZEN3=ON -DKokkos_ARCH_VEGA90A=ON \
+      -DKokkos_ENABLE_HIP=ON -DCMAKE_CXX_COMPILER=CC \
+      -DCMAKE_EXE_LINKER_FLAGS="-L${ROCM_PATH}/lib -lamdhip64" \
       -DCMAKE_CXX_FLAGS=-I${ROCM_PATH}/include
 cd ${build}
 make -j
@@ -63,6 +64,91 @@ export MPICH_MPIIO_HINTS="*:romio_cb_write=disable"
 cd /lustre/orion/ast179/proj-shared/mad_64_8
 srun -N 64 -n 512 -c 1 --gpus-per-node=8 --gpu-bind=closest athena -i mad_64_8.athinput
 ```
+##### Full example with bundled jobs
+
+The below script can be used to run any number of jobs, with each using the same executable and same number of nodes but with different input files and command-line arguments. Each job will combine stdout and stderr and write them to its own file. This script will automatically check for existing restarts and continue any such jobs, starting from the beginning only in cases where no restart files can be found.
+
+```
+#! /bin/bash
+
+#SBATCH --job-name <overall_job_name>
+#SBATCH --account <project>
+#SBATCH --partition batch
+#SBATCH --nodes <total_num_nodes>
+#SBATCH --time <hours>:<minutes>:<seconds>
+#SBATCH --output <overall_output_file>
+#SBATCH --mail-user <email>
+#SBATCH --mail-type END,FAIL
+
+# Parameters
+nodes_per_job=<nodes_per_job>
+ranks_per_job=<ranks_per_job>
+gpus_per_node=8
+run_dir=<run_dir>
+executable=<athenak_executable>
+input_dir=<directory_with_athinput_files>
+output_dir=<directory_to_write_terminal_output_for_each_job>
+names=(<first_job_name> <second_job_name> <...>)
+arguments=("<first_job_command_line_arguments>" "<second_job_command_line_arguments>" "<...>")
+
+# Set environment
+cd $run_dir
+module restore
+module load PrgEnv-cray craype-accel-amd-gfx90a cmake cray-python amd-mixed/5.3.0 cray-mpich/8.1.23 cce/15.0.1
+export MPICH_GPU_SUPPORT_ENABLED=1
+export MPICH_MPIIO_HINTS="*:romio_cb_write=disable"
+
+# Check parallel values
+num_jobs=${#names[@]}
+num_nodes=$((num_jobs * nodes_per_job))
+if [ $num_nodes -gt $SLURM_JOB_NUM_NODES ]; then
+  echo "Insufficient nodes requested."
+  exit
+fi
+gpus_per_job=$((nodes_per_job * gpus_per_node))
+if [ $ranks_per_job -gt $gpus_per_job ]; then
+  echo "Insufficient GPUs requested."
+  exit
+fi
+
+# Check for restart files
+restart_lines=()
+for ((n = 0; n < $num_jobs; n++)); do
+  name=${names[$n]}
+  test_file=$(find $name/rst -maxdepth 1 -name "$name.*.rst" -print -quit)
+  if [ -n "$test_file" ]; then
+    restart_files=$(ls -t $name/rst/$name.*.rst)
+    restart_file=(${restart_files[0]})
+    restart_line="-r $restart_file"
+    printf "\nrestarting $name from $restart_file\n\n"
+  else
+    restart_line="-i $input_dir/$name.athinput"
+    printf "\nstarting $name from beginning\n\n"
+  fi
+  restart_lines+=("$restart_line")
+done
+
+# Run code
+for ((n = 0; n < $num_jobs; n++)); do
+  name=${names[$n]}
+  mpi_options="--nodes $nodes_per_job --ntasks $ranks_per_job --cpus-per-task 1 --gpus-per-node $gpus_per_node --gpu-bind=closest"
+  athenak_options="-d $name ${restart_lines[$n]} ${arguments[$n]}"
+  output_file=$output_dir/$name.out
+  time srun -u $mpi_options $executable $athenak_options &> $output_file &
+  sleep 1
+done
+wait
+```
+##### Notes
+
+There are many separate filesystems on this machine, and often rearrangements of the path are equivalent. Some of the most useful are:
+  - `$HOME` ('/ccs/home/<user>'): 50 GB, backed up, files retained; good for source code and scripts
+  - `$MEMBERWORK/<project>` (`/lustre/orion/<project>/scratch/<user>`): 50 TB, not backed up, 90-day purge; good for miscellaneous simulation outputs
+  - `$PROJWORK/<project>` (`/lustre/orion/<project>/proj-shared`): 50 TB, not backed up, 90-day purge; good for simulation outputs shared with other project members
+  - `/hpss/prod/<project>/users/<user>`: 100 TB, not backed up, files retained; needs `hsi`, `htar`, or Globus to access; good for personal storage
+  - `/hpss/prod/<project>/proj-shared`: 100 TB, not backed up, files retained; needs `hsi`, `htar`, or Globus to access; good for storage shared with other project members
+
+Andes can be used for visualization (try `module load python texlive` to get everything needed for the plotting scripts to work). Its `/gpfs/alpine/<project>` directory structure mirrors `/lustre/orion/<project>`. Files can only be transferred between them with something like Globus (the `OLCF DTN` endpoint works for both). Small files can be easily transferred through the shared home directory.
 
 ---
 ### ALCF: Polaris (A100 GPU nodes)
