@@ -134,8 +134,8 @@ for ((n = 0; n < $num_jobs; n++)); do
   mpi_options="--nodes $nodes_per_job --ntasks $ranks_per_job --cpus-per-task 1 --gpus-per-node $gpus_per_node --gpu-bind=closest"
   athenak_options="-d $name ${restart_lines[$n]} ${arguments[$n]}"
   output_file=$output_dir/$name.out
-  time srun -u $mpi_options $executable $athenak_options &> $output_file &
-  sleep 1
+  time srun -u $mpi_options $executable $athenak_options &> $output_file && echo $name &
+  sleep 10
 done
 wait
 ```
