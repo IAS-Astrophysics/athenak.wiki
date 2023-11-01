@@ -9,6 +9,7 @@ The software stack on every machine has its own idiosyncrasies, especially on GP
 - [Princeton: Della (A100 GPU nodes)](#princeton-della-a100-gpu-nodes)
 - [Princeton: Stellar (Cascade Lake nodes)](#princeton-stellar-cascade-lake-nodes)
 - [IAS: Apollo (A100 GPU nodes)](#ias-apollo-a100-gpu-nodes)
+- [PSU: Roar Collab (A100 GPU nodes)](#psu-roar-collab-a100-gpu-nodes)
 
 In each of the following instructions, the top-level `AthenaK` directory will be denoted `$athenak`, and the relative build directory will be denoted `$build`.
 
@@ -636,4 +637,56 @@ module load cudatoolkit/11.4
 
 cd <job_directory>
 srun -n 4 $athenak/$build/src/athena  --kokkos-map-device-id-by=mpi_rank <athenak options>
+```
+
+### PSU: Roar Collab (A100 GPU nodes)
+
+Currently this configuration only supports single-GPU runs, and it assumes the build directory is located in `athenak/build`.
+
+#### Configuration and compilation
+```
+module load cuda/11.5.0
+module load cmake/3.21.4
+
+cmake \
+    -DKokkos_ENABLE_CUDA=On \
+    -DKokkos_ARCH_AMPERE80=On \
+    -DCMAKE_CXX_COMPILER=$PWD/../kokkos/bin/nvcc_wrapper \
+    -DPROBLEM=<problem>
+```
+
+#### Example Slurm script:
+```
+#! /bin/bash
+#SBATCH -A @ALLOCATION@
+#SBATCH -t @WALLTIME@
+#SBATCH -N @NODES@
+#SBATCH -J @SIMULATION_NAME@
+#SBATCH --mail-type=ALL
+#SBATCH --mail-user=@EMAIL@
+#SBATCH -o @RUNDIR@/@SIMULATION_NAME@.out
+#SBATCH -e @RUNDIR@/@SIMULATION_NAME@.err
+#SBATCH --gpus=@NGPUS@
+
+echo "Preparing:"
+set -x                          # Output commands
+set -e                          # Abort on errors
+
+cd @RUNDIR@
+
+module load cuda/11.5.0
+module load cmake/3.21.4
+
+echo "Checking:"
+pwd
+hostname
+date
+
+echo "Environment:"
+env | sort > ENVIRONMENT
+echo ${SLURM_NODELIST} > NODES
+
+# set up for problem & define any environment variables here
+
+./athena -i @PARFILE@
 ```
