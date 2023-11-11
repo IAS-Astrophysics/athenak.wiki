@@ -19,6 +19,7 @@ A variety of command-line options have been implemented in `AthenaK`. The list o
       -n              parse input file and quit
       -c              show configuration and quit
       -m              output mesh structure and quit
+      -t hh:mm:ss     wall time limit for final output
       -h              this help
 
 ### Overriding Parameters in Input File
