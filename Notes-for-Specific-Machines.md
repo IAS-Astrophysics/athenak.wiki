@@ -156,22 +156,17 @@ Andes can be used for visualization (try `module load python texlive` to get eve
 
 For reference, consult the Polaris link in the [ALCF User Guide](https://docs.alcf.anl.gov/)
 
-To use `cmake` on Polaris, use 
-```
-module use /soft/modulefiles
-module load cmake
-``` 
-
 ##### Building and compiling
 The simplest way to build and compile on Polaris is to use the `nvcc` wrapper for GCC via:
 ```
-module purge
 module load PrgEnv-gnu
-module load cudatoolkit-standalone/11.7.1
+module load gcc/11.2.0
+module load cudatoolkit-standalone/11.8.0
+module load cmake
 
 cd ${athenak}
-cmake -DAthena_ENABLE_MPI=ON -DKokkos_ENABLE_CUDA=On \
-      -DKokkos_ARCH_AMPERE80=On -DCMAKE_CXX_COMPILER=${athenak}/kokkos/bin/nvcc_wrapper \
+cmake -DAthena_ENABLE_MPI=ON -DKokkos_ENABLE_CUDA=On -DKokkos_ARCH_AMPERE80=On \
+      -DMPI_CXX_COMPILER=CC -DCMAKE_CXX_COMPILER=${athenak}/kokkos/bin/nvcc_wrapper \
       [-DPROBLEM=gr_torus] \
       -Bbuild
 
@@ -207,6 +202,9 @@ NTHREADS=1
 NTOTRANKS=$(( NNODES * NRANKS_PER_NODE ))
 echo "NUM_OF_NODES= ${NNODES} TOTAL_NUM_RANKS= ${NTOTRANKS} RANKS_PER_NODE= ${NRANKS_PER_NODE} THREADS_PER_RANK= ${NTHREADS}"
 
+module load PrgEnv-gnu
+module load gcc/11.2.0
+module load cudatoolkit-standalone/11.8.0
 export MPICH_GPU_SUPPORT_ENABLED=1
 mpiexec -np ${NTOTRANKS} --ppn ${NRANKS_PER_NODE} -d ${NDEPTH} --cpu-bind numa --env OMP_NUM_THREADS=${NTHREADS} -env OMP_PLACES=threads ~/set_affinity_gpu_polaris.sh ./athena -i ../../inputs/grmhd/gr_fm_torus_sane_8_4.athinput
 ```
@@ -252,8 +250,10 @@ host_name=<directory_to_use_for_temp_hostfiles>/hostfile_
 
 # Set environment
 cd $PBS_O_WORKDIR
+module load PrgEnv-gnu
+module load gcc/11.2.0
+module load cudatoolkit-standalone/11.8.0
 export MPICH_GPU_SUPPORT_ENABLED=1
-module load PrgEnv-nvhpc
 
 # Calculate parallel values
 num_jobs=${#names[@]}
