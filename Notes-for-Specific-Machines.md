@@ -13,7 +13,7 @@ The software stack on every machine has its own idiosyncrasies, especially on GP
 
 In each of the following instructions, the top-level `AthenaK` directory will be denoted `$athenak`, and the relative build directory will be denoted `$build`.
 
----
+-------------------------------------------------------------------------------------------------------------
 ### OLCF: Frontier (MI250X GPU nodes)
 
 For reference, consult the [Frontier User Guide](https://docs.olcf.ornl.gov/systems/frontier_user_guide.html#).
@@ -151,7 +151,7 @@ There are many separate filesystems on this machine, and often rearrangements of
 
 Andes can be used for visualization (try `module load python texlive` to get everything needed for the plotting scripts to work). Its `/gpfs/alpine/<project>` directory structure mirrors `/lustre/orion/<project>`. Files can only be transferred between them with something like Globus (the `OLCF DTN` endpoint works for both). Small files can be easily transferred through the shared home directory.
 
----
+-------------------------------------------------------------------------------------------------------------
 ### ALCF: Polaris (A100 GPU nodes)
 
 For reference, consult the Polaris link in the [ALCF User Guide](https://docs.alcf.anl.gov/)
@@ -296,18 +296,24 @@ done
 wait
 ```
 
----
+-------------------------------------------------------------------------------------------------------------
 ### NERSC: Perlmutter (A100 GPU nodes)
 
 ##### Building and compiling
 
 ```
-export CRAY_ACCEL_TARGET=nvidia80
-export MPICH_GPU_SUPPORT_ENABLED=1
+module purge
+module load PrgEnv-gnu
+module load cudatoolkit/11.7
+module load craype-accel-nvidia80
+module load cpe/23.03
+module load craype-x86-milan
+module load xpmem
+module load gpu/1.0
 
 cd ${athena}
-cmake -DAthena_ENABLE_MPI=ON -DKokkos_ENABLE_CUDA=On -DKokkos_ARCH_AMPERE80=On \
-      -DCMAKE_CXX_COMPILER=CC -DCMAKE_CXX_FLAGS="-O3" \
+cmake -DAthena_ENABLE_MPI=ON -DKokkos_ENABLE_CUDA=On -DKokkos_ENABLE_CUDA_LAMBDA=ON \
+      -DKokkos_ARCH_AMPERE80=On -DKokkos_ARCH_ZEN3=ON \
       -DPROBLEM=problem \
       -Bbuild
 
@@ -329,16 +335,24 @@ Perlmutter uses the Slurm scheduler.  Jobs should be run in the $PSCRATCH direct
 #SBATCH --ntasks-per-node=4
 #SBATCH -c 32
 #SBATCH --gpus-per-task=1
- 
 #SBATCH --gpu-bind=none
+#SBATCH --license=SCRATCH
  
-export SLURM_CPU_BIND="cores"
+module purge
+module load PrgEnv-gnu
+module load cudatoolkit/11.7
+module load craype-accel-nvidia80
+module load cpe/23.03
+module load craype-x86-milan
+module load xpmem
+module load gpu/1.0
+module load gsl/2.7
 
 cd $PSCRATCH/working_dir
 srun ./athena -i turb.athinput
 ```
 
-
+-------------------------------------------------------------------------------------------------------------
 ### TACC: Stampede2 (Skylake and Ice Lake nodes)
 
 Here the top-level `AthenaK` directory will be denoted `$athenak`, and the relative build directory will be denoted `$build`.
@@ -386,7 +400,7 @@ The `skx-dev` and `skx-large` queues are also available.
 
 Source code, executables, input files, and scripts can be placed in `$HOME` or `$WORK`. Scratch space appropriate for large I/O is under `$SCRATCH`, though this is regularly purged. Archival should use space on Ranch.
 
----
+-------------------------------------------------------------------------------------------------------------
 
 ### TACC: Stampede2 (Knights Landing nodes)
 
@@ -435,7 +449,7 @@ The `development`, `large`, `long`, and `flat-quadrant` queues are also availabl
 
 Source code, executables, input files, and scripts can be placed in `$HOME` or `$WORK`. Scratch space appropriate for large I/O is under `$SCRATCH`, though this is regularly purged. Archival should use space on Ranch.
 
----
+-------------------------------------------------------------------------------------------------------------
 
 ### Flatiron Institute: Rusty (A100 GPU nodes)
 
@@ -491,7 +505,7 @@ There are 4 GPUs per node, so generally `<tasks> = <nodes> * 4`. The code does n
 
 Scratch space appropriate for large I/O is under `/mnt/ceph/users/`.
 
----
+-------------------------------------------------------------------------------------------------------------
 
 ### Princeton: Della (A100 GPU nodes)
 
@@ -543,7 +557,7 @@ There are 4 GPUs per node, so generally `<tasks> = <nodes> * 4`. The memory per 
 
 Scratch space appropriate for large I/O is under `/scratch/gpfs/`.
 
----
+-------------------------------------------------------------------------------------------------------------
 
 ### Princeton: Stellar (Cascade Lake nodes)
 
@@ -589,7 +603,7 @@ The Cascade Lake nodes have 96 CPU cores per node, so generally `<tasks_per_node
 
 Scratch space appropriate for large I/O is under `/scratch/gpfs/`.
 
----
+-------------------------------------------------------------------------------------------------------------
 
 ### IAS: Apollo (A100 GPU nodes)
 
