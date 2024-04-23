@@ -318,8 +318,10 @@ cmake -DAthena_ENABLE_MPI=ON -DKokkos_ENABLE_CUDA=On -DKokkos_ENABLE_CUDA_LAMBDA
       -Bbuild
 
 cd ${build}
-make -j
+make -j4
 ``` 
+
+Note that on Pelmutter it is important to limit the number of cores used for compiling using '-j4'.
 
 ##### Running
 
