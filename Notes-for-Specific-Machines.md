@@ -212,9 +212,11 @@ NTHREADS=1
 NTOTRANKS=$(( NNODES * NRANKS_PER_NODE ))
 echo "NUM_OF_NODES= ${NNODES} TOTAL_NUM_RANKS= ${NTOTRANKS} RANKS_PER_NODE= ${NRANKS_PER_NODE} THREADS_PER_RANK= ${NTHREADS}"
 
+module use /soft/modulefiles
 module load PrgEnv-gnu
-module load gcc/11.2.0
-module load cudatoolkit-standalone/11.8.0
+module load cudatoolkit-standalone/12.4.0
+module load craype-x86-milan
+export CRAY_ACCEL_TARGET=nvidia80
 export MPICH_GPU_SUPPORT_ENABLED=1
 mpiexec -np ${NTOTRANKS} --ppn ${NRANKS_PER_NODE} -d ${NDEPTH} --cpu-bind numa --env OMP_NUM_THREADS=${NTHREADS} -env OMP_PLACES=threads ~/set_affinity_gpu_polaris.sh ./athena -i ../../inputs/grmhd/gr_fm_torus_sane_8_4.athinput
 ```
@@ -260,9 +262,11 @@ host_name=<directory_to_use_for_temp_hostfiles>/hostfile_
 
 # Set environment
 cd $PBS_O_WORKDIR
+module use /soft/modulefiles
 module load PrgEnv-gnu
-module load gcc/11.2.0
-module load cudatoolkit-standalone/11.8.0
+module load cudatoolkit-standalone/12.4.0
+module load craype-x86-milan
+export CRAY_ACCEL_TARGET=nvidia80
 export MPICH_GPU_SUPPORT_ENABLED=1
 
 # Calculate parallel values
