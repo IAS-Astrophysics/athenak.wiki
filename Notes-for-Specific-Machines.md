@@ -157,21 +157,31 @@ Andes can be used for visualization (try `module load python texlive` to get eve
 For reference, consult the Polaris link in the [ALCF User Guide](https://docs.alcf.anl.gov/)
 
 ##### Building and compiling
-The simplest way to build and compile on Polaris is to use the `nvcc` wrapper for GCC via:
+The simplest way to build and compile on Polaris is:
 ```
+module use /soft/modulefiles
 module load PrgEnv-gnu
-module load gcc/11.2.0
-module load cudatoolkit-standalone/11.8.0
-module load cmake
+module load spack-pe-base cmake
+module load cudatoolkit-standalone/12.4.0
+module load craype-x86-milan
+
+export CRAY_ACCEL_TARGET=nvidia80
+export MPICH_GPU_SUPPORT_ENABLED=1
 
 cd ${athenak}
 cmake -DAthena_ENABLE_MPI=ON -DKokkos_ENABLE_CUDA=On -DKokkos_ARCH_AMPERE80=On \
-      -DMPI_CXX_COMPILER=CC -DCMAKE_CXX_COMPILER=${athenak}/kokkos/bin/nvcc_wrapper \
+      -DMPI_CXX_COMPILER=CC -DKokkos_ENABLE_SERIAL=ON -DKokkos_ARCH_ZEN3=ON \
+      -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_INSTALL_PREFIX=${build} \ 
+      -DKokkos_ENABLE_AGGRESSIVE_VECTORIZATION=ON -DKokkos_ENABLE_CUDA_LAMBDA=ON \
+      -DCMAKE_CXX_STANDARD=17 -DCMAKE_CXX_COMPILER=CC \ 
       [-DPROBLEM=gr_torus] \
       -Bbuild
 
 cd ${build}
-make -j 32
+gmake -j8 all
+
+# installs the kokkos include/, lib64/, and bin/
+cmake --install . --prefix `pwd`
 ```
 
 ##### Running
