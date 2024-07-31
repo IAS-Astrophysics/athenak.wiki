@@ -19,7 +19,7 @@ In the following, we present a quick tutorial for running general relativistic r
 R^{00}_\mathrm{analytic} = \frac{1}{2} \left( 1 - \frac{x}{t} \right )
 ```
 
-Let's begin by building `AthenaK` on an x86 compatible processor (see [Build](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Build)).  From within the `AthenaK` main directory, running
+Let's begin by building `AthenaK` on an x86 compatible processor (see [Build](https://github.com/IAS-Astrophysics/athenak/wikis/Build)).  From within the `AthenaK` main directory, running
 ```
 cmake -B build 
 ```
@@ -77,7 +77,7 @@ To enable the radiation physics module in `AthenaK`, one must include the `<radi
 <radiation>
 nlevel = 1              # number of levels for geodesic mesh
 ```
-Here, `<radiation>/nlevel=1` corresponds to the refinement level of the geodesic grid used to discretize radiation angular space (see [Radiation](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Radiation)).  An `nlevel=1` geodesic mesh corresponds to a mere 12 angles.  As elsewhere, many radiation parameters will be set by default (see [Radiation](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Radiation)), for example, for this input file, `<radiation>/reconstruct=plm` (Piecewise Linear Reconstruction) has been implicitly set.  
+Here, `<radiation>/nlevel=1` corresponds to the refinement level of the geodesic grid used to discretize radiation angular space (see [Radiation](https://github.com/IAS-Astrophysics/athenak/wikis/Radiation)).  An `nlevel=1` geodesic mesh corresponds to a mere 12 angles.  As elsewhere, many radiation parameters will be set by default (see [Radiation](https://github.com/IAS-Astrophysics/athenak/wikis/Radiation)), for example, for this input file, `<radiation>/reconstruct=plm` (Piecewise Linear Reconstruction) has been implicitly set.  
 
 Finally, as we hope to inspect simulation output, let's designate an output block:
 ```
