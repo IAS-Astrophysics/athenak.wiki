@@ -5,8 +5,8 @@
 * a `C++17` (or later) compliant compiler
 
 To build `AthenaK` for heterogeneous architectures additional compilers and software provided by the vendor may be required, such as a CUDA toolkit to build on NVidia GPUs.  See the 
-[build](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Build) or 
-[Notes for Specific Machines](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Notes-for-Specific-Machines) links for examples.
+[build](https://github.com/IAS-Astrophysics/athenak/wikis/Build) or 
+[Notes for Specific Machines](https://github.com/IAS-Astrophysics/athenak/wikis/Notes-for-Specific-Machines) links for examples.
 
 Additional, optional requirements are
 
