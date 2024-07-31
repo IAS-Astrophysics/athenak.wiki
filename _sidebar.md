@@ -2,48 +2,48 @@
 
 **Getting Started**
 
-[Requirements](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Requirements)
+[Requirements](https://github.com/IAS-Astrophysics/athenak/wikis/Requirements)
 
-[Download](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Download)
+[Download](https://github.com/IAS-Astrophysics/athenak/wikis/Download)
 
-[Build](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Build)
+[Build](https://github.com/IAS-Astrophysics/athenak/wikis/Build)
 
 **Running**
 
-[Input File](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/The-Input-File)
+[Input File](https://github.com/IAS-Astrophysics/athenak/wikis/The-Input-File)
 
-[Outputs](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Outputs)
+[Outputs](https://github.com/IAS-Astrophysics/athenak/wikis/Outputs)
 
-[Running AthenaK](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Running-the-Code)
+[Running AthenaK](https://github.com/IAS-Astrophysics/athenak/wikis/Running-the-Code)
 
-[Analysis](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Analysis)
+[Analysis](https://github.com/IAS-Astrophysics/athenak/wikis/Analysis)
 
 **User Guide**
 
-[Static Mesh Refinement](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Static-Mesh-Refinement)
+[Static Mesh Refinement](https://github.com/IAS-Astrophysics/athenak/wikis/Static-Mesh-Refinement)
 
-[Adaptive Mesh Refinement](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Adaptive-Mesh-Refinement)
+[Adaptive Mesh Refinement](https://github.com/IAS-Astrophysics/athenak/wikis/Adaptive-Mesh-Refinement)
 
 Physics Modules
 
-* [Hydrodynamics](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Hydrodynamics)
+* [Hydrodynamics](https://github.com/IAS-Astrophysics/athenak/wikis/Hydrodynamics)
 
-* [MHD](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/MHD)
+* [MHD](https://github.com/IAS-Astrophysics/athenak/wikis/MHD)
 
-* [Ion-Neutral](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Ion-Neutral)
+* [Ion-Neutral](https://github.com/IAS-Astrophysics/athenak/wikis/Ion-Neutral)
 
-* [Radiation](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Radiation)
+* [Radiation](https://github.com/IAS-Astrophysics/athenak/wikis/Radiation)
 
-* [Numerical Relativity](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Numerical-Relativity)
+* [Numerical Relativity](https://github.com/IAS-Astrophysics/athenak/wikis/Numerical-Relativity)
 
-[Diffusion Processes](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Diffusion-Processes)
+[Diffusion Processes](https://github.com/IAS-Astrophysics/athenak/wikis/Diffusion-Processes)
 
-[Special Relativity](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Special-Relativity)
+[Special Relativity](https://github.com/IAS-Astrophysics/athenak/wikis/Special-Relativity)
 
-[General Relativity](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/General-Relativity)
+[General Relativity](https://github.com/IAS-Astrophysics/athenak/wikis/General-Relativity)
 
-[Units](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Units)
+[Units](https://github.com/IAS-Astrophysics/athenak/wikis/Units)
 
-[Tutorial](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Tutorial)
+[Tutorial](https://github.com/IAS-Astrophysics/athenak/wikis/Tutorial)
 
-[Notes for Specific Machines](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenak/-/wikis/Notes-for-Specific-Machines)
+[Notes for Specific Machines](https://github.com/IAS-Astrophysics/athenak/wikis/Notes-for-Specific-Machines)
