@@ -16,14 +16,14 @@ tar -zxvf gsl-2.5.tar.gz
 
 cd gsl-2.5
 
-./configure --prefix=/installation/path/usr/gsl
+./configure --prefix=$HOME/usr/gsl
 
 make -j8
 # make check
 make install
 
 # link gsl into athenak
-ln -s /installation/path/usr/gsl ${path_to_code}
+ln -s $HOME/usr/gsl ${path_to_athenak}
 ```
 #### twopuncturesc:
 ```
@@ -33,7 +33,7 @@ cd twopuncturesc
 make -j8
 
 # link twopuncturesc into athenak
-ln -s /installation/path/usr/twopunctures ${path_to_code}
+ln -s $HOME/usr/twopunctures ${path_to_athenak}
 ```
 Now create build directory and configure with cmake
 
