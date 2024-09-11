@@ -33,7 +33,7 @@ cd twopuncturesc
 make -j8
 
 # link twopuncturesc into athenak
-ln -s $HOME/usr/twopunctures ${path_to_athenak}
+ln -s $HOME/usr/twopuncturesc ${path_to_athenak}
 ```
 Now create build directory and configure with cmake
 
