@@ -40,7 +40,8 @@ Now create build directory and configure with cmake
 ```mkdir build_z4c_twopunc && cd build_z4c_twopunc```
 
 Finally, we can configure and build Athenak
-   $ cmake ../ -DPROBLEM=z4c_two_puncture
+
+$ cmake ../ -DPROBLEM=z4c_two_puncture
 
 
 (TO DO (HZ): add tutorial for SpECTRE ID)
