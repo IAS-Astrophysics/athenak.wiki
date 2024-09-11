@@ -16,7 +16,7 @@ tar -zxvf gsl-2.5.tar.gz
 
 cd gsl-2.5
 
-./configure --prefix=--prefix=/installation/path/usr/gsl
+./configure --prefix=/installation/path/usr/gsl
 
 make -j8
 # make check
