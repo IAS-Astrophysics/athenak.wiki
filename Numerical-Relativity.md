@@ -80,6 +80,6 @@ No additional parameters are necessary for piecewise polytropes, which use the s
 * `use_pcut_rel`: whether $P_\mathrm{cut}$ is an absolute cutoff (false, default) or relative to the central pressure $P_c$.
 * `magindex`: exponent $m$ for magnetic field.
 
-The TOV solver is independent of the problem generator and available via `utils/tov/tov.hpp`, so it is also possible to write your own problem generator using the TOV solver. See `pgen/dyngr_tov.cpp` for an example on how to use it.
+The TOV solver is independent of the problem generator and available via `utils/tov/tov.hpp`, so it is also possible to write your own problem generator using the TOV solver. See `pgen/dyngr_tov.cpp` for an example on how to use it. (Note: this is currently only true in the branch `tov_refactor`. `main` currently stores the TOV solver inside `pgen/dyngr_tov.cpp` and may struggle with tabulated EOSs.)
 
 (TO DO(JF): add information on BNS problems)
