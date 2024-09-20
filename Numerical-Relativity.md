@@ -64,7 +64,7 @@ A standard TOV neutron star (in either Cartesian Schwarzschild or isotropic coor
 * `rhoc`: central density of the TOV
 * `npoints`: buffer size for TOV integration
 * `dr`: radial step for the RK4 integrator
-* `dfloor`: density floor for determining the stopping condition during integration. This is particularly useful for tabulated equations of state.
+* `rho_cut`: density floor for determining the stopping condition during integration. This is particularly useful for tabulated equations of state. By default, it is set to $10^{-10}\rho_c$.
 ### EOS parameters
 * `kappa`: if `mhd/dyn_eos = ideal`, the corresponding polytropic constant for an EOS of the form $P = K\rho^\Gamma$, where $\Gamma$ is defined by `mhd/gamma`.
 * `table`: if using `mhd/dyn_eos = eos_compose`, an appropriate 1D slice in the [PyCompOSE](https://github.com/computationalrelativity/PyCompOSE) format stored in a `.athtab` binary table.
