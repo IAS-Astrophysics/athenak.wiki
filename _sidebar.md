@@ -35,6 +35,7 @@ Physics Modules
 * [Radiation](https://github.com/IAS-Astrophysics/athenak/wikis/Radiation)
 
 * [Numerical Relativity](https://github.com/IAS-Astrophysics/athenak/wikis/Numerical-Relativity)
+* [GRMHD in Dynamical Spacetimes](https://github.com/IAS-Astrophysics/athenak/wiki/GRMHD-in-Dynamical-Spacetimes)
 
 [Diffusion Processes](https://github.com/IAS-Astrophysics/athenak/wikis/Diffusion-Processes)
 
