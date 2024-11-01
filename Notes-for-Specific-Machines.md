@@ -327,6 +327,7 @@ module load gpu/1.0
 
 cd ${athena}
 cmake -DAthena_ENABLE_MPI=ON -DKokkos_ENABLE_CUDA=On -DKokkos_ENABLE_CUDA_LAMBDA=ON \
+      -DKokkos_ENABLE_IMPL_CUDA_MALLOC_ASYNC=OFF \
       -DKokkos_ARCH_AMPERE80=On -DKokkos_ARCH_ZEN3=ON \
       -DPROBLEM=problem \
       -Bbuild
@@ -335,7 +336,7 @@ cd ${build}
 make -j4
 ``` 
 
-Note that on Pelmutter it is important to limit the number of cores used for compiling using '-j4'.
+Note that on Perlmutter it is important to limit the number of cores used for compiling using '-j4'.
 
 ##### Running
 
