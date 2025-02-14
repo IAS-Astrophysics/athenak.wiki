@@ -1,6 +1,7 @@
 The software stack on every machine has its own idiosyncrasies, especially on GPU clusters. Below are settings that are known to work (as of the latest update to this page) on the following open-science clusters:
 
 - [OLCF: Frontier (MI250X GPU nodes)](#olcf-frontier-mi250x-gpu-nodes)
+- [ALCF: Aurora (Intel PVC GPU nodes)](#alcf-aurora-pvc-gpu-nodes)
 - [ALCF: Polaris (A100 GPU nodes)](#alcf-polaris-a100-gpu-nodes)
 - [NERSC: Perlmutter (A100 GPU nodes)](#nersc-perlmutter-a100-gpu-nodes)
 - [TACC: Stampede2 (Skylake and Ice Lake nodes)](#tacc-stampede2-skylake-and-ice-lake-nodes)
@@ -44,7 +45,7 @@ make -j
 
 Frontier uses the Slurm batch scheduler.  Jobs should be run in the $PROJWORK directory.  A simple example Slurm script is given below.
 
-```
+```bash
 #!/bin/bash
 #SBATCH -A AST179
 #SBATCH -J mad_64_8
@@ -152,6 +153,10 @@ There are many separate filesystems on this machine, and often rearrangements of
 Andes can be used for visualization (try `module load python texlive` to get everything needed for the plotting scripts to work). Its `/gpfs/alpine/<project>` directory structure mirrors `/lustre/orion/<project>`. Files can only be transferred between them with something like Globus (the `OLCF DTN` endpoint works for both). Small files can be easily transferred through the shared home directory.
 
 -------------------------------------------------------------------------------------------------------------
+### ALCF: Aurora (Intel Data Center GPU Max Series nodes)
+
+
+-------------------------------------------------------------------------------------------------------------
 ### ALCF: Polaris (A100 GPU nodes)
 
 For reference, consult the Polaris link in the [ALCF User Guide](https://docs.alcf.anl.gov/)
@@ -192,7 +197,7 @@ Important: all multi-GPU jobs assume that you have a local copy of the script ht
 
 The following example selects 16 nodes; all jobs with >10 nodes must be routed to `prod` queue. It is strongly suggested to specify only the filesystems that are truly required for a particular job's input/output to avoid the job being stuck in the queue if Grand and/or Eagle are down for maintenance. 
 
-```
+```bash
 #!/bin/bash -l
 #PBS -l select=16:ncpus=64:ngpus=4:system=polaris
 #PBS -l place=scatter
