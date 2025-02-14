@@ -168,6 +168,15 @@ Refer to [Aurora- Early User Notes and Known Issues](https://docs.alcf.anl.gov/a
 <!-- cmake -DAthena_ENABLE_MPI=OFF -DCMAKE_CXX_COMPILER=icpx -DKokkos_ENABLE_SERIAL=ON -DKokkos_ENABLE_SYCL=ON -DKokkos_ARCH_INTEL_PVC=ON -DKokkos_ENABLE_OPENMP=OFF -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_INSTALL_PREFIX=${build} -Bbuild -->
 
 ##### Building and compiling
+
+It is recommended to bump Kokkos to at least version 4.5.01 (2024-12-23), since SYCL support was promoted from Experimental in that previous minor version release. Assuming that the AthenaK repository clone has its submodules properly initialized, execute this once:
+```bash
+cd ${athenak}
+cd kokkos
+git fetch
+git checkout 4.5.01
+```
+
 To compile:
 ```bash
 cd ${athenak}
@@ -188,8 +197,26 @@ cmake --install . --prefix `pwd`
 
 Aurora uses the PBS job scheduler, and the officially-supported MPI distribution is Aurora MPICH. 
 
+Launch an interactive job via:
 ```bash
 qsub -l select=2 -l walltime=00:30:00 -A RadBlackHoleAcc -l filesystems=home:flare -I -q debug
+```
+See the next section on ALCF Polaris, which uses a similar MPICH (Cray) + PBS job scheduler + Cray PALS launcher setup, for a non-interactive batch jobscript example.
+
+The resource (CPU core and multi-tile GPU) affinity options on Aurora are quite complicated. Consult the relevant [Aurora user-guides page](https://docs.alcf.anl.gov/aurora/running-jobs-aurora/) for a detailed walkthrough. Binding 12 MPI ranks to the 12 GPU tiles on a node is best accomplished via a shared wrapper script located at `/soft/tools/mpi_wrapper_utils/gpu_tile_compact.sh`
+```bash
+export MPICH_GPU_SUPPORT_ENABLED=1
+
+cd ${PBS_O_WORKDIR}
+
+# MPI and OpenMP settings
+NNODES=`wc -l < $PBS_NODEFILE`
+NRANKS_PER_NODE=$(nvidia-smi -L | wc -l)
+NDEPTH=16
+NTHREADS=1
+
+mpiexec -np ${NTOTRANKS} --ppn ${NRANKS_PER_NODE} -d ${NDEPTH} --cpu-bind numa --env OMP_NUM_THREADS=${NTHREADS} -env OMP_PLACES=threads /soft/tools/mpi_wrapper_utils/gpu_tile_compact.sh ./athena -i ../../inputs/grmhd/gr_fm_torus_sane_8_4.athinput
+
 ```
 
 -------------------------------------------------------------------------------------------------------------
