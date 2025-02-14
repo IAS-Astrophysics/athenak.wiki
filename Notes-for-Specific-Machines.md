@@ -21,7 +21,7 @@ For reference, consult the [Frontier User Guide](https://docs.olcf.ornl.gov/syst
 
 ##### Building and compiling
 
-```
+```bash
 module restore
 module load PrgEnv-cray \
             craype-accel-amd-gfx90a \
@@ -70,7 +70,7 @@ srun -N 64 -n 512 -c 1 --gpus-per-node=8 --gpu-bind=closest athena -i mad_64_8.a
 
 The below script can be used to run any number of jobs, with each using the same executable and same number of nodes but with different input files and command-line arguments. Each job will combine stdout and stderr and write them to its own file. This script will automatically check for existing restarts and continue any such jobs, starting from the beginning only in cases where no restart files can be found.
 
-```
+```bash
 #! /bin/bash
 
 #SBATCH --job-name <overall_job_name>
@@ -163,7 +163,7 @@ For reference, consult the Polaris link in the [ALCF User Guide](https://docs.al
 
 ##### Building and compiling
 The simplest way to build and compile on Polaris is:
-```
+```bash
 module use /soft/modulefiles
 module load PrgEnv-gnu
 module load spack-pe-base cmake
@@ -227,7 +227,7 @@ mpiexec -np ${NTOTRANKS} --ppn ${NRANKS_PER_NODE} -d ${NDEPTH} --cpu-bind numa -
 ```
 
 Some more options that may be useful:
-```
+```bash
 #PBS -joe
 #PBS -o example.out
 #PBS -M <email address>
@@ -239,7 +239,7 @@ By default, the stderr of the job gets put into `<script name>.e<job ID>` and th
 
 The below script can be used to run up to 10 jobs (limited only by `--suffix-length`), with each using the same executable and same number of nodes. Each job will combine stdout and stderr and write them to its own file. This script will also create hostfiles, which will contain a record of exactly which nodes were assigned to each job. Additionally, it will automatically check for existing restarts and continue any such jobs, starting from the beginning only in cases where no restart files can be found.
 
-```
+```bash
 #! /bin/bash
 
 #PBS -N <overall_job_name>
@@ -320,7 +320,7 @@ wait
 
 ##### Building and compiling
 
-```
+```bash
 module purge
 module load cpe/23.12
 module load PrgEnv-gnu
@@ -347,7 +347,7 @@ Note that on Perlmutter it is important to limit the number of cores used for co
 
 Perlmutter uses the Slurm scheduler.  Jobs should be run in the $PSCRATCH directory.  An example run script is given below.
 
-```
+```bash
 #!/bin/bash
 #SBATCH -A <account_number>
 #SBATCH -C gpu
@@ -381,7 +381,7 @@ Here the top-level `AthenaK` directory will be denoted `$athenak`, and the relat
 
 ##### Configuration and compilation
 
-```
+```bash
 module purge
 module load intel/19.1.1 impi/19.0.9 cmake/3.20.2
 
@@ -398,7 +398,7 @@ make -j 4
 
 ##### Slurm script
 
-```
+```bash
 #SBATCH --account <account>
 #SBATCH --partition <partition>
 #SBATCH --nodes <nodes>
@@ -430,7 +430,7 @@ Here the top-level `AthenaK` directory will be denoted `$athenak`, and the relat
 
 ##### Configuration and compilation
 
-```
+```bash
 module purge
 module load intel/19.1.1 impi/19.0.9 cmake/3.20.2
 
@@ -447,7 +447,7 @@ make -j 4
 
 ##### Slurm script
 
-```
+```bash
 #SBATCH --account <account>
 #SBATCH --partition normal
 #SBATCH --nodes <nodes>
@@ -479,7 +479,7 @@ Here the top-level `AthenaK` directory will be denoted `$athenak`, and the relat
 
 ##### Configuration and compilation
 
-```
+```bash
 module purge
 module load modules/2.1-20230203 slurm cuda/11.8.0 openmpi/cuda-4.0.7
 export LD_PRELOAD=/mnt/sw/fi/cephtweaks/lib/libcephtweaks.so
@@ -499,7 +499,7 @@ make -j 4
 
 ##### Slurm script
 
-```
+```bash
 #SBATCH --partition gpu
 #SBATCH --constraint a100,ib
 #SBATCH --nodes <nodes>
@@ -535,7 +535,7 @@ Here the top-level `AthenaK` directory will be denoted `$athenak`, and the relat
 
 ##### Configuration and compilation
 
-```
+```bash
 module purge
 module load nvhpc/21.5 openmpi/cuda-11.3/nvhpc-21.5/4.1.1 cudatoolkit/11.4
 
@@ -553,7 +553,7 @@ make -j 4
 
 ##### Slurm script
 
-```
+```bash
 #SBATCH --nodes <nodes>
 #SBATCH --ntasks <tasks>
 #SBATCH --ntasks-per-node 4
@@ -587,7 +587,7 @@ Here the top-level `AthenaK` directory will be denoted `$athenak`, and the relat
 
 ##### Configuration and compilation
 
-```
+```bash
 module purge
 module load intel/2022.2.0 intel-mpi/intel/2021.7.0
 
@@ -604,7 +604,7 @@ make -j 4
 
 ##### Slurm script
 
-```
+```bash
 #SBATCH --nodes <nodes>
 #SBATCH --ntasks <tasks>
 #SBATCH --ntasks-per-node <tasks_per_node>
@@ -633,7 +633,7 @@ Here the top-level `AthenaK` directory will be denoted `$athenak`, and the relat
 
 ##### Configuration and compilation:
 
-```
+```bash
 module load nvhpc/21.5
 module load openmpi/cuda-11.3/nvhpc-21.5/4.1.1
 module load cudatoolkit/11.4
@@ -652,7 +652,7 @@ make -j 4
 
 ##### Example Slurm script:
 
-```
+```bash
 #!/bin/bash
 
 #SBATCH --job-name=<job_name>            # a short name for job
@@ -680,7 +680,7 @@ srun -n 4 $athenak/$build/src/athena  --kokkos-map-device-id-by=mpi_rank <athena
 Currently this configuration only supports single-GPU runs, and it assumes the build directory is located in `athenak/build`.
 
 #### Configuration and compilation
-```
+```bash
 module load cuda/11.5.0
 module load cmake/3.21.4
 
@@ -692,7 +692,7 @@ cmake \
 ```
 
 #### Example Slurm script:
-```
+```bash
 #! /bin/bash
 #SBATCH -A @ALLOCATION@
 #SBATCH -t @WALLTIME@
