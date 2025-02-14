@@ -1,7 +1,7 @@
 The software stack on every machine has its own idiosyncrasies, especially on GPU clusters. Below are settings that are known to work (as of the latest update to this page) on the following open-science clusters:
 
 - [OLCF: Frontier (MI250X GPU nodes)](#olcf-frontier-mi250x-gpu-nodes)
-- [ALCF: Aurora (Intel PVC GPU nodes)](#alcf-aurora-pvc-gpu-nodes)
+- [ALCF: Aurora (PVC GPU nodes)](#alcf-aurora-pvc-gpu-nodes)
 - [ALCF: Polaris (A100 GPU nodes)](#alcf-polaris-a100-gpu-nodes)
 - [NERSC: Perlmutter (A100 GPU nodes)](#nersc-perlmutter-a100-gpu-nodes)
 - [TACC: Stampede2 (Skylake and Ice Lake nodes)](#tacc-stampede2-skylake-and-ice-lake-nodes)
@@ -153,8 +153,31 @@ There are many separate filesystems on this machine, and often rearrangements of
 Andes can be used for visualization (try `module load python texlive` to get everything needed for the plotting scripts to work). Its `/gpfs/alpine/<project>` directory structure mirrors `/lustre/orion/<project>`. Files can only be transferred between them with something like Globus (the `OLCF DTN` endpoint works for both). Small files can be easily transferred through the shared home directory.
 
 -------------------------------------------------------------------------------------------------------------
-### ALCF: Aurora (Intel Data Center GPU Max Series nodes)
+### ALCF: Aurora (PVC GPU nodes)
 
+Intel Data Center GPU Max 1550, formerly Ponte Vecchio (PVC).
+
+Refer to [Aurora- Early User Notes and Known Issues](https://docs.alcf.anl.gov/aurora/known-issues/) page of the ALCF User Guides frequently for updates. The most important items to note right now are:
+
+- Job stability beyond 2048 nodes is a serious issue for most applications. Stay below this node count, for now. Major instability causes/symptoms include:
+  - Ping failures (network)
+  - Node hangs (node-local hardware: memory controller, voltage regulation, etc.)
+  - Kernel panics
+- Run job I/O on the [Flare](https://docs.alcf.anl.gov/aurora/data-management/lustre/flare/) Lustre filesystem, project directory `/lus/flare/projects/RadBlackHoleAcc/`
+
+To compile:
+```bash
+cd ${athenak}
+cmake -DAthena_ENABLE_MPI=ON -DCMAKE_CXX_COMPILER=icpx -DKokkos_ENABLE_SERIAL=ON -DKokkos_ENABLE_SYCL=ON \
+	  -DKokkos_ARCH_INTEL_PVC=ON -DKokkos_ENABLE_OPENMP=ON \
+      -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_INSTALL_PREFIX=${build} \
+      [-DPROBLEM=gr_torus] \
+      -Bbuild
+```
+
+```bash
+qsub -l select=2 -l walltime=00:30:00 -A RadBlackHoleAcc -l filesystems=home:flare -I -q debug
+```
 
 -------------------------------------------------------------------------------------------------------------
 ### ALCF: Polaris (A100 GPU nodes)
@@ -176,9 +199,9 @@ export MPICH_GPU_SUPPORT_ENABLED=1
 cd ${athenak}
 cmake -DAthena_ENABLE_MPI=ON -DKokkos_ENABLE_CUDA=On -DKokkos_ARCH_AMPERE80=On \
       -DMPI_CXX_COMPILER=CC -DKokkos_ENABLE_SERIAL=ON -DKokkos_ARCH_ZEN3=ON \
-      -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_INSTALL_PREFIX=${build} \ 
+      -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_INSTALL_PREFIX=${build} \
       -DKokkos_ENABLE_AGGRESSIVE_VECTORIZATION=ON -DKokkos_ENABLE_CUDA_LAMBDA=ON \
-      -DCMAKE_CXX_STANDARD=17 -DCMAKE_CXX_COMPILER=CC \ 
+      -DCMAKE_CXX_STANDARD=17 -DCMAKE_CXX_COMPILER=CC \
       [-DPROBLEM=gr_torus] \
       -Bbuild
 
@@ -195,7 +218,7 @@ Polaris uses the PBS batch scheduler.  An example PBS job script for Polaris can
 
 Important: all multi-GPU jobs assume that you have a local copy of the script https://github.com/argonne-lcf/GettingStarted/blob/master/Examples/Polaris/affinity_gpu/set_affinity_gpu_polaris.sh in your home directory. This is required to enforce that only 1 distinct GPU device per node is visible to each MPI rank, since the PBS scheduler does not offer such a built-in option.
 
-The following example selects 16 nodes; all jobs with >10 nodes must be routed to `prod` queue. It is strongly suggested to specify only the filesystems that are truly required for a particular job's input/output to avoid the job being stuck in the queue if Grand and/or Eagle are down for maintenance. 
+The following example selects 16 nodes; all jobs with >10 nodes must be routed to `prod` queue. It is strongly suggested to specify only the filesystems that are truly required for a particular job's input/output to avoid the job being stuck in the queue if Grand and/or Eagle are down for maintenance.
 
 ```bash
 #!/bin/bash -l
@@ -339,7 +362,7 @@ cmake -DAthena_ENABLE_MPI=ON -DKokkos_ENABLE_CUDA=On -DKokkos_ENABLE_CUDA_LAMBDA
 
 cd ${build}
 make -j4
-``` 
+```
 
 Note that on Perlmutter it is important to limit the number of cores used for compiling using '-j4'.
 
@@ -359,7 +382,7 @@ Perlmutter uses the Slurm scheduler.  Jobs should be run in the $PSCRATCH direct
 #SBATCH --gpus-per-task=1
 #SBATCH --gpu-bind=none
 #SBATCH --license=SCRATCH
- 
+
 module purge
 module load PrgEnv-gnu
 module load cudatoolkit/11.7
