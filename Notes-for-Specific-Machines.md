@@ -165,6 +165,9 @@ Refer to [Aurora- Early User Notes and Known Issues](https://docs.alcf.anl.gov/a
   - Kernel panics
 - Run job I/O on the [Flare](https://docs.alcf.anl.gov/aurora/data-management/lustre/flare/) Lustre filesystem, project directory `/lus/flare/projects/RadBlackHoleAcc/`
 
+<!-- cmake -DAthena_ENABLE_MPI=OFF -DCMAKE_CXX_COMPILER=icpx -DKokkos_ENABLE_SERIAL=ON -DKokkos_ENABLE_SYCL=ON -DKokkos_ARCH_INTEL_PVC=ON -DKokkos_ENABLE_OPENMP=OFF -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_INSTALL_PREFIX=${build} -Bbuild -->
+
+##### Building and compiling
 To compile:
 ```bash
 cd ${athenak}
@@ -173,7 +176,17 @@ cmake -DAthena_ENABLE_MPI=ON -DCMAKE_CXX_COMPILER=icpx -DKokkos_ENABLE_SERIAL=ON
       -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_INSTALL_PREFIX=${build} \
       [-DPROBLEM=gr_torus] \
       -Bbuild
+	  
+cd ${build}
+make -j104 all
+
+# installs the kokkos include/, lib64/, and bin/
+cmake --install . --prefix `pwd`
 ```
+
+##### Running
+
+Aurora uses the PBS job scheduler, and the officially-supported MPI distribution is Aurora MPICH. 
 
 ```bash
 qsub -l select=2 -l walltime=00:30:00 -A RadBlackHoleAcc -l filesystems=home:flare -I -q debug
@@ -214,7 +227,7 @@ cmake --install . --prefix `pwd`
 
 ##### Running
 
-Polaris uses the PBS batch scheduler.  An example PBS job script for Polaris can be found [here](https://docs.alcf.anl.gov/polaris/queueing-and-running-jobs/example-job-scripts/).
+Polaris uses the PBS batch scheduler. An example PBS job script for Polaris can be found [here](https://docs.alcf.anl.gov/running-jobs/example-job-scripts/#gpu-mpi-examples).
 
 Important: all multi-GPU jobs assume that you have a local copy of the script https://github.com/argonne-lcf/GettingStarted/blob/master/Examples/Polaris/affinity_gpu/set_affinity_gpu_polaris.sh in your home directory. This is required to enforce that only 1 distinct GPU device per node is visible to each MPI rank, since the PBS scheduler does not offer such a built-in option.
 
