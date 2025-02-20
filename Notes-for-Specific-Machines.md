@@ -179,6 +179,8 @@ git checkout 4.5.01
 
 To compile:
 ```bash
+module use cmake
+
 cd ${athenak}
 cmake -DAthena_ENABLE_MPI=ON -DCMAKE_CXX_COMPILER=icpx -DKokkos_ENABLE_SERIAL=ON -DKokkos_ENABLE_SYCL=ON \
 	  -DKokkos_ARCH_INTEL_PVC=ON -DKokkos_ENABLE_OPENMP=ON \
