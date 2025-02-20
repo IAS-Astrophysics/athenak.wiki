@@ -177,7 +177,7 @@ git fetch
 git checkout 4.5.01
 ```
 
-To compile:
+To build using ahead-of-time compilation (AOT compilation):
 ```bash
 module use cmake
 
@@ -195,6 +195,8 @@ make -j104 all
 cmake --install . --prefix `pwd`
 ```
 
+To build with just-in-time (JIT) compilation (**not recommended**), replace `-DKokkos_ARCH_INTEL_PVC=ON` with `-DKokkos_ARCH_INTEL_GEN=ON`. 
+
 ##### Running
 
 Aurora uses the PBS job scheduler, and the officially-supported MPI distribution is Aurora MPICH. 
@@ -206,6 +208,8 @@ qsub -l select=2 -l walltime=00:30:00 -A RadBlackHoleAcc -l filesystems=home:fla
 See the next section on ALCF Polaris, which uses a similar MPICH (Cray) + PBS job scheduler + Cray PALS launcher setup, for a non-interactive batch jobscript example.
 
 The resource (CPU core and multi-tile GPU) affinity options on Aurora are quite complicated. Consult the relevant [Aurora user-guides page](https://docs.alcf.anl.gov/aurora/running-jobs-aurora/) for a detailed walkthrough. Binding 12 MPI ranks to the 12 GPU tiles on a node is best accomplished via a shared wrapper script located at `/soft/tools/mpi_wrapper_utils/gpu_tile_compact.sh`
+
+**not yet updated:**
 ```bash
 export MPICH_GPU_SUPPORT_ENABLED=1
 
