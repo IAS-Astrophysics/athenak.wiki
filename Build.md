@@ -28,16 +28,19 @@ Build for Mac M1 processor using `clang-15` compiler:
 
     $ cmake -D CMAKE_CXX_COMPILER=clang++-mp-15 -D CMAKE_C_COMPILER=clang-mp-15 -D Kokkos_ARCH_ARMV81=On
 
-Build for an NVIDIA V100 gpu:
+Build for an NVIDIA V100 GPU:
 
     $  cmake3 -D Kokkos_ENABLE_CUDA=On -D Kokkos_ARCH_VOLTA70=On -D CMAKE_CXX_COMPILER=${path_to_code}/kokkos/bin/nvcc_wrapper ../
 
 Note that additional options are required to specify a `CUDA` backend and `nvcc` compiler
 
-Build for NVIDIA A100 gpu:
+Build for NVIDIA A100 GPU:
 
     $  cmake3 -D Kokkos_ENABLE_CUDA=On -D Kokkos_ARCH_AMPERE80=On -D CMAKE_CXX_COMPILER=${path_to_code}/kokkos/bin/nvcc_wrapper ../
 
+Build for AMD MI250x GPU:
+
+    $  cmake3 -D Kokkos_ENABLE_HIP=On -D Kokkos_ARCH_ZEN3=On -D Kokkos_ARCH_VEGA90A=On -D CMAKE_CXX_COMPILER=CC -D CMAKE_EXE_LINKER_FLAGS="-L${ROCM_PATH}/lib -lamdhip64" -D CMAKE_CXX_FLAGS=-I${ROCM_PATH}/include ../
 
 ### To build with custom problem generators
 
