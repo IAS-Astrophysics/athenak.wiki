@@ -28,7 +28,7 @@ ln -s $HOME/usr/gsl ${path_to_athenak}
 #### twopuncturesc:
 ```
 cd $HOME && cd usr
-git clone git@bitbucket.org:bernuzzi/twopuncturesc.git
+git clone https://bitbucket.org/bernuzzi/twopuncturesc.git
 cd twopuncturesc
 make -j8
 
