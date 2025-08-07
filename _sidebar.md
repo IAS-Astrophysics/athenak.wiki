@@ -10,15 +10,18 @@
 
 **Running**
 
+
+[Running AthenaK](https://github.com/IAS-Astrophysics/athenak/wikis/Running-the-Code)
+
 [Input File](https://github.com/IAS-Astrophysics/athenak/wikis/The-Input-File)
 
 [Outputs](https://github.com/IAS-Astrophysics/athenak/wikis/Outputs)
 
-[Running AthenaK](https://github.com/IAS-Astrophysics/athenak/wikis/Running-the-Code)
-
 [Analysis](https://github.com/IAS-Astrophysics/athenak/wikis/Analysis)
 
 **User Guide**
+
+[Setting up a Problem: Problem Generators](https://github.com/IAS-Astrophysics/athenak/wikis/Static-Mesh-Refinement)
 
 [Static Mesh Refinement](https://github.com/IAS-Astrophysics/athenak/wikis/Static-Mesh-Refinement)
 
@@ -26,11 +29,11 @@
 
 Physics Modules
 
-* [Hydrodynamics](https://github.com/IAS-Astrophysics/athenak/wikis/Hydrodynamics)
+* [Hydrodynamics & MHD](https://github.com/IAS-Astrophysics/athenak/wikis/Hydrodynamics)
 
 * [MHD](https://github.com/IAS-Astrophysics/athenak/wikis/MHD)
 
-* [Ion-Neutral](https://github.com/IAS-Astrophysics/athenak/wikis/Ion-Neutral)
+* [Ion-Neutral Fluids](https://github.com/IAS-Astrophysics/athenak/wikis/Ion-Neutral)
 
 * [Radiation](https://github.com/IAS-Astrophysics/athenak/wikis/Radiation)
 
