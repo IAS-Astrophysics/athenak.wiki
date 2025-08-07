@@ -22,7 +22,7 @@
 
 **User Guide**
 
-[Problem Generators](https://github.com/IAS-Astrophysics/athenak/wikis/Static-Mesh-Refinement)
+[Problem Generators](https://github.com/IAS-Astrophysics/athenak/wikis/ProblemGenerators)
 
 [Static Mesh Refinement](https://github.com/IAS-Astrophysics/athenak/wikis/Static-Mesh-Refinement)
 
