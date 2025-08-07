@@ -10,7 +10,6 @@
 
 **Running**
 
-
 [Running AthenaK](https://github.com/IAS-Astrophysics/athenak/wikis/Running-the-Code)
 
 [Input File](https://github.com/IAS-Astrophysics/athenak/wikis/The-Input-File)
@@ -19,9 +18,11 @@
 
 [Analysis](https://github.com/IAS-Astrophysics/athenak/wikis/Analysis)
 
+[Notes for Specific Machines](https://github.com/IAS-Astrophysics/athenak/wikis/Notes-for-Specific-Machines)
+
 **User Guide**
 
-[Setting up a Problem: Problem Generators](https://github.com/IAS-Astrophysics/athenak/wikis/Static-Mesh-Refinement)
+[Problem Generators](https://github.com/IAS-Astrophysics/athenak/wikis/Static-Mesh-Refinement)
 
 [Static Mesh Refinement](https://github.com/IAS-Astrophysics/athenak/wikis/Static-Mesh-Refinement)
 
@@ -29,25 +30,25 @@
 
 Physics Modules
 
-* [Hydrodynamics & MHD](https://github.com/IAS-Astrophysics/athenak/wikis/Hydrodynamics)
-
-* [MHD](https://github.com/IAS-Astrophysics/athenak/wikis/MHD)
+* [Hydrodynamics & MHD](https://github.com/IAS-Astrophysics/athenak/wikis/Hydro-MHD)
 
 * [Ion-Neutral Fluids](https://github.com/IAS-Astrophysics/athenak/wikis/Ion-Neutral)
+
+* [Explicit Dissipation](https://github.com/IAS-Astrophysics/athenak/wikis/Diffusion-Processes)
 
 * [Radiation](https://github.com/IAS-Astrophysics/athenak/wikis/Radiation)
 
 * [Numerical Relativity](https://github.com/IAS-Astrophysics/athenak/wikis/Numerical-Relativity)
+
 * [GRMHD in Dynamical Spacetimes](https://github.com/IAS-Astrophysics/athenak/wiki/GRMHD-in-Dynamical-Spacetimes)
 
-[Diffusion Processes](https://github.com/IAS-Astrophysics/athenak/wikis/Diffusion-Processes)
+* [Particles](https://github.com/IAS-Astrophysics/athenak/wiki/Particles)
 
-[Special Relativity](https://github.com/IAS-Astrophysics/athenak/wikis/Special-Relativity)
 
-[General Relativity](https://github.com/IAS-Astrophysics/athenak/wikis/General-Relativity)
+Other Features
 
 [Units](https://github.com/IAS-Astrophysics/athenak/wikis/Units)
 
-[Tutorial](https://github.com/IAS-Astrophysics/athenak/wikis/Tutorial)
+[Automatic Testing](https://github.com/IAS-Astrophysics/athenak/wikis/AutoTest)
 
-[Notes for Specific Machines](https://github.com/IAS-Astrophysics/athenak/wikis/Notes-for-Specific-Machines)
+[Tutorial](https://github.com/IAS-Astrophysics/athenak/wikis/Tutorial)
