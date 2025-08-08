@@ -1,7 +1,11 @@
 # Test suite
 
 ## Purpose
-The `run_test_suite.py` script is designed to execute specific subsets of tests based on the hardware configuration (CPU, MPI-enabled CPU, or GPU). It uses `pytest` to run tests and provides flexibility for developers to target specific test cases.
+An extensive set of automatic tests are provided in the `/tst` directory. They check that basic features (such as AMR) and all the physics modules implemented in the code are functioning correctly by running, e.g. convergence tests of linear waves, shock tube tests, or comparisons to specific known analytic solutions (e.g. Bondi flows).
+
+These tests are useful for developers to check that any changes they make do not negatively impact the rest of the code.  All tests are run for every merge request as part of the CI infrastructure.  Users are encouraged to run the tests manually before making a merge request.
+
+The tests are managed by the `/tst/run_test_suite.py` script.  It is designed to execute specific subsets of tests based on the hardware configuration (CPU, MPI-enabled CPU, or GPU). It uses `pytest` to run tests and provides flexibility for developers to target specific test cases.
 
 ---
 
@@ -70,7 +74,7 @@ The `run_test_suite.py` script performs the following actions based on the provi
 - `test_example_gpu.py` for GPU tests.
 
 ### Test File Location
-- Place your test files in the `test_suite` directory.
+- Place your test files in a new subdirectory the `/tst/test_suite` directory.
 
 ### Writing Tests
 - Use `pytest` for writing tests. Example structure:
