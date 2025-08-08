@@ -1,1 +1,79 @@
-TODO Automatic Testing
+# Test suite
+
+## Purpose
+The `run_test_suite.py` script is designed to execute specific subsets of tests based on the hardware configuration (CPU, MPI-enabled CPU, or GPU). It uses `pytest` to run tests and provides flexibility for developers to target specific test cases.
+
+---
+
+## Usage
+
+### Command-line Arguments
+- `--style`: Runs style checks.
+- `--cpu`: Runs tests for CPU-only configurations. 
+- `--mpicpu`: Runs tests for MPI-enabled CPU configurations.
+- `--gpu`: Runs tests for GPU configurations.
+
+### Example Commands
+- Run style checks:
+  ```bash
+  python run_test_suite.py --style
+
+- Run CPU tests:
+  ```bash
+  python run_test_suite.py --cpu <cpu_flags>
+
+- Run MPI+CPU tests:
+  ```bash
+  python run_test_suite.py --mpicpu <mpicpu_flags>
+
+- Run GPU tests:
+  ```bash
+  python run_test_suite.py --gpu <gpu_flags>
+
+## Behavior
+
+The `run_test_suite.py` script performs the following actions based on the provided arguments:
+
+1. **No Target Device Specified**:
+   - If no arguments are provided, the script prints an error message and displays the help menu using `parser.format_help()`.
+   - The script then exits with `sys.exit(1)`.
+
+2. **Style Checks**:
+   - If the `--style` argument is provided, the script runs style checks using `pytest` on the `test_suite/style` directory.
+
+3. **CPU Tests**:
+   - If the `--cpu` argument is provided, the script:
+     - Calls `testutils.clean_make()` to clean and build the project with CPU-specific flags.
+     - Runs all tests in the `test_suite` directory that contain `_cpu` in their name using `pytest`.
+
+4. **MPI CPU Tests**:
+   - If the `--mpicpu` argument is provided, the script:
+     - Calls `testutils.clean_make()` to clean and build the project with MPI-enabled CPU flags (`Athena_ENABLE_MPI=ON`).
+     - Runs all tests in the `test_suite` directory that contain `_mpicpu` in their name using `pytest`.
+
+5. **GPU Tests**:
+   - If the `--gpu` argument is provided, the script:
+     - Calls `testutils.clean_make()` to clean and build the project with GPU-specific flags (`Kokkos_ENABLE_CUDA=On`).
+     - Runs all tests in the `test_suite` directory that contain `_gpu` in their name using `pytest`.
+
+## Adding Tests to `test_suite`
+
+### Test Naming Convention
+- To ensure your test is executed by the script, name your test files appropriately:
+  - Use `_cpu` in the filename for CPU tests.
+  - Use `_mpicpu` in the filename for MPI CPU tests.
+  - Use `_gpu` in the filename for GPU tests.
+
+#### Example:
+- `test_example_cpu.py` for CPU tests.
+- `test_example_mpicpu.py` for MPI CPU tests.
+- `test_example_gpu.py` for GPU tests.
+
+### Test File Location
+- Place your test files in the `test_suite` directory.
+
+### Writing Tests
+- Use `pytest` for writing tests. Example structure:
+  ```python
+  def test_example():
+      assert some_function() == expected_value
