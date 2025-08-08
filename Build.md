@@ -20,7 +20,7 @@ By default (with no options), `cmake` will build an x86 compatible CPU executabl
 
     $ cmake -D Kokkos_ARCH_NATIVE=ON
 
-If the specific architecture of the machine is known, it can be useful to set it explicitly using the `-D Kokkos_ARCH_XXX=On` option, where `XXX` specifies the target architecture (see the [Architecture Keywords](https://kokkos.org/kokkos-core-wiki/get-started/configuration-guide.html#architectures).  
+If the specific architecture of the machine is known, it can be useful to set it explicitly using the `-D Kokkos_ARCH_XXX=On` option, where `XXX` specifies the target architecture (see the [Architecture Keywords](https://kokkos.org/kokkos-core-wiki/get-started/configuration-guide.html#architectures)).  
 
 For example, to build for Intel Skylake processor using `icpc` compiler:
 
