@@ -4,7 +4,7 @@
 * `cmake` (version 3.0 or later)
 * a `C++17` (or later) compliant compiler
 
-To build `AthenaK` for heterogeneous architectures additional compilers and software provided by the vendor may be required, such as a CUDA toolkit to build on NVidia GPUs.  See the 
+Additional compilers and software provided by the vendor may be required to build `AthenaK` on heterogeneous architectures such as GPU clusters.  For example, the CUDA toolkit is needed to build on NVidia GPUs.  See the 
 [build](https://github.com/IAS-Astrophysics/athenak/wikis/Build) or 
 [Notes for Specific Machines](https://github.com/IAS-Astrophysics/athenak/wikis/Notes-for-Specific-Machines) links for examples.
 
