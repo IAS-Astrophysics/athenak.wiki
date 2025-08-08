@@ -1,16 +1,16 @@
-Due to the large number of options required to manage building `AthenaK` and `Kokkos` on different architectures, the code no longer uses a configure script (as in Athena++), but instead adopts `cmake` (version 3.0 or later) to manage builds.  In-source builds are not allowed; you must create a new build directory in which `cmake` can be run, for example:
+Due to the large number of options required to manage building `AthenaK` and `Kokkos` on different architectures, the code no longer uses a configure script (as in Athena++), but instead adopts `cmake` (version 3.0 or later) to manage builds.  In-source builds are not allowed; you must create a new build directory in which `cmake` can be run, for example using the `-B` option:
 
-    $ mkdir build
-    $ cd build
+    $ cmake -B {build_dir} [options]
+
+Alternatively you can create a new directory manually in which to run `cmake`:
+
+    $ mkdir {build_dir}
+    $ cd {build_dir}
     $ cmake [options] ../
-
-or alternatively, automatically build to a directory by specifying a target directory name with the `-B` argument:
-
-    $ cmake -Bbuild [options]
 
 Before running `cmake` it is important to ensure the correct compilers, device toolkits (if required), and `MPI` libraries (if required) are properly loaded (see [Requirements](https://github.com/IAS-Astrophysics/athenak/wikis/Requirements)).
 
-`Kokkos` provides many options for controlling `cmake`, see their [documentation](https://kokkos.github.io/kokkos-core-wiki/keywords.html).  The following are useful `cmake` options frequently used with `AthenaK`:
+`Kokkos` provides many options for controlling `cmake`, see their [documentation](https://kokkos.org/kokkos-core-wiki/get-started/configuration-guide.html).  The following are useful `cmake` options frequently used with `AthenaK`:
 
 ### Building for different architectures
 
