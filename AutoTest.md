@@ -3,7 +3,7 @@
 ## Purpose
 An extensive set of automatic tests are provided in the `/tst` directory. They check that basic features (such as AMR) and all the physics modules implemented in the code are functioning correctly by running, e.g. convergence tests of linear waves, shock tube tests, or comparisons to specific known analytic solutions (e.g. Bondi flows).
 
-These tests are useful for developers to check that any changes they make do not negatively impact the rest of the code.  All tests are run for every merge request as part of the CI infrastructure.  Users are encouraged to run the tests manually before making a merge request.
+These tests are useful for developers to check that any changes they make do not negatively impact the rest of the code.  All tests are run for every merge request as part of the CI infrastructure.  Users are encouraged to run the tests manually before making a merge request, and any new substantive module added to the code should include a new automatic test for that feature.  New tests must be kept simple: to keep the full test suite manageable the total run time for all tests on any specific hardware configuration should be less than about 10 minutes.
 
 The tests are managed by the `/tst/run_test_suite.py` script.  It is designed to execute specific subsets of tests based on the hardware configuration (CPU, MPI-enabled CPU, or GPU). It uses `pytest` to run tests and provides flexibility for developers to target specific test cases.
 
