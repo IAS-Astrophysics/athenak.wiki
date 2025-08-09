@@ -74,7 +74,7 @@ The `run_test_suite.py` script performs the following actions based on the provi
 - `test_example_gpu.py` for GPU tests.
 
 ### Test File Location
-- Place your test files in a new subdirectory the `/tst/test_suite` directory.
+- Place your test files in a new subdirectory inside the `/tst/test_suite` directory.
 
 ### Writing Tests
 - Use `pytest` for writing tests. Example structure:
