@@ -16,6 +16,10 @@ The tests are managed by the `/tst/run_test_suite.py` script.  It is designed to
 - `--cpu`: Runs tests for CPU-only configurations. 
 - `--mpicpu`: Runs tests for MPI-enabled CPU configurations.
 - `--gpu`: Runs tests for GPU configurations.
+- `--test`: Runs a specific test by name. The test name must include one of the following suffixes:
+  - `_cpu` for CPU tests.
+  - `_mpicpu` for MPI CPU tests.
+  - `_gpu` for GPU tests.
 
 ### Example Commands
 - Run style checks:
@@ -33,6 +37,10 @@ The tests are managed by the `/tst/run_test_suite.py` script.  It is designed to
 - Run GPU tests:
   ```bash
   python run_test_suite.py --gpu <gpu_flags>
+
+- Run a specific test:
+  ```bash
+  python run_test_suite.py --test test_suite/subdirectory/test_example_cpu.py
 
 ## Behavior
 
@@ -59,6 +67,16 @@ The `run_test_suite.py` script performs the following actions based on the provi
    - If the `--gpu` argument is provided, the script:
      - Calls `testutils.clean_make()` to clean and build the project with GPU-specific flags (`Kokkos_ENABLE_CUDA=On`).
      - Runs all tests in the `test_suite` directory that contain `_gpu` in their name using `pytest`.
+
+6. **Single Test Execution**:
+   - If the `--test` argument is provided, the script:
+     - Validates the test name to ensure it contains one of the following suffixes: `_cpu`, `_mpicpu`, or `_gpu`.
+     - If the test name is invalid, the script exits with an error message.
+     - If valid, the script runs the specified test using `pytest`.
+
+7. **Log File Management**:
+   - At the beginning of the script, the log file (`test_log.txt`) is removed if it exists to ensure a fresh log file is created during the script's execution.
+
 
 ## Adding Tests to `test_suite`
 
