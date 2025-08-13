@@ -36,6 +36,8 @@ Physics Modules
 
 * [Explicit Dissipation](https://github.com/IAS-Astrophysics/athenak/wikis/Diffusion-Processes)
 
+* [Source Terms](https://github.com/IAS-Astrophysics/athenak/wikis/SourceTerms)
+
 * [Radiation](https://github.com/IAS-Astrophysics/athenak/wikis/Radiation)
 
 * [Numerical Relativity](https://github.com/IAS-Astrophysics/athenak/wikis/Numerical-Relativity)
