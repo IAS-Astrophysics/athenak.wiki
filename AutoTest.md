@@ -73,6 +73,7 @@ The `run_test_suite.py` script performs the following actions based on the provi
      - Validates the test name to ensure it contains one of the following suffixes: `_cpu`, `_mpicpu`, or `_gpu`.
      - If the test name is invalid, the script exits with an error message.
      - If valid, the script runs the specified test using `pytest`.
+     - Note the test name must include the full path to the file, usually `test_suite/subdirectory/testname.py`
 
 7. **Log File Management**:
    - At the beginning of the script, the log file (`test_log.txt`) is removed if it exists to ensure a fresh log file is created during the script's execution.
@@ -92,10 +93,8 @@ The `run_test_suite.py` script performs the following actions based on the provi
 - `test_example_gpu.py` for GPU tests.
 
 ### Test File Location
-- Place your test files in a new subdirectory inside the `/tst/test_suite` directory.
+- Place your test files in a new subdirectory inside the `/tst/test_suite` directory.  The new directory also must contain an `__init__.py` file. Any script that follows the above naming convention and is located in a subdirectory with an `__init__.py` will be run automaically by the `run_test_suite.py` script. 
 
 ### Writing Tests
-- Use `pytest` for writing tests. Example structure:
-  ```python
-  def test_example():
-      assert some_function() == expected_value
+
+It is best to use one of the existing test scripts as a template for writing new tests. New tests must follow `pytest` conventions, for example the name of the function that runs the test must begin with `test_`.  Tests that compare to known analytic solutions, or check convergence of solutions, are preferred to regression tests that compare to pre-computed solutions.
