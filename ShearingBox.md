@@ -17,6 +17,7 @@ qshear = 1.5         # shear parameter (3/2 for Keplerian)
 omega0 = 1.0         # orbital frequency
 stratified = false   # true for stratified shearing box
 ```
+The parameters in this block should be self-explanatory.
 
 ## Notes
 
