@@ -41,3 +41,5 @@ The parameters in this block should be self-explanatory.
 - Be aware that with orbital advection, the azimuthal velocity $V_\phi$ (the x3-velocity in 2D $R-Z$ coordinates, or the x2-velocity in 3D) represents the velocity perturbations $\delta V_\phi$ from the background shear flow (e.g. Keplerian motion).  This must be taken into account when writing new problem generators, when analyzing the results written to output files, or if other terms depending on $V_\phi$ are included.
 
 - For the reason above, viscosity is not yet implemented in the shearing box.
+
+- Neither AMR nor SMR have been tested with the shearing box, and except for very special cases will almost certainly not work.
