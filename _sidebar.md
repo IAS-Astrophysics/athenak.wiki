@@ -49,6 +49,8 @@ Physics Modules
 
 Other Features
 
+[Shearing Box](https://github.com/IAS-Astrophysics/athenak/wikis/ShearingBox)
+
 [Units](https://github.com/IAS-Astrophysics/athenak/wikis/Units)
 
 [Automatic Testing](https://github.com/IAS-Astrophysics/athenak/wikis/AutoTest)
