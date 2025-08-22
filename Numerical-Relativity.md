@@ -28,12 +28,12 @@ ln -s $HOME/usr/gsl ${path_to_athenak}
 #### twopuncturesc:
 ```
 cd $HOME && cd usr
-git clone https://bitbucket.org/bernuzzi/twopuncturesc.git
-cd twopuncturesc
+git clone https://github.com/computationalrelativity/TwoPuncturesC.git
+cd TwoPuncturesC
 make -j8
 
 # link twopuncturesc into athenak
-ln -s $HOME/usr/twopuncturesc ${path_to_athenak}
+ln -s $HOME/usr/TwoPuncturesC ${path_to_athenak}
 ```
 Now create build directory and configure with cmake
 
