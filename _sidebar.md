@@ -43,6 +43,7 @@ Physics Modules
 * [Numerical Relativity](https://github.com/IAS-Astrophysics/athenak/wikis/Numerical-Relativity)
 
 * [GRMHD in Dynamical Spacetimes](https://github.com/IAS-Astrophysics/athenak/wiki/GRMHD-in-Dynamical-Spacetimes)
+  * [Equations of State](https://github.com/IAS-Astrophysics/athenak/wiki/DynGRMHD-Equations-of-State)
 
 * [Particles](https://github.com/IAS-Astrophysics/athenak/wiki/Particles)
 
