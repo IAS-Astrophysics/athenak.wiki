@@ -606,7 +606,7 @@ Here the top-level `AthenaK` directory will be denoted `$athenak`, and the relat
 
 ```bash
 module purge
-module load nvhpc/21.5 openmpi/cuda-11.3/nvhpc-21.5/4.1.1 cudatoolkit/11.4
+module load nvhpc/24.11 openmpi/cuda-12.6/nvhpc-24.11/4.1.6 cudatoolkit/11.8
 
 cmake \
   -D CMAKE_CXX_COMPILER=$athenak/kokkos/bin/nvcc_wrapper \
