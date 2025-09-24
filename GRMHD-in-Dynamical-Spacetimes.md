@@ -32,7 +32,7 @@ No additional parameters are necessary for piecewise polytropes, which use the s
 * `use_pcut_rel`: whether $P_\mathrm{cut}$ is an absolute cutoff (false, default) or relative to the central pressure $P_c$.
 * `magindex`: exponent $m$ for magnetic field.
 
-The TOV solver is independent of the problem generator and available via `utils/tov/tov.hpp`, so it is also possible to write your own problem generator using the TOV solver. See `pgen/dyngr_tov.cpp` for an example on how to use it. (Note: this is currently only true in the branch `tov_refactor`. `main` currently stores the TOV solver inside `pgen/dyngr_tov.cpp` and may struggle with tabulated EOSs.)
+The TOV solver is independent of the problem generator and available via `utils/tov/tov.hpp`, so it is also possible to write your own problem generator using the TOV solver. See `pgen/dyngr_tov.cpp` for an example on how to use it.
 
 ## BNS problems
 AthenaK currently supports binary neutron star initial data made with [LORENE](https://lorene.obspm.fr/), [sgrid](https://github.com/sgridsource/sgrid), and [Elliptica](https://github.com/rashti-alireza/Elliptica_ID_Reader). To compile, configure AthenaK appropriately for your system and set `-DPROBLEM` to `lorene_bns`, `sgrid_bns`, or `elliptica_bns`. To link against the correct initial data library, create a symbolic link (`ln -s <target> <link_name>`) in the repository base directory of AthenaK to the base directory for the initial data library and title it `Lorene`, `sgrid`, or `Elliptica_ID_Reader`. CMake will automatically configure AthenaK to look for the correct headers and libraries inside these directories.
