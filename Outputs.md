@@ -1,19 +1,22 @@
 TODO
 
-## Full grid and sliced grid outputs
+## Full grid and sliced grid
+TODO
+
+## Restart files
 TODO
 
 ## History outputs
 TODO
 
-## PDF/histogram outputs
+## PDF/histograms
 TODO
 
-## Interpolated spherical grid outputs
+## Interpolated spherical grid
 TODO
 
-## Interpolated cartesian grid outputs
+## Interpolated cartesian grid
 TODO
 
-## Coarsened grid outputs
+## Coarsened grids
 TODO
