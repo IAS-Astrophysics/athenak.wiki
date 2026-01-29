@@ -1,1 +1,5 @@
-TODO(@pdmullen)
+TODO
+
+This page is still under construction, but here are some tools that can be used to analyze various outputs:
+* `.bin` binary files: these can be converted to Athena++ XDMF files using `vis/python/bin_convert.py` or `vis/python/make_athdf.py`, which then can be processed using standard tools (e.g., VisIt or Paraview). Alternatively, these may be read directly using `vis/python/plot_slice.py`. Various users also maintain their own sets of public analysis tools which others may find useful (e.g., [George Wong's wongutils](https://github.com/gnwong/wongutils) or [Jacob Fields's plot-tools](https://github.com/jfields7/plot-tools)).
+* `.tab` and `.hst` files can be read using any plotting utility capable of handling space-separated tabulated data (gnuplot, numpy, etc.). The `vis/python/plot_hst.py` script can also be used to plot history outputs.
