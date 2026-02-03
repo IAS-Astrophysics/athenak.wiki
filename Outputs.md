@@ -43,7 +43,21 @@ Note that no interpolation is done during slicing operations, so the actual data
 Data can also be written to ASCII tables by setting `file_type = tab`, but only in one dimension. Therefore, multidimensional grids must be sliced before outputting to tabulated data.
 
 ## Restart files
-TODO
+Restart (or checkpoint) outputs dump the entire state of the run at a regular interval so that the run can be restarted from that point later on.
+```
+<output4>
+file_type = rst
+dt        = 1000.0 # dump a checkpoint every 1000.0 time units
+```
+Restarting is as simple as passing the `-r` flag with the restart file to AthenaK:
+```bash
+./athena -r rst/my_run.00001.rst
+```
+All input parameters are stored inside the restart file, so it is not necessary to pass an input file when restarting. However, a parameter file passed to AthenaK during a restart will take precedence over the parameters in the restart file:
+```bash
+./athena -r rst/my_run.00001.rst -i new_params.athinput
+```
+Note that adding or subtracting physics modules during restarts via a new parameter file is not directly supported at this time.
 
 ## History outputs
 TODO
