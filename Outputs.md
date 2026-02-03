@@ -57,7 +57,7 @@ All input parameters are stored inside the restart file, so it is not necessary 
 ```bash
 ./athena -r rst/my_run.00001.rst -i new_params.athinput
 ```
-Note that adding or subtracting physics modules during restarts via a new parameter file is not directly supported at this time.
+Note that while it is possible to update parameters in existing physics modules this way, adding or subtracting physics during restarts via a new parameter file is not directly supported at this time.
 
 ## History outputs
 TODO
