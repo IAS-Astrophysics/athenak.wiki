@@ -5,7 +5,7 @@ AthenaK supports a number of output options, each of which can be enabled by add
 Some output blocks also support an `id` parameter which can
 
 ## Full grid and sliced grid
-AthenaK supports dumping grid variables to both legacy VTK (`file_type = vtk`) and custom AthenaK binary blobs (`file_type = bin`). VTK support is limited to unigrid runs on a single MPI task and is therefore only useful for small tests. For larger runs, binary files are more appropriate.
+AthenaK supports dumping grid variables to both legacy VTK (`file_type = vtk`) and custom AthenaK binary blobs (`file_type = bin`). **VTK support is limited to unigrid runs on a single MPI task and is therefore only useful for small tests**. For larger runs, binary files are more appropriate.
 
 A full grid dump would be done as follows:
 ```
