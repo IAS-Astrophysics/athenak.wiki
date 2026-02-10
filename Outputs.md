@@ -2,7 +2,7 @@ AthenaK supports a number of output options, each of which can be enabled by add
 * `file_type`: the kind of output (e.g., full dumps, history files, restart files, etc.)
 * `dt`: how frequently in code time to write this output
 
-Some output blocks also support an `id` parameter which can
+Some output blocks also support an `id` parameter which can be used to choose the stem for the filename. This is useful if the same variable needs to be output in different ways, e.g., having 2D sliced outputs in both the x-y and x-z planes at a relatively frequent cadence and full 3D grid dumps only occasionally.
 
 ## Full grid and sliced grid
 AthenaK supports dumping grid variables to both legacy VTK (`file_type = vtk`) and custom AthenaK binary blobs (`file_type = bin`). **VTK support is limited to unigrid runs on a single MPI task and is therefore only useful for small tests**. For larger runs, binary files are more appropriate.
