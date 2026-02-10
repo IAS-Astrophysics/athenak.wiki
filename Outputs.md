@@ -60,7 +60,28 @@ All input parameters are stored inside the restart file, so it is not necessary 
 Note that while it is possible to update parameters in existing physics modules this way, adding or subtracting physics during restarts via a new parameter file is not directly supported at this time.
 
 ## History outputs
-TODO
+History outputs are global reductions of the entire grid at a given time. For example, hydro and MHD simulations will compute global integrals of the conserved variables to measure things like the total mass or momentum in the system, and Z4c simulations will calculate the L2 norm of various constraint monitors. It is also possible to add custom history outputs via the problem generator, such as integrating various fluxes across spherical surfaces in `gr_torus` or tracking the maximum density as in `dyngr_tov`.
+
+Below is an example of a history file output:
+```
+<output5>
+file_type = hst  # history output
+dt        = 10.0 # output interval
+```
+Additionally, if the pgen supports a custom history function, the input file should set `problem/user_hist = true` and may optionally set `output#/user_hist_only = true` if only the user history file is desired:
+```
+<problem>
+... # other parameters
+user_hist = true # enroll user-defined history
+
+...
+<output1>
+file_type = hst       # history output
+dt        = 10.0      # output interval
+user_hist_only = false # set to true to output only the user-defined history function
+```
+
+History files are human-readable text files with columns separated by whitespace and comments marked with `#` as in Python and other scripting languages. Consequently, these files can be readily imported into numpy, gnuplot, etc.
 
 ## PDF/histograms
 TODO
