@@ -40,7 +40,7 @@ slice_x2  = 0.25 # slice along y=0.25
 ```
 Note that no interpolation is done during slicing operations, so the actual data written to the output file is sourced from the nearest cell center to the left of the desired position, e.g., if there are cell centers at $x=0.3$ and $x=0.55$, slicing through $x=0.5$ will return the cell at $x=0.3$. This means that meshblocks sourced from different refinement levels will be output at slightly different points.
 
-Data can also be written to ASCII tables by setting `file_type = tab`, but only in one dimension. Therefore, multidimensional grids must be sliced before outputting to tabulated data.
+Data can also be written to ASCII tables by setting `file_type = tab`, but only in one dimension. Therefore, multidimensional grids must be sliced before outputting to tabulated data. By default, `tab` outputs are written with six significant figures. This can be changed by setting `data_format` to the corresponding C-string format specifier (see the discussion below on history outputs).
 
 ## Restart files
 Restart (or checkpoint) outputs dump the entire state of the run at a regular interval so that the run can be restarted from that point later on.
@@ -94,7 +94,18 @@ will write 15 significant digits in scientific notation, using whitespace to ens
 TODO
 
 ## Interpolated spherical grid
-TODO
+AthenaK can interpolate data to a latitude/longitude spherical grid and save it to a `.vtk` file. An example of this is shown below:
+```
+<output3>
+file_type = sph       # spherical grid output
+dt        = 5.0       # output interval
+variable  = mhd_w_bcc # write out MHD variables
+radius    = 200.0     # extract data at a radius of 200 in code units
+ntheta    = 64        # number of angles in polar direction, 32 by default; azimuthal direction is always 2*ntheta.
+xc        = 0.0       # x, y, and z coordinates of center of sphere; (0, 0, 0) by default.
+yc        = 0.0
+zc        = 0.0
+```
 
 ## Interpolated cartesian grid
 TODO
