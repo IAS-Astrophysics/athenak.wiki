@@ -6,6 +6,7 @@ The software stack on every machine has its own idiosyncrasies, especially on GP
 - [NERSC: Perlmutter (A100 GPU nodes)](#nersc-perlmutter-a100-gpu-nodes)
 - [TACC: Stampede2 (Skylake and Ice Lake nodes)](#tacc-stampede2-skylake-and-ice-lake-nodes)
 - [TACC: Stampede2 (Knights Landing nodes)](#tacc-stampede2-knights-landing-nodes)
+- [NCSA: DeltaAI (GH200 GPU nodes)](#ncsa-deltaai-gh200-gpu-nodes)
 - [Flatiron Institute: Rusty (A100 GPU nodes)](#flatiron-institute-rusty-a100-gpu-nodes)
 - [Princeton: Della (A100 GPU nodes)](#princeton-della-a100-gpu-nodes)
 - [Princeton: Stellar (Cascade Lake nodes)](#princeton-stellar-cascade-lake-nodes)
@@ -539,6 +540,55 @@ The Knights Landing nodes have 68 CPU cores per node, so generally `<tasks_per_n
 The `development`, `large`, `long`, and `flat-quadrant` queues are also available.
 
 Source code, executables, input files, and scripts can be placed in `$HOME` or `$WORK`. Scratch space appropriate for large I/O is under `$SCRATCH`, though this is regularly purged. Archival should use space on Ranch.
+
+-------------------------------------------------------------------------------------------------------------
+### NCSA: DeltaAI (GH200 GPU nodes)
+
+The top-level `AthenaK` directory will be denoted `$athenak`, and the relative build directory will be denoted `$build`.
+
+##### Configuration and compilation
+
+As of 4/11/2026, the default modules work well. Therefore, no module changes are necessary.
+
+```bash
+cmake -D Athena_ENABLE_MPI=ON \
+      -D Kokkos_ENABLE_CUDA=ON \
+      -D Kokkos_ENABLE_CUDA_LAMBDA=ON \
+      -D Kokkos_ARCH_HOPPER90=ON \
+      -D Kokkos_ARCH_ARMV9_GRACE=ON \
+      -D Kokkos_ENABLE_IMPL_CUDA_MALLOC_ASYNC=OFF \
+      [-D PROBLEM=<problem>]
+      -B $build
+
+cd $build
+make -j8
+```
+
+##### SLURM script
+
+```bash
+#!/bin/bash
+#SBATCH -A <allocation>
+#SBATCH -N <nodes>
+#SBATCH --gpus-per-task=1
+#SBATCH --ntasks-per-node=<up to 4>
+#SBATCH -J <job name>
+#SBATCH --partition=ghx4
+#SBATCH --gpu-bind=none
+#SBATCH -t <time>
+
+# Setup for problem & define any environment variables here
+export MPICH_GPU_SUPPORT_ENABLED=1
+export SLURM_CPU_BIND="cores"
+
+srun -n <tasks> $athena --kokkos-map-device-id-by=mpi_rank <athenak options>
+
+# perform any cleanup or short post-processing here
+```
+
+##### Notes
+
+Each node is an Nvidia GH200 superchip with four sockets, each containing a 72-core ARM chip with 120 GB of RAM and a H100 GPU with 96 GB of RAM. Source code and input files should be stored in your home directory or a shared projects directory. The HDD and NVME work directories affiliated with your project (`/work/hdd/<project>/<user>` and `/work/nvme/<project>/<user>`) should be used as scratch space. Avoid I/O operations to and from your home directory while running.
 
 -------------------------------------------------------------------------------------------------------------
 
