@@ -8,7 +8,7 @@ The 3+1 split is defined by defining a projection operator $\gamma_{\mu\nu} = g_
 g_{\mu\nu} dx^\mu dx^\nu = -\alpha^2 dt^2 + \gamma_{ij}\left(\beta^i dt + dx^i\right)\left(\beta^j dt + dx^j\right),
 \end{equation}
 ```
-where the spatial components of the projection operator, $\gamma_{ij}$, are collectively referred to as the "spatial metric".
+where the spatial components of the projection operator, $\gamma_{ij}$, are collectively referred to as the "spatial metric". We can use this decomposition to rewrite the GRMHD equations in a form more amenable for numerical relativity.
 
 Consider a set of primitive variables $\rho$, $v^i$, and $P$, which are the rest-mass density, the three-velocity, and pressure, respectively. We can define a set of conserved variables
 ```math
@@ -30,7 +30,9 @@ where $W = (1 - v^2)^{-1/2}$ is the Lorentz factor, $h = 1 + \epsilon + P/\rho$ 
 \partial_t\left(\tilde{B}^i\right) + \partial_j\left(\alpha\left[\tilde{B}^i \hat{v}^j - \tilde{B}^j \hat{v}^i\right]\right) = 0,
 \end{split}
 ```
-where $\gamma = \det(\gamma_{ij})$, $\tilde{A} = \sqrt{\gamma} A$, $\hat{v}^i = W(v^i - \beta^i/\alpha)$, and $b^\mu = u_\nu\left(\ast F\right)^{\nu\mu}$ is the magnetic field in the fluid frame. Note that though these equations appear to be different than those used in the typical HARM-like formulation, the only truly different equation is the energy equation; $\tilde{D}=\sqrt{-g}\rho u^0$, $\tilde{S}_i = \sqrt{-g}T^0_i$, and $\tilde{B}^i = \sqrt{-g}\bar{B}^i$, where $\bar{B}^i$ is the magnetic field in the coordinate frame as used in HARM-like formulations.
+where $\gamma = \det(\gamma_{ij})$, $\tilde{A} = \sqrt{\gamma} A$, $\hat{v}^i = v^i - \beta^i/\alpha$, $b^\mu = u_\nu\left(\ast F\right)^{\nu\mu}$ is the magnetic field in the fluid frame, and $E = \tau + D$. Note that though these equations appear to be different than those used in the typical HARM-like formulation, the only truly different equation is the energy equation: $\tilde{D}=\sqrt{-g}\rho u^0$, $\tilde{S}_i = \sqrt{-g}T^0_i$, and $\tilde{B}^i = \sqrt{-g}\bar{B}^i$, where $\bar{B}^i$ is the magnetic field in the coordinate frame as used in HARM-like formulations.
+
+The energy equation is derived by performing a 3+1 decomposition on $\nabla_\nu\left(n_\mu T^{\mu\nu}\right) = T^{\mu\nu}\nabla_\nu n_\mu$.
 
 ## Enabling the Valencia solver
 The Valencia solver can be enabled by starting with a standard GRMHD parfile and adding an `<adm>` or `<z4c>` block. There are few new `<mhd>` parameters available for the Valencia solver:
