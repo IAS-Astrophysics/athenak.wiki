@@ -83,7 +83,7 @@ AthenaK currently supports binary neutron star initial data made with [LORENE](h
 
 Both `lorene_bns` and `elliptica_bns` expect a single parameter, `problem/initial_data_file`, which is the filename for the initial data.
 
-TODO(JMF): parameters for sgrid data
+TODO(JMF): parameters for sgrid data, magnetic field parameters.
 
 To use the compact object trackers with neutron stars, add the following lines to the parameter file under `<z4c>`:
 ```
