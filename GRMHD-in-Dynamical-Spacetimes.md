@@ -47,6 +47,7 @@ If only the `<adm>` block is present, the Valencia GRMHD solver is enabled but t
 ## Evolution and output details
 * Reconstruction is performed on $\rho$, $W v^i$, $P$, scalar fractions $Y^i$, and $\tilde{B}^i$.
 * Conserved variables are stored densitized by the volume form, e.g., $\tilde{D}$ is stored, not $D$.
+* There is support for the LLF (`mhd/rsolver = llf`) and HLLE (`mhd/rsolver = hlle`) approximate Riemann solvers.
 * The conserved-to-primitive inversion is based off the [PrimitiveSolver](https://github.com/jfields7/primitive-solver) library, which implements a slightly modified version of the [RePrimAnd](https://github.com/wokast/RePrimAnd) algorithm (see [arXiv:2005.01821](https://arxiv.org/abs/2005.01821)).
 * Primitive variable output (`mhd_w_bcc`) contains $\rho$, $W v^i$, $P$, $Y^i$, temperature $T$, and $\tilde{B}^i$.
 * Conserved variable output (`mhd_u_bcc`) contains $\tilde{D}$, $\tilde{S}_i$, $\tilde{\tau}$, $\tilde{D}Y^i$, and $\tilde{B}^i$.
