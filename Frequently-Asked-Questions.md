@@ -2,6 +2,7 @@
 * [I'm not getting the speedup I expect on GPUs versus CPUs. Why?](https://github.com/IAS-Astrophysics/athenak/wiki/Frequently-Asked-Questions#im-not-getting-the-speedup-i-expect-on-gpus-versus-cpus-why)
 * [Why am I getting poor scaling?](https://github.com/IAS-Astrophysics/athenak/wiki/Frequently-Asked-Questions#why-am-i-getting-poor-scaling)
 * [What are the conventions for primitive and conserved variables?](https://github.com/IAS-Astrophysics/athenak/wiki/Frequently-Asked-Questions#what-are-the-conventions-for-primitive-and-conserved-variables)
+* [I keep getting errors about `NoOp ConsToPrim` and `NoOp PrimToCons` in my custom pgen.](https://github.com/IAS-Astrophysics/athenak/wiki/Frequently-Asked-Questions#i-keep-getting-errors-about-noop-constoprim-and-noop-primtocons-in-my-custom-pgen)
 
 ## Compiling
 
@@ -48,3 +49,9 @@ Conserved variables:
 As for the primitive variables, MHD can optionally append the cell-centered magnetic fields in the Eulerian frame during output. For dynamical GRMHD, these will be again be densitized by the volume form.
 
 Regarding the different definitions for stationary GRMHD and dynamical GRMHD, the densitized forms for all variables are equivalent except for the energy density; for the stationary GRMHD solver, the HARM-like convention $E = T^t_t$ is used, while dynamical GRMHD uses the 3+1 projection $E = n_\mu n_\nu T^{\mu\nu}$.
+
+### I keep getting errors about `NoOp ConsToPrim` and `NoOp PrimToCons` in my custom pgen.
+There are one of three possibilities:
+1. You are calling the hydro versions of `PrimToCons` or `ConsToPrim` functions while using MHD. Check that your argument list contains the face-centered and cell-centered magnetic fields.
+2. You are calling the MHD versions of `PrimToCons` or `ConsToPrim` functions while using hydro. Check that you are not trying to pass magnetic fields into these functions.
+3. You are using `DynGRMHD` and calling the `PrimToCons` and `ConsToPrim` functions supplied by the `EOS` object inside `MHD`. Though the `MHD` object is available for `DynGRMHD`, these functions are explicitly disabled because they are designed for the stationary GRMHD solver, which uses a different formulation of the GRMHD equations. Try calling `pdyngr->ConToPrim`, `pyngr->ConToPrimBC`, or `pdyngr->ConToPrimInit` instead.
