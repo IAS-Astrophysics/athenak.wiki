@@ -23,8 +23,11 @@ Lastly, we have sometimes seen that some hardware/compiler combinations conspire
 
 ### Why am I getting poor scaling?
 Here are a few common reasons for poor scaling:
-* Your job is too small to distribute effectively.
+* Your job is too small.
 * Your job is not being distributed evenly across MPI tasks. The smallest unit of work in AthenaK is a single meshblock, so if the number of blocks does not evenly divide across the number of tasks, some tasks will receive more blocks than others. You can check the number of blocks before launching a batch job by running locally with `./athena -m -i <parfile>`.
+* Your computing environment is not properly configured for your machine. Consult your HPC center's documentation or support staff if you believe this might be an issue.
+
+Where strong scaling is an issue, you may need to temper your expectations, unfortunately. The theoretical compute-to-memory ratio on a GPU is much higher than on most comparable CPU machines. Therefore, the difference between a load that saturates a GPU's compute capabilities and a load that fills all available memory is typically much smaller than on a typical CPU machine, so strong scaling is necessarily worse. For most problems on most machines, we generally find that AthenaK can usually maintain 80% efficiency or better on a job that uses 8x the minimal number of resources (e.g., if the job needs 1 GPU, you should get at least 80% of the theoretical speedup for 8 GPUs).
 
 ## Physics
 
