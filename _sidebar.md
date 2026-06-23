@@ -47,6 +47,7 @@ Physics Modules
 
 * [Particles](https://github.com/IAS-Astrophysics/athenak/wiki/Particles)
 
+[Frequently Asked Questions](https://github.com/IAS-Astrophysics/athenak/wiki/Frequently-Asked-Questions)
 
 Other Features
 
