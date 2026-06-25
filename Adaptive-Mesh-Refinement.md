@@ -43,6 +43,8 @@ The `method` parameter can take the following arguments:
 * `location`: Refine a cube centered on the specified location with a given side half-length. This is useful if part of the mesh should always be refined independent of the refinement criteria.
 * `user`: Refine based on a user-specified refinement criterion in the problem generator.
 
+Be aware that presently the only supported refinement variables for `min_max`, `slope`, or `second_deriv` are `hyd_w_d`, `hyd_u_d`, `mhd_w_d`, `mhd_u_d`, and `rad_coord_e`.
+
 ## Custom refinement criteria
 TODO
 
