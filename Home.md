@@ -6,7 +6,7 @@ adaptive mesh refinement (AMR) code for astrophysical MHD based on the
 [Kokkos](https://kokkos.org/)
 library for performance portability.  AthenaK runs on any hardware supported by Kokkos, including CPUs, GPUs from most vendors, and ARM processors. 
 
-AthenaK was written to enable challenging calculations on modern exascale HPC systems that rely on heterogeneous architectures such as GPUs. Leveraging exascale enables calculations at scales not possible previously, including multiphysics algorithms such as a numerical relativity solver for the Einstein field equations and GRMHD in dynamical spacetimes.
+AthenaK was written to enable challenging calculations on modern exascale HPC systems. Leveraging exascale enables calculations at scales not possible previously, including multiphysics algorithms such as a numerical relativity solver for the Einstein field equations and GRMHD in dynamical spacetimes.
 
 Note that Athena++ is itself an extension of the original C-version of
 [Athena](https://github.com/PrincetonUniversity/Athena-Cversion).
