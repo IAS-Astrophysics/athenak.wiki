@@ -1,27 +1,6 @@
 [Home](home)
 
 
-Physics Modules
-
-* [Hydrodynamics & MHD](https://github.com/IAS-Astrophysics/athenak/wikis/Hydro-MHD)
-
-* [Ion-Neutral Fluids](https://github.com/IAS-Astrophysics/athenak/wikis/Ion-Neutral)
-
-* [Explicit Dissipation](https://github.com/IAS-Astrophysics/athenak/wikis/Diffusion-Processes)
-
-* [Source Terms](https://github.com/IAS-Astrophysics/athenak/wikis/SourceTerms)
-
-* [Radiation](https://github.com/IAS-Astrophysics/athenak/wikis/Radiation)
-
-* [Numerical Relativity](https://github.com/IAS-Astrophysics/athenak/wikis/Numerical-Relativity)
-
-* [GRMHD in Dynamical Spacetimes](https://github.com/IAS-Astrophysics/athenak/wiki/GRMHD-in-Dynamical-Spacetimes)
-  * [Equations of State](https://github.com/IAS-Astrophysics/athenak/wiki/DynGRMHD-Equations-of-State)
-
-* [Particles](https://github.com/IAS-Astrophysics/athenak/wiki/Particles)
-
-[Frequently Asked Questions](https://github.com/IAS-Astrophysics/athenak/wiki/Frequently-Asked-Questions)
-
 Other Features
 
 [Tutorial](https://github.com/IAS-Astrophysics/athenak/wikis/Tutorial)
