@@ -1,12 +1,5 @@
 [Home](home)
 
-**Getting Started**
-
-[Requirements](https://github.com/IAS-Astrophysics/athenak/wikis/Requirements)
-
-[Download](https://github.com/IAS-Astrophysics/athenak/wikis/Download)
-
-[Build](https://github.com/IAS-Astrophysics/athenak/wikis/Build)
 
 **Running**
 
