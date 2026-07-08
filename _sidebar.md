@@ -1,18 +1,5 @@
 [Home](home)
 
-
-**Running**
-
-[Running AthenaK](https://github.com/IAS-Astrophysics/athenak/wikis/Running-the-Code)
-
-[Input File](https://github.com/IAS-Astrophysics/athenak/wikis/The-Input-File)
-
-[Outputs](https://github.com/IAS-Astrophysics/athenak/wikis/Outputs)
-
-[Analysis](https://github.com/IAS-Astrophysics/athenak/wikis/Analysis)
-
-[Notes for Specific Machines](https://github.com/IAS-Astrophysics/athenak/wikis/Notes-for-Specific-Machines)
-
 **User Guide**
 
 [Problem Generators](https://github.com/IAS-Astrophysics/athenak/wikis/ProblemGenerators)
